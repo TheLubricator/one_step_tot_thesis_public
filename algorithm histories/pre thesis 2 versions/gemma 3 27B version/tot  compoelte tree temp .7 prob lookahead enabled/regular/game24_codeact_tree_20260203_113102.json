@@ -1,0 +1,3650 @@
+{
+  "metadata": {
+    "timestamp": "2026-02-03T11:31:02.836353",
+    "mode": "CodeAct",
+    "parameters": {
+      "temperature": 0.7,
+      "n_evaluate_sample": 3,
+      "n_select_sample": 10,
+      "max_steps": 6,
+      "api_delay": 2.5
+    },
+    "statistics": {
+      "total_nodes": 88,
+      "api_calls": 102,
+      "cache_hits": 2,
+      "solutions_found": 0,
+      "code_executions": 97,
+      "code_errors": 0,
+      "daily_requests": 102,
+      "session_start": "2026-02-03T11:16:24.171578"
+    }
+  },
+  "nodes": [
+    {
+      "id": 1,
+      "state": "",
+      "action": "START",
+      "value": 0.0,
+      "depth": 0,
+      "is_solution": false,
+      "is_pruned": false,
+      "parent_id": null,
+      "children_ids": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "current_numbers": "",
+      "codeact": {
+        "thought": "Initial state",
+        "code": "",
+        "observation": "Starting numbers: [1, 8, 9, 12]"
+      },
+      "path_history": "",
+      "evaluation": null
+    },
+    {
+      "id": 2,
+      "state": "[8, 9, 12]",
+      "action": "[8, 9, 12]",
+      "value": 3.0,
+      "depth": 1,
+      "is_solution": false,
+      "is_pruned": false,
+      "parent_id": 1,
+      "children_ids": [
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "current_numbers": "",
+      "codeact": {
+        "thought": "Multiply 1 and 8 to get 8. [1 * 8 = 8] → [8, 9, 12]",
+        "code": "numbers = [1, 8, 9, 12]\nres = numbers[0] * numbers[1]  # 1 * 8 = 8\nremaining = [numbers[2], numbers[3]]\nnew_numbers = [res] + remaining\nprint(new_numbers)",
+        "observation": "[8, 9, 12]"
+      },
+      "path_history": "Multiply 1 and 8 to get 8. [1 * 8 = 8] → [8, 9, 12]\nCode: numbers = [1, 8, 9, 12]\nres = numbers[0] * numbers[1]  # 1 * 8 = 8\nremaining = [numbers[2], numbers[3]]\nnew_numbers = [res] + remaining\nprint(new_numbers)\nResult: [8, 9, 12]",
+      "evaluation": {
+        "state": "[8, 9, 12]",
+        "is_final": false,
+        "heuristic_checks": {
+          "has_premature_24": false,
+          "max_abs_value": 12,
+          "has_huge_numbers": false,
+          "all_tiny_numbers": false,
+          "has_number_near_24": false,
+          "has_small_adjusters": true,
+          "promising_pattern": false,
+          "llm_boost_factor": 1.0
+        },
+        "llm_judgments": [
+          "likely",
+          "likely",
+          "likely"
+        ],
+        "reasoning": [
+          "LLM sees potential but is uncertain (judgments: ['likely', 'likely', 'likely'])"
+        ],
+        "score_breakdown": {
+          "sure_count": 0,
+          "likely_count": 3,
+          "impossible_count": 0,
+          "n_evaluate_sample": 3,
+          "raw_score": 3.0,
+          "boosted_score": 3.0,
+          "confidence_level": "medium"
+        },
+        "final_value": 3.0,
+        "llm_prompt": "<start_of_turn>user\nYou are evaluating whether the given numbers can still reach 24.\n\nRespond with ONLY one word:\nsure / likely / impossible\n\nImportant reasoning rules:\n\n1. Numbers above 24 can still be useful through subtraction.\n2. States containing exactly ONE non-integer value can be PROMISING,\n   especially if at least one remaining number is a small integer (≤ 6).\n3. Do NOT penalize fractions unless it is clear they cannot combine with\n   remaining numbers.\n4. If the state requires precise ordering of operations, answer \"likely\"\n   rather than \"impossible\".\n5. Answer \"impossible\" ONLY if no sequence of +, -, *, / can reasonably reach 24.\n\nExamples:\n\nNumbers: [10, 14]\nReasoning: 10 + 14 = 24\nAnswer: sure\n\nNumbers: [11, 12]\nReasoning: 11 + 12 = 23, no way to reach 24\nAnswer: impossible\n\nNumbers: [4, 4, 10]\nReasoning: (10 - 4) * 4 = 24\nAnswer: sure\n\nNumbers: [30, 4, 10]\nReasoning: 30 can be adjusted via subtraction\nAnswer: likely\n\nNumbers: [5/2, 3, 12]\nReasoning: Fraction can combine with 3 to adjust 12\nAnswer: likely\n\nNumbers: [5/2, 7, 9]\nReasoning: Fraction does not combine well with remaining numbers\nAnswer: impossible\n\nNumbers: [8, 9, 12]\nAnswer:<end_of_turn>\n<start_of_turn>model\n",
+        "from_cache": false,
+        "llm_raw_responses": [
+          "likely",
+          "likely",
+          "likely"
+        ]
+      }
+    },
+    {
+      "id": 3,
+      "state": "[9, 9, 12]",
+      "action": "[9, 9, 12]",
+      "value": 3.0,
+      "depth": 1,
+      "is_solution": false,
+      "is_pruned": false,
+      "parent_id": 1,
+      "children_ids": [
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "current_numbers": "",
+      "codeact": {
+        "thought": "Add 1 and 8 to get 9. [1 + 8 = 9] → [9, 9, 12]",
+        "code": "numbers = [1, 8, 9, 12]\nres = numbers[0] + numbers[1]  # 1 + 8 = 9\nremaining = [numbers[2], numbers[3]]\nnew_numbers = [res] + remaining\nprint(new_numbers)",
+        "observation": "[9, 9, 12]"
+      },
+      "path_history": "Add 1 and 8 to get 9. [1 + 8 = 9] → [9, 9, 12]\nCode: numbers = [1, 8, 9, 12]\nres = numbers[0] + numbers[1]  # 1 + 8 = 9\nremaining = [numbers[2], numbers[3]]\nnew_numbers = [res] + remaining\nprint(new_numbers)\nResult: [9, 9, 12]",
+      "evaluation": {
+        "state": "[9, 9, 12]",
+        "is_final": false,
+        "heuristic_checks": {
+          "has_premature_24": false,
+          "max_abs_value": 12,
+          "has_huge_numbers": false,
+          "all_tiny_numbers": false,
+          "has_number_near_24": false,
+          "has_small_adjusters": true,
+          "promising_pattern": false,
+          "llm_boost_factor": 1.0
+        },
+        "llm_judgments": [
+          "likely",
+          "likely",
+          "likely"
+        ],
+        "reasoning": [
+          "LLM sees potential but is uncertain (judgments: ['likely', 'likely', 'likely'])"
+        ],
+        "score_breakdown": {
+          "sure_count": 0,
+          "likely_count": 3,
+          "impossible_count": 0,
+          "n_evaluate_sample": 3,
+          "raw_score": 3.0,
+          "boosted_score": 3.0,
+          "confidence_level": "medium"
+        },
+        "final_value": 3.0,
+        "llm_prompt": "<start_of_turn>user\nYou are evaluating whether the given numbers can still reach 24.\n\nRespond with ONLY one word:\nsure / likely / impossible\n\nImportant reasoning rules:\n\n1. Numbers above 24 can still be useful through subtraction.\n2. States containing exactly ONE non-integer value can be PROMISING,\n   especially if at least one remaining number is a small integer (≤ 6).\n3. Do NOT penalize fractions unless it is clear they cannot combine with\n   remaining numbers.\n4. If the state requires precise ordering of operations, answer \"likely\"\n   rather than \"impossible\".\n5. Answer \"impossible\" ONLY if no sequence of +, -, *, / can reasonably reach 24.\n\nExamples:\n\nNumbers: [10, 14]\nReasoning: 10 + 14 = 24\nAnswer: sure\n\nNumbers: [11, 12]\nReasoning: 11 + 12 = 23, no way to reach 24\nAnswer: impossible\n\nNumbers: [4, 4, 10]\nReasoning: (10 - 4) * 4 = 24\nAnswer: sure\n\nNumbers: [30, 4, 10]\nReasoning: 30 can be adjusted via subtraction\nAnswer: likely\n\nNumbers: [5/2, 3, 12]\nReasoning: Fraction can combine with 3 to adjust 12\nAnswer: likely\n\nNumbers: [5/2, 7, 9]\nReasoning: Fraction does not combine well with remaining numbers\nAnswer: impossible\n\nNumbers: [9, 9, 12]\nAnswer:<end_of_turn>\n<start_of_turn>model\n",
+        "from_cache": false,
+        "llm_raw_responses": [
+          "likely",
+          "likely",
+          "likely"
+        ]
+      }
+    },
+    {
+      "id": 4,
+      "state": "[1.5, 1, 9]",
+      "action": "[1.5, 1, 9]",
+      "value": 3.0,
+      "depth": 1,
+      "is_solution": false,
+      "is_pruned": false,
+      "parent_id": 1,
+      "children_ids": [
+        17,
+        18,
+        19,
+        20,
+        21
+      ],
+      "current_numbers": "",
+      "codeact": {
+        "thought": "Divide 12 by 8 to get 1.5. [12 / 8 = 1.5] → [1, 9, 1.5]",
+        "code": "numbers = [1, 8, 9, 12]\nres = numbers[3] / numbers[1]  # 12 / 8 = 1.5\nremaining = [numbers[0], numbers[2]]\nnew_numbers = [res] + remaining\nprint(new_numbers)",
+        "observation": "[1.5, 1, 9]"
+      },
+      "path_history": "Divide 12 by 8 to get 1.5. [12 / 8 = 1.5] → [1, 9, 1.5]\nCode: numbers = [1, 8, 9, 12]\nres = numbers[3] / numbers[1]  # 12 / 8 = 1.5\nremaining = [numbers[0], numbers[2]]\nnew_numbers = [res] + remaining\nprint(new_numbers)\nResult: [1.5, 1, 9]",
+      "evaluation": {
+        "state": "[1.5, 1, 9]",
+        "is_final": false,
+        "heuristic_checks": {
+          "has_premature_24": false,
+          "max_abs_value": 9,
+          "has_huge_numbers": false,
+          "all_tiny_numbers": false,
+          "has_number_near_24": false,
+          "has_small_adjusters": true,
+          "promising_pattern": false,
+          "llm_boost_factor": 1.0
+        },
+        "llm_judgments": [
+          "likely",
+          "likely",
+          "likely"
+        ],
+        "reasoning": [
+          "LLM sees potential but is uncertain (judgments: ['likely', 'likely', 'likely'])"
+        ],
+        "score_breakdown": {
+          "sure_count": 0,
+          "likely_count": 3,
+          "impossible_count": 0,
+          "n_evaluate_sample": 3,
+          "raw_score": 3.0,
+          "boosted_score": 3.0,
+          "confidence_level": "medium"
+        },
+        "final_value": 3.0,
+        "llm_prompt": "<start_of_turn>user\nYou are evaluating whether the given numbers can still reach 24.\n\nRespond with ONLY one word:\nsure / likely / impossible\n\nImportant reasoning rules:\n\n1. Numbers above 24 can still be useful through subtraction.\n2. States containing exactly ONE non-integer value can be PROMISING,\n   especially if at least one remaining number is a small integer (≤ 6).\n3. Do NOT penalize fractions unless it is clear they cannot combine with\n   remaining numbers.\n4. If the state requires precise ordering of operations, answer \"likely\"\n   rather than \"impossible\".\n5. Answer \"impossible\" ONLY if no sequence of +, -, *, / can reasonably reach 24.\n\nExamples:\n\nNumbers: [10, 14]\nReasoning: 10 + 14 = 24\nAnswer: sure\n\nNumbers: [11, 12]\nReasoning: 11 + 12 = 23, no way to reach 24\nAnswer: impossible\n\nNumbers: [4, 4, 10]\nReasoning: (10 - 4) * 4 = 24\nAnswer: sure\n\nNumbers: [30, 4, 10]\nReasoning: 30 can be adjusted via subtraction\nAnswer: likely\n\nNumbers: [5/2, 3, 12]\nReasoning: Fraction can combine with 3 to adjust 12\nAnswer: likely\n\nNumbers: [5/2, 7, 9]\nReasoning: Fraction does not combine well with remaining numbers\nAnswer: impossible\n\nNumbers: [1.5, 1, 9]\nAnswer:<end_of_turn>\n<start_of_turn>model\n",
+        "from_cache": false,
+        "llm_raw_responses": [
+          "likely",
+          "likely",
+          "likely"
+        ]
+      }
+    },
+    {
+      "id": 5,
+      "state": "[8, 8, 12]",
+      "action": "[8, 8, 12]",
+      "value": 3.0,
+      "depth": 1,
+      "is_solution": false,
+      "is_pruned": false,
+      "parent_id": 1,
+      "children_ids": [
+        22,
+        23,
+        24,
+        25,
+        26
+      ],
+      "current_numbers": "",
+      "codeact": {
+        "thought": "Subtract 1 from 9 to get 8. [9 - 1 = 8] → [8, 8, 12]",
+        "code": "numbers = [1, 8, 9, 12]\nres = numbers[2] - numbers[0]  # 9 - 1 = 8\nremaining = [numbers[1], numbers[3]]\nnew_numbers = [res] + remaining\nprint(new_numbers)",
+        "observation": "[8, 8, 12]"
+      },
+      "path_history": "Subtract 1 from 9 to get 8. [9 - 1 = 8] → [8, 8, 12]\nCode: numbers = [1, 8, 9, 12]\nres = numbers[2] - numbers[0]  # 9 - 1 = 8\nremaining = [numbers[1], numbers[3]]\nnew_numbers = [res] + remaining\nprint(new_numbers)\nResult: [8, 8, 12]",
+      "evaluation": {
+        "state": "[8, 8, 12]",
+        "is_final": false,
+        "heuristic_checks": {
+          "has_premature_24": false,
+          "max_abs_value": 12,
+          "has_huge_numbers": false,
+          "all_tiny_numbers": false,
+          "has_number_near_24": false,
+          "has_small_adjusters": true,
+          "promising_pattern": false,
+          "llm_boost_factor": 1.0
+        },
+        "llm_judgments": [
+          "likely",
+          "likely",
+          "likely"
+        ],
+        "reasoning": [
+          "LLM sees potential but is uncertain (judgments: ['likely', 'likely', 'likely'])"
+        ],
+        "score_breakdown": {
+          "sure_count": 0,
+          "likely_count": 3,
+          "impossible_count": 0,
+          "n_evaluate_sample": 3,
+          "raw_score": 3.0,
+          "boosted_score": 3.0,
+          "confidence_level": "medium"
+        },
+        "final_value": 3.0,
+        "llm_prompt": "<start_of_turn>user\nYou are evaluating whether the given numbers can still reach 24.\n\nRespond with ONLY one word:\nsure / likely / impossible\n\nImportant reasoning rules:\n\n1. Numbers above 24 can still be useful through subtraction.\n2. States containing exactly ONE non-integer value can be PROMISING,\n   especially if at least one remaining number is a small integer (≤ 6).\n3. Do NOT penalize fractions unless it is clear they cannot combine with\n   remaining numbers.\n4. If the state requires precise ordering of operations, answer \"likely\"\n   rather than \"impossible\".\n5. Answer \"impossible\" ONLY if no sequence of +, -, *, / can reasonably reach 24.\n\nExamples:\n\nNumbers: [10, 14]\nReasoning: 10 + 14 = 24\nAnswer: sure\n\nNumbers: [11, 12]\nReasoning: 11 + 12 = 23, no way to reach 24\nAnswer: impossible\n\nNumbers: [4, 4, 10]\nReasoning: (10 - 4) * 4 = 24\nAnswer: sure\n\nNumbers: [30, 4, 10]\nReasoning: 30 can be adjusted via subtraction\nAnswer: likely\n\nNumbers: [5/2, 3, 12]\nReasoning: Fraction can combine with 3 to adjust 12\nAnswer: likely\n\nNumbers: [5/2, 7, 9]\nReasoning: Fraction does not combine well with remaining numbers\nAnswer: impossible\n\nNumbers: [8, 8, 12]\nAnswer:<end_of_turn>\n<start_of_turn>model\n",
+        "from_cache": false,
+        "llm_raw_responses": [
+          "likely",
+          "likely",
+          "likely"
+        ]
+      }
+    },
+    {
+      "id": 6,
+      "state": "[108, 1, 8]",
+      "action": "[108, 1, 8]",
+      "value": 3.0,
+      "depth": 1,
+      "is_solution": false,
+      "is_pruned": false,
+      "parent_id": 1,
+      "children_ids": [
+        27,
+        28,
+        29,
+        30,
+        31
+      ],
+      "current_numbers": "",
+      "codeact": {
+        "thought": "Multiply 9 and 12 to get 108. [9 * 12 = 108] → [1, 8, 108]",
+        "code": "numbers = [1, 8, 9, 12]\nres = numbers[2] * numbers[3]  # 9 * 12 = 108\nremaining = [numbers[0], numbers[1]]\nnew_numbers = [res] + remaining\nprint(new_numbers)",
+        "observation": "[108, 1, 8]"
+      },
+      "path_history": "Multiply 9 and 12 to get 108. [9 * 12 = 108] → [1, 8, 108]\nCode: numbers = [1, 8, 9, 12]\nres = numbers[2] * numbers[3]  # 9 * 12 = 108\nremaining = [numbers[0], numbers[1]]\nnew_numbers = [res] + remaining\nprint(new_numbers)\nResult: [108, 1, 8]",
+      "evaluation": {
+        "state": "[108, 1, 8]",
+        "is_final": false,
+        "heuristic_checks": {
+          "has_premature_24": false,
+          "max_abs_value": 108,
+          "has_huge_numbers": false,
+          "all_tiny_numbers": false,
+          "has_number_near_24": false,
+          "has_small_adjusters": true,
+          "promising_pattern": false,
+          "llm_boost_factor": 1.0
+        },
+        "llm_judgments": [
+          "likely",
+          "likely",
+          "likely"
+        ],
+        "reasoning": [
+          "LLM sees potential but is uncertain (judgments: ['likely', 'likely', 'likely'])"
+        ],
+        "score_breakdown": {
+          "sure_count": 0,
+          "likely_count": 3,
+          "impossible_count": 0,
+          "n_evaluate_sample": 3,
+          "raw_score": 3.0,
+          "boosted_score": 3.0,
+          "confidence_level": "medium"
+        },
+        "final_value": 3.0,
+        "llm_prompt": "<start_of_turn>user\nYou are evaluating whether the given numbers can still reach 24.\n\nRespond with ONLY one word:\nsure / likely / impossible\n\nImportant reasoning rules:\n\n1. Numbers above 24 can still be useful through subtraction.\n2. States containing exactly ONE non-integer value can be PROMISING,\n   especially if at least one remaining number is a small integer (≤ 6).\n3. Do NOT penalize fractions unless it is clear they cannot combine with\n   remaining numbers.\n4. If the state requires precise ordering of operations, answer \"likely\"\n   rather than \"impossible\".\n5. Answer \"impossible\" ONLY if no sequence of +, -, *, / can reasonably reach 24.\n\nExamples:\n\nNumbers: [10, 14]\nReasoning: 10 + 14 = 24\nAnswer: sure\n\nNumbers: [11, 12]\nReasoning: 11 + 12 = 23, no way to reach 24\nAnswer: impossible\n\nNumbers: [4, 4, 10]\nReasoning: (10 - 4) * 4 = 24\nAnswer: sure\n\nNumbers: [30, 4, 10]\nReasoning: 30 can be adjusted via subtraction\nAnswer: likely\n\nNumbers: [5/2, 3, 12]\nReasoning: Fraction can combine with 3 to adjust 12\nAnswer: likely\n\nNumbers: [5/2, 7, 9]\nReasoning: Fraction does not combine well with remaining numbers\nAnswer: impossible\n\nNumbers: [108, 1, 8]\nAnswer:<end_of_turn>\n<start_of_turn>model\n",
+        "from_cache": false,
+        "llm_raw_responses": [
+          "likely",
+          "likely",
+          "likely"
+        ]
+      }
+    },
+    {
+      "id": 7,
+      "state": "[17, 12]",
+      "action": "[17, 12]",
+      "value": 3.0,
+      "depth": 2,
+      "is_solution": false,
+      "is_pruned": false,
+      "parent_id": 2,
+      "children_ids": [
+        32,
+        33,
+        34,
+        35
+      ],
+      "current_numbers": "",
+      "codeact": {
+        "thought": "Add 8 and 9 to get 17 [8 + 9 = 17] → [17, 12]",
+        "code": "numbers = [8, 9, 12]\nres = numbers[0] + numbers[1]  # 8 + 9 = 17\nremaining = [numbers[2]]\nnew_numbers = [res] + remaining\nprint(new_numbers)",
+        "observation": "[17, 12]"
+      },
+      "path_history": "Multiply 1 and 8 to get 8. [1 * 8 = 8] → [8, 9, 12]\nCode: numbers = [1, 8, 9, 12]\nres = numbers[0] * numbers[1]  # 1 * 8 = 8\nremaining = [numbers[2], numbers[3]]\nnew_numbers = [res] + remaining\nprint(new_numbers)\nResult: [8, 9, 12]\nAdd 8 and 9 to get 17 [8 + 9 = 17] → [17, 12]\nCode: numbers = [8, 9, 12]\nres = numbers[0] + numbers[1]  # 8 + 9 = 17\nremaining = [numbers[2]]\nnew_numbers = [res] + remaining\nprint(new_numbers)\nResult: [17, 12]",
+      "evaluation": {
+        "state": "[17, 12]",
+        "is_final": false,
+        "heuristic_checks": {
+          "has_premature_24": false,
+          "max_abs_value": 17,
+          "has_huge_numbers": false,
+          "all_tiny_numbers": false,
+          "has_number_near_24": false,
+          "has_small_adjusters": false,
+          "promising_pattern": false,
+          "llm_boost_factor": 1.0
+        },
+        "llm_judgments": [
+          "likely",
+          "likely",
+          "likely"
+        ],
+        "reasoning": [
+          "LLM sees potential but is uncertain (judgments: ['likely', 'likely', 'likely'])"
+        ],
+        "score_breakdown": {
+          "sure_count": 0,
+          "likely_count": 3,
+          "impossible_count": 0,
+          "n_evaluate_sample": 3,
+          "raw_score": 3.0,
+          "boosted_score": 3.0,
+          "confidence_level": "medium"
+        },
+        "final_value": 3.0,
+        "llm_prompt": "<start_of_turn>user\nYou are evaluating whether the given numbers can still reach 24.\n\nRespond with ONLY one word:\nsure / likely / impossible\n\nImportant reasoning rules:\n\n1. Numbers above 24 can still be useful through subtraction.\n2. States containing exactly ONE non-integer value can be PROMISING,\n   especially if at least one remaining number is a small integer (≤ 6).\n3. Do NOT penalize fractions unless it is clear they cannot combine with\n   remaining numbers.\n4. If the state requires precise ordering of operations, answer \"likely\"\n   rather than \"impossible\".\n5. Answer \"impossible\" ONLY if no sequence of +, -, *, / can reasonably reach 24.\n\nExamples:\n\nNumbers: [10, 14]\nReasoning: 10 + 14 = 24\nAnswer: sure\n\nNumbers: [11, 12]\nReasoning: 11 + 12 = 23, no way to reach 24\nAnswer: impossible\n\nNumbers: [4, 4, 10]\nReasoning: (10 - 4) * 4 = 24\nAnswer: sure\n\nNumbers: [30, 4, 10]\nReasoning: 30 can be adjusted via subtraction\nAnswer: likely\n\nNumbers: [5/2, 3, 12]\nReasoning: Fraction can combine with 3 to adjust 12\nAnswer: likely\n\nNumbers: [5/2, 7, 9]\nReasoning: Fraction does not combine well with remaining numbers\nAnswer: impossible\n\nNumbers: [17, 12]\nAnswer:<end_of_turn>\n<start_of_turn>model\n",
+        "from_cache": false,
+        "llm_raw_responses": [
+          "likely",
+          "likely",
+          "likely"
+        ]
+      }
+    },
+    {
+      "id": 8,
+      "state": "[72, 12]",
+      "action": "[72, 12]",
+      "value": 3.0,
+      "depth": 2,
+      "is_solution": false,
+      "is_pruned": false,
+      "parent_id": 2,
+      "children_ids": [
+        36,
+        37,
+        38,
+        39,
+        40
+      ],
+      "current_numbers": "",
+      "codeact": {
+        "thought": "Multiply 8 and 9 to get 72 [8 * 9 = 72] → [72, 12]",
+        "code": "numbers = [8, 9, 12]\nres = numbers[0] * numbers[1]  # 8 * 9 = 72\nremaining = [numbers[2]]\nnew_numbers = [res] + remaining\nprint(new_numbers)",
+        "observation": "[72, 12]"
+      },
+      "path_history": "Multiply 1 and 8 to get 8. [1 * 8 = 8] → [8, 9, 12]\nCode: numbers = [1, 8, 9, 12]\nres = numbers[0] * numbers[1]  # 1 * 8 = 8\nremaining = [numbers[2], numbers[3]]\nnew_numbers = [res] + remaining\nprint(new_numbers)\nResult: [8, 9, 12]\nMultiply 8 and 9 to get 72 [8 * 9 = 72] → [72, 12]\nCode: numbers = [8, 9, 12]\nres = numbers[0] * numbers[1]  # 8 * 9 = 72\nremaining = [numbers[2]]\nnew_numbers = [res] + remaining\nprint(new_numbers)\nResult: [72, 12]",
+      "evaluation": {
+        "state": "[72, 12]",
+        "is_final": false,
+        "heuristic_checks": {
+          "has_premature_24": false,
+          "max_abs_value": 72,
+          "has_huge_numbers": false,
+          "all_tiny_numbers": false,
+          "has_number_near_24": false,
+          "has_small_adjusters": false,
+          "promising_pattern": false,
+          "llm_boost_factor": 1.0
+        },
+        "llm_judgments": [
+          "likely",
+          "likely",
+          "likely"
+        ],
+        "reasoning": [
+          "LLM sees potential but is uncertain (judgments: ['likely', 'likely', 'likely'])"
+        ],
+        "score_breakdown": {
+          "sure_count": 0,
+          "likely_count": 3,
+          "impossible_count": 0,
+          "n_evaluate_sample": 3,
+          "raw_score": 3.0,
+          "boosted_score": 3.0,
+          "confidence_level": "medium"
+        },
+        "final_value": 3.0,
+        "llm_prompt": "<start_of_turn>user\nYou are evaluating whether the given numbers can still reach 24.\n\nRespond with ONLY one word:\nsure / likely / impossible\n\nImportant reasoning rules:\n\n1. Numbers above 24 can still be useful through subtraction.\n2. States containing exactly ONE non-integer value can be PROMISING,\n   especially if at least one remaining number is a small integer (≤ 6).\n3. Do NOT penalize fractions unless it is clear they cannot combine with\n   remaining numbers.\n4. If the state requires precise ordering of operations, answer \"likely\"\n   rather than \"impossible\".\n5. Answer \"impossible\" ONLY if no sequence of +, -, *, / can reasonably reach 24.\n\nExamples:\n\nNumbers: [10, 14]\nReasoning: 10 + 14 = 24\nAnswer: sure\n\nNumbers: [11, 12]\nReasoning: 11 + 12 = 23, no way to reach 24\nAnswer: impossible\n\nNumbers: [4, 4, 10]\nReasoning: (10 - 4) * 4 = 24\nAnswer: sure\n\nNumbers: [30, 4, 10]\nReasoning: 30 can be adjusted via subtraction\nAnswer: likely\n\nNumbers: [5/2, 3, 12]\nReasoning: Fraction can combine with 3 to adjust 12\nAnswer: likely\n\nNumbers: [5/2, 7, 9]\nReasoning: Fraction does not combine well with remaining numbers\nAnswer: impossible\n\nNumbers: [72, 12]\nAnswer:<end_of_turn>\n<start_of_turn>model\n",
+        "from_cache": false,
+        "llm_raw_responses": [
+          "likely",
+          "likely",
+          "likely"
+        ]
+      }
+    },
+    {
+      "id": 9,
+      "state": "[1.5, 9]",
+      "action": "[1.5, 9]",
+      "value": 3.0,
+      "depth": 2,
+      "is_solution": false,
+      "is_pruned": false,
+      "parent_id": 2,
+      "children_ids": [
+        41,
+        42,
+        43,
+        44,
+        45
+      ],
+      "current_numbers": "",
+      "codeact": {
+        "thought": "Divide 12 by 8 to get 1.5 [12 / 8 = 1.5] → [1.5, 9]",
+        "code": "numbers = [8, 9, 12]\nres = numbers[2] / numbers[0]  # 12 / 8 = 1.5\nremaining = [numbers[1]]\nnew_numbers = [res] + remaining\nprint(new_numbers)",
+        "observation": "[1.5, 9]"
+      },
+      "path_history": "Multiply 1 and 8 to get 8. [1 * 8 = 8] → [8, 9, 12]\nCode: numbers = [1, 8, 9, 12]\nres = numbers[0] * numbers[1]  # 1 * 8 = 8\nremaining = [numbers[2], numbers[3]]\nnew_numbers = [res] + remaining\nprint(new_numbers)\nResult: [8, 9, 12]\nDivide 12 by 8 to get 1.5 [12 / 8 = 1.5] → [1.5, 9]\nCode: numbers = [8, 9, 12]\nres = numbers[2] / numbers[0]  # 12 / 8 = 1.5\nremaining = [numbers[1]]\nnew_numbers = [res] + remaining\nprint(new_numbers)\nResult: [1.5, 9]",
+      "evaluation": {
+        "state": "[1.5, 9]",
+        "is_final": false,
+        "heuristic_checks": {
+          "has_premature_24": false,
+          "max_abs_value": 9,
+          "has_huge_numbers": false,
+          "all_tiny_numbers": false,
+          "has_number_near_24": false,
+          "has_small_adjusters": true,
+          "promising_pattern": false,
+          "llm_boost_factor": 1.0
+        },
+        "llm_judgments": [
+          "likely",
+          "likely",
+          "likely"
+        ],
+        "reasoning": [
+          "LLM sees potential but is uncertain (judgments: ['likely', 'likely', 'likely'])"
+        ],
+        "score_breakdown": {
+          "sure_count": 0,
+          "likely_count": 3,
+          "impossible_count": 0,
+          "n_evaluate_sample": 3,
+          "raw_score": 3.0,
+          "boosted_score": 3.0,
+          "confidence_level": "medium"
+        },
+        "final_value": 3.0,
+        "llm_prompt": "<start_of_turn>user\nYou are evaluating whether the given numbers can still reach 24.\n\nRespond with ONLY one word:\nsure / likely / impossible\n\nImportant reasoning rules:\n\n1. Numbers above 24 can still be useful through subtraction.\n2. States containing exactly ONE non-integer value can be PROMISING,\n   especially if at least one remaining number is a small integer (≤ 6).\n3. Do NOT penalize fractions unless it is clear they cannot combine with\n   remaining numbers.\n4. If the state requires precise ordering of operations, answer \"likely\"\n   rather than \"impossible\".\n5. Answer \"impossible\" ONLY if no sequence of +, -, *, / can reasonably reach 24.\n\nExamples:\n\nNumbers: [10, 14]\nReasoning: 10 + 14 = 24\nAnswer: sure\n\nNumbers: [11, 12]\nReasoning: 11 + 12 = 23, no way to reach 24\nAnswer: impossible\n\nNumbers: [4, 4, 10]\nReasoning: (10 - 4) * 4 = 24\nAnswer: sure\n\nNumbers: [30, 4, 10]\nReasoning: 30 can be adjusted via subtraction\nAnswer: likely\n\nNumbers: [5/2, 3, 12]\nReasoning: Fraction can combine with 3 to adjust 12\nAnswer: likely\n\nNumbers: [5/2, 7, 9]\nReasoning: Fraction does not combine well with remaining numbers\nAnswer: impossible\n\nNumbers: [1.5, 9]\nAnswer:<end_of_turn>\n<start_of_turn>model\n",
+        "from_cache": false,
+        "llm_raw_responses": [
+          "likely",
+          "likely",
+          "likely"
+        ]
+      }
+    },
+    {
+      "id": 10,
+      "state": "[4, 9]",
+      "action": "[4, 9]",
+      "value": 3.0,
+      "depth": 2,
+      "is_solution": false,
+      "is_pruned": false,
+      "parent_id": 2,
+      "children_ids": [
+        46,
+        47,
+        48,
+        49,
+        50
+      ],
+      "current_numbers": "",
+      "codeact": {
+        "thought": "Subtract 8 from 12 to get 4 [12 - 8 = 4] → [4, 9]",
+        "code": "numbers = [8, 9, 12]\nres = numbers[2] - numbers[0]  # 12 - 8 = 4\nremaining = [numbers[1]]\nnew_numbers = [res] + remaining\nprint(new_numbers)",
+        "observation": "[4, 9]"
+      },
+      "path_history": "Multiply 1 and 8 to get 8. [1 * 8 = 8] → [8, 9, 12]\nCode: numbers = [1, 8, 9, 12]\nres = numbers[0] * numbers[1]  # 1 * 8 = 8\nremaining = [numbers[2], numbers[3]]\nnew_numbers = [res] + remaining\nprint(new_numbers)\nResult: [8, 9, 12]\nSubtract 8 from 12 to get 4 [12 - 8 = 4] → [4, 9]\nCode: numbers = [8, 9, 12]\nres = numbers[2] - numbers[0]  # 12 - 8 = 4\nremaining = [numbers[1]]\nnew_numbers = [res] + remaining\nprint(new_numbers)\nResult: [4, 9]",
+      "evaluation": {
+        "state": "[4, 9]",
+        "is_final": false,
+        "heuristic_checks": {
+          "has_premature_24": false,
+          "max_abs_value": 9,
+          "has_huge_numbers": false,
+          "all_tiny_numbers": false,
+          "has_number_near_24": false,
+          "has_small_adjusters": true,
+          "promising_pattern": false,
+          "llm_boost_factor": 1.0
+        },
+        "llm_judgments": [
+          "likely",
+          "likely",
+          "likely"
+        ],
+        "reasoning": [
+          "LLM sees potential but is uncertain (judgments: ['likely', 'likely', 'likely'])"
+        ],
+        "score_breakdown": {
+          "sure_count": 0,
+          "likely_count": 3,
+          "impossible_count": 0,
+          "n_evaluate_sample": 3,
+          "raw_score": 3.0,
+          "boosted_score": 3.0,
+          "confidence_level": "medium"
+        },
+        "final_value": 3.0,
+        "llm_prompt": "<start_of_turn>user\nYou are evaluating whether the given numbers can still reach 24.\n\nRespond with ONLY one word:\nsure / likely / impossible\n\nImportant reasoning rules:\n\n1. Numbers above 24 can still be useful through subtraction.\n2. States containing exactly ONE non-integer value can be PROMISING,\n   especially if at least one remaining number is a small integer (≤ 6).\n3. Do NOT penalize fractions unless it is clear they cannot combine with\n   remaining numbers.\n4. If the state requires precise ordering of operations, answer \"likely\"\n   rather than \"impossible\".\n5. Answer \"impossible\" ONLY if no sequence of +, -, *, / can reasonably reach 24.\n\nExamples:\n\nNumbers: [10, 14]\nReasoning: 10 + 14 = 24\nAnswer: sure\n\nNumbers: [11, 12]\nReasoning: 11 + 12 = 23, no way to reach 24\nAnswer: impossible\n\nNumbers: [4, 4, 10]\nReasoning: (10 - 4) * 4 = 24\nAnswer: sure\n\nNumbers: [30, 4, 10]\nReasoning: 30 can be adjusted via subtraction\nAnswer: likely\n\nNumbers: [5/2, 3, 12]\nReasoning: Fraction can combine with 3 to adjust 12\nAnswer: likely\n\nNumbers: [5/2, 7, 9]\nReasoning: Fraction does not combine well with remaining numbers\nAnswer: impossible\n\nNumbers: [4, 9]\nAnswer:<end_of_turn>\n<start_of_turn>model\n",
+        "from_cache": false,
+        "llm_raw_responses": [
+          "likely",
+          "likely",
+          "likely"
+        ]
+      }
+    },
+    {
+      "id": 11,
+      "state": "[108, 8]",
+      "action": "[108, 8]",
+      "value": 3.0,
+      "depth": 2,
+      "is_solution": false,
+      "is_pruned": false,
+      "parent_id": 2,
+      "children_ids": [
+        51,
+        52,
+        53,
+        54,
+        55
+      ],
+      "current_numbers": "",
+      "codeact": {
+        "thought": "Multiply 9 and 12 to get 108 [9 * 12 = 108] → [108, 8]",
+        "code": "numbers = [8, 9, 12]\nres = numbers[1] * numbers[2]  # 9 * 12 = 108\nremaining = [numbers[0]]\nnew_numbers = [res] + remaining\nprint(new_numbers)",
+        "observation": "[108, 8]"
+      },
+      "path_history": "Multiply 1 and 8 to get 8. [1 * 8 = 8] → [8, 9, 12]\nCode: numbers = [1, 8, 9, 12]\nres = numbers[0] * numbers[1]  # 1 * 8 = 8\nremaining = [numbers[2], numbers[3]]\nnew_numbers = [res] + remaining\nprint(new_numbers)\nResult: [8, 9, 12]\nMultiply 9 and 12 to get 108 [9 * 12 = 108] → [108, 8]\nCode: numbers = [8, 9, 12]\nres = numbers[1] * numbers[2]  # 9 * 12 = 108\nremaining = [numbers[0]]\nnew_numbers = [res] + remaining\nprint(new_numbers)\nResult: [108, 8]",
+      "evaluation": {
+        "state": "[108, 8]",
+        "is_final": false,
+        "heuristic_checks": {
+          "has_premature_24": false,
+          "max_abs_value": 108,
+          "has_huge_numbers": false,
+          "all_tiny_numbers": false,
+          "has_number_near_24": false,
+          "has_small_adjusters": true,
+          "promising_pattern": false,
+          "llm_boost_factor": 1.0
+        },
+        "llm_judgments": [
+          "likely",
+          "likely",
+          "likely"
+        ],
+        "reasoning": [
+          "LLM sees potential but is uncertain (judgments: ['likely', 'likely', 'likely'])"
+        ],
+        "score_breakdown": {
+          "sure_count": 0,
+          "likely_count": 3,
+          "impossible_count": 0,
+          "n_evaluate_sample": 3,
+          "raw_score": 3.0,
+          "boosted_score": 3.0,
+          "confidence_level": "medium"
+        },
+        "final_value": 3.0,
+        "llm_prompt": "<start_of_turn>user\nYou are evaluating whether the given numbers can still reach 24.\n\nRespond with ONLY one word:\nsure / likely / impossible\n\nImportant reasoning rules:\n\n1. Numbers above 24 can still be useful through subtraction.\n2. States containing exactly ONE non-integer value can be PROMISING,\n   especially if at least one remaining number is a small integer (≤ 6).\n3. Do NOT penalize fractions unless it is clear they cannot combine with\n   remaining numbers.\n4. If the state requires precise ordering of operations, answer \"likely\"\n   rather than \"impossible\".\n5. Answer \"impossible\" ONLY if no sequence of +, -, *, / can reasonably reach 24.\n\nExamples:\n\nNumbers: [10, 14]\nReasoning: 10 + 14 = 24\nAnswer: sure\n\nNumbers: [11, 12]\nReasoning: 11 + 12 = 23, no way to reach 24\nAnswer: impossible\n\nNumbers: [4, 4, 10]\nReasoning: (10 - 4) * 4 = 24\nAnswer: sure\n\nNumbers: [30, 4, 10]\nReasoning: 30 can be adjusted via subtraction\nAnswer: likely\n\nNumbers: [5/2, 3, 12]\nReasoning: Fraction can combine with 3 to adjust 12\nAnswer: likely\n\nNumbers: [5/2, 7, 9]\nReasoning: Fraction does not combine well with remaining numbers\nAnswer: impossible\n\nNumbers: [108, 8]\nAnswer:<end_of_turn>\n<start_of_turn>model\n",
+        "from_cache": false,
+        "llm_raw_responses": [
+          "likely",
+          "likely",
+          "likely"
+        ]
+      }
+    },
+    {
+      "id": 12,
+      "state": "[18, 12]",
+      "action": "[18, 12]",
+      "value": 3.0,
+      "depth": 2,
+      "is_solution": false,
+      "is_pruned": false,
+      "parent_id": 3,
+      "children_ids": [
+        56,
+        57,
+        58,
+        59,
+        60
+      ],
+      "current_numbers": "",
+      "codeact": {
+        "thought": "Add 9 and 9 to get 18 [9 + 9 = 18] → [18, 12]",
+        "code": "numbers = [9, 9, 12]\nres = numbers[0] + numbers[1]  # 9 + 9 = 18\nremaining = [numbers[2]]\nnew_numbers = [res] + remaining\nprint(new_numbers)",
+        "observation": "[18, 12]"
+      },
+      "path_history": "Add 1 and 8 to get 9. [1 + 8 = 9] → [9, 9, 12]\nCode: numbers = [1, 8, 9, 12]\nres = numbers[0] + numbers[1]  # 1 + 8 = 9\nremaining = [numbers[2], numbers[3]]\nnew_numbers = [res] + remaining\nprint(new_numbers)\nResult: [9, 9, 12]\nAdd 9 and 9 to get 18 [9 + 9 = 18] → [18, 12]\nCode: numbers = [9, 9, 12]\nres = numbers[0] + numbers[1]  # 9 + 9 = 18\nremaining = [numbers[2]]\nnew_numbers = [res] + remaining\nprint(new_numbers)\nResult: [18, 12]",
+      "evaluation": {
+        "state": "[18, 12]",
+        "is_final": false,
+        "heuristic_checks": {
+          "has_premature_24": false,
+          "max_abs_value": 18,
+          "has_huge_numbers": false,
+          "all_tiny_numbers": false,
+          "has_number_near_24": false,
+          "has_small_adjusters": false,
+          "promising_pattern": false,
+          "llm_boost_factor": 1.0
+        },
+        "llm_judgments": [
+          "likely",
+          "likely",
+          "likely"
+        ],
+        "reasoning": [
+          "LLM sees potential but is uncertain (judgments: ['likely', 'likely', 'likely'])"
+        ],
+        "score_breakdown": {
+          "sure_count": 0,
+          "likely_count": 3,
+          "impossible_count": 0,
+          "n_evaluate_sample": 3,
+          "raw_score": 3.0,
+          "boosted_score": 3.0,
+          "confidence_level": "medium"
+        },
+        "final_value": 3.0,
+        "llm_prompt": "<start_of_turn>user\nYou are evaluating whether the given numbers can still reach 24.\n\nRespond with ONLY one word:\nsure / likely / impossible\n\nImportant reasoning rules:\n\n1. Numbers above 24 can still be useful through subtraction.\n2. States containing exactly ONE non-integer value can be PROMISING,\n   especially if at least one remaining number is a small integer (≤ 6).\n3. Do NOT penalize fractions unless it is clear they cannot combine with\n   remaining numbers.\n4. If the state requires precise ordering of operations, answer \"likely\"\n   rather than \"impossible\".\n5. Answer \"impossible\" ONLY if no sequence of +, -, *, / can reasonably reach 24.\n\nExamples:\n\nNumbers: [10, 14]\nReasoning: 10 + 14 = 24\nAnswer: sure\n\nNumbers: [11, 12]\nReasoning: 11 + 12 = 23, no way to reach 24\nAnswer: impossible\n\nNumbers: [4, 4, 10]\nReasoning: (10 - 4) * 4 = 24\nAnswer: sure\n\nNumbers: [30, 4, 10]\nReasoning: 30 can be adjusted via subtraction\nAnswer: likely\n\nNumbers: [5/2, 3, 12]\nReasoning: Fraction can combine with 3 to adjust 12\nAnswer: likely\n\nNumbers: [5/2, 7, 9]\nReasoning: Fraction does not combine well with remaining numbers\nAnswer: impossible\n\nNumbers: [18, 12]\nAnswer:<end_of_turn>\n<start_of_turn>model\n",
+        "from_cache": false,
+        "llm_raw_responses": [
+          "likely",
+          "likely",
+          "likely"
+        ]
+      }
+    },
+    {
+      "id": 13,
+      "state": "[3, 9]",
+      "action": "[3, 9]",
+      "value": 0.003,
+      "depth": 2,
+      "is_solution": false,
+      "is_pruned": true,
+      "parent_id": 3,
+      "children_ids": [],
+      "current_numbers": "",
+      "codeact": {
+        "thought": "Subtract 9 from 12 to get 3 [12 - 9 = 3] → [9, 3]",
+        "code": "numbers = [9, 9, 12]\nres = numbers[2] - numbers[1]  # 12 - 9 = 3\nremaining = [numbers[0]]\nnew_numbers = [res] + remaining\nprint(new_numbers)",
+        "observation": "[3, 9]"
+      },
+      "path_history": "Add 1 and 8 to get 9. [1 + 8 = 9] → [9, 9, 12]\nCode: numbers = [1, 8, 9, 12]\nres = numbers[0] + numbers[1]  # 1 + 8 = 9\nremaining = [numbers[2], numbers[3]]\nnew_numbers = [res] + remaining\nprint(new_numbers)\nResult: [9, 9, 12]\nSubtract 9 from 12 to get 3 [12 - 9 = 3] → [9, 3]\nCode: numbers = [9, 9, 12]\nres = numbers[2] - numbers[1]  # 12 - 9 = 3\nremaining = [numbers[0]]\nnew_numbers = [res] + remaining\nprint(new_numbers)\nResult: [3, 9]",
+      "evaluation": {
+        "state": "[3, 9]",
+        "is_final": false,
+        "heuristic_checks": {
+          "has_premature_24": false,
+          "max_abs_value": 9,
+          "has_huge_numbers": false,
+          "all_tiny_numbers": false,
+          "has_number_near_24": false,
+          "has_small_adjusters": true,
+          "promising_pattern": false,
+          "llm_boost_factor": 1.0
+        },
+        "llm_judgments": [
+          "impossible",
+          "impossible",
+          "impossible"
+        ],
+        "reasoning": [
+          "LLM judges this path as impossible (judgments: ['impossible', 'impossible', 'impossible'])"
+        ],
+        "score_breakdown": {
+          "sure_count": 0,
+          "likely_count": 0,
+          "impossible_count": 3,
+          "n_evaluate_sample": 3,
+          "raw_score": 0.003,
+          "boosted_score": 0.003,
+          "confidence_level": "very_low"
+        },
+        "final_value": 0.003,
+        "llm_prompt": "<start_of_turn>user\nYou are evaluating whether the given numbers can still reach 24.\n\nRespond with ONLY one word:\nsure / likely / impossible\n\nImportant reasoning rules:\n\n1. Numbers above 24 can still be useful through subtraction.\n2. States containing exactly ONE non-integer value can be PROMISING,\n   especially if at least one remaining number is a small integer (≤ 6).\n3. Do NOT penalize fractions unless it is clear they cannot combine with\n   remaining numbers.\n4. If the state requires precise ordering of operations, answer \"likely\"\n   rather than \"impossible\".\n5. Answer \"impossible\" ONLY if no sequence of +, -, *, / can reasonably reach 24.\n\nExamples:\n\nNumbers: [10, 14]\nReasoning: 10 + 14 = 24\nAnswer: sure\n\nNumbers: [11, 12]\nReasoning: 11 + 12 = 23, no way to reach 24\nAnswer: impossible\n\nNumbers: [4, 4, 10]\nReasoning: (10 - 4) * 4 = 24\nAnswer: sure\n\nNumbers: [30, 4, 10]\nReasoning: 30 can be adjusted via subtraction\nAnswer: likely\n\nNumbers: [5/2, 3, 12]\nReasoning: Fraction can combine with 3 to adjust 12\nAnswer: likely\n\nNumbers: [5/2, 7, 9]\nReasoning: Fraction does not combine well with remaining numbers\nAnswer: impossible\n\nNumbers: [3, 9]\nAnswer:<end_of_turn>\n<start_of_turn>model\n",
+        "from_cache": false,
+        "llm_raw_responses": [
+          "impossible",
+          "impossible",
+          "impossible"
+        ]
+      }
+    },
+    {
+      "id": 14,
+      "state": "[108, 9]",
+      "action": "[108, 9]",
+      "value": 3.0,
+      "depth": 2,
+      "is_solution": false,
+      "is_pruned": false,
+      "parent_id": 3,
+      "children_ids": [
+        61,
+        62,
+        63,
+        64,
+        65
+      ],
+      "current_numbers": "",
+      "codeact": {
+        "thought": "Multiply 9 and 12 to get 108 [9 * 12 = 108] → [108, 9]",
+        "code": "numbers = [9, 9, 12]\nres = numbers[0] * numbers[2]  # 9 * 12 = 108\nremaining = [numbers[1]]\nnew_numbers = [res] + remaining\nprint(new_numbers)",
+        "observation": "[108, 9]"
+      },
+      "path_history": "Add 1 and 8 to get 9. [1 + 8 = 9] → [9, 9, 12]\nCode: numbers = [1, 8, 9, 12]\nres = numbers[0] + numbers[1]  # 1 + 8 = 9\nremaining = [numbers[2], numbers[3]]\nnew_numbers = [res] + remaining\nprint(new_numbers)\nResult: [9, 9, 12]\nMultiply 9 and 12 to get 108 [9 * 12 = 108] → [108, 9]\nCode: numbers = [9, 9, 12]\nres = numbers[0] * numbers[2]  # 9 * 12 = 108\nremaining = [numbers[1]]\nnew_numbers = [res] + remaining\nprint(new_numbers)\nResult: [108, 9]",
+      "evaluation": {
+        "state": "[108, 9]",
+        "is_final": false,
+        "heuristic_checks": {
+          "has_premature_24": false,
+          "max_abs_value": 108,
+          "has_huge_numbers": false,
+          "all_tiny_numbers": false,
+          "has_number_near_24": false,
+          "has_small_adjusters": true,
+          "promising_pattern": false,
+          "llm_boost_factor": 1.0
+        },
+        "llm_judgments": [
+          "likely",
+          "likely",
+          "likely"
+        ],
+        "reasoning": [
+          "LLM sees potential but is uncertain (judgments: ['likely', 'likely', 'likely'])"
+        ],
+        "score_breakdown": {
+          "sure_count": 0,
+          "likely_count": 3,
+          "impossible_count": 0,
+          "n_evaluate_sample": 3,
+          "raw_score": 3.0,
+          "boosted_score": 3.0,
+          "confidence_level": "medium"
+        },
+        "final_value": 3.0,
+        "llm_prompt": "<start_of_turn>user\nYou are evaluating whether the given numbers can still reach 24.\n\nRespond with ONLY one word:\nsure / likely / impossible\n\nImportant reasoning rules:\n\n1. Numbers above 24 can still be useful through subtraction.\n2. States containing exactly ONE non-integer value can be PROMISING,\n   especially if at least one remaining number is a small integer (≤ 6).\n3. Do NOT penalize fractions unless it is clear they cannot combine with\n   remaining numbers.\n4. If the state requires precise ordering of operations, answer \"likely\"\n   rather than \"impossible\".\n5. Answer \"impossible\" ONLY if no sequence of +, -, *, / can reasonably reach 24.\n\nExamples:\n\nNumbers: [10, 14]\nReasoning: 10 + 14 = 24\nAnswer: sure\n\nNumbers: [11, 12]\nReasoning: 11 + 12 = 23, no way to reach 24\nAnswer: impossible\n\nNumbers: [4, 4, 10]\nReasoning: (10 - 4) * 4 = 24\nAnswer: sure\n\nNumbers: [30, 4, 10]\nReasoning: 30 can be adjusted via subtraction\nAnswer: likely\n\nNumbers: [5/2, 3, 12]\nReasoning: Fraction can combine with 3 to adjust 12\nAnswer: likely\n\nNumbers: [5/2, 7, 9]\nReasoning: Fraction does not combine well with remaining numbers\nAnswer: impossible\n\nNumbers: [108, 9]\nAnswer:<end_of_turn>\n<start_of_turn>model\n",
+        "from_cache": false,
+        "llm_raw_responses": [
+          "likely",
+          "likely",
+          "likely"
+        ]
+      }
+    },
+    {
+      "id": 15,
+      "state": "[1.3333333333333333, 9]",
+      "action": "[1.3333333333333333, 9]",
+      "value": 3.0,
+      "depth": 2,
+      "is_solution": false,
+      "is_pruned": false,
+      "parent_id": 3,
+      "children_ids": [
+        66,
+        67,
+        68,
+        69
+      ],
+      "current_numbers": "",
+      "codeact": {
+        "thought": "Divide 12 by 9 to get 4/3 [12 / 9 = 1.333...] → [9, 4/3]",
+        "code": "numbers = [9, 9, 12]\nres = numbers[2] / numbers[1]  # 12 / 9 = 1.333...\nremaining = [numbers[0]]\nnew_numbers = [res] + remaining\nprint(new_numbers)",
+        "observation": "[1.3333333333333333, 9]"
+      },
+      "path_history": "Add 1 and 8 to get 9. [1 + 8 = 9] → [9, 9, 12]\nCode: numbers = [1, 8, 9, 12]\nres = numbers[0] + numbers[1]  # 1 + 8 = 9\nremaining = [numbers[2], numbers[3]]\nnew_numbers = [res] + remaining\nprint(new_numbers)\nResult: [9, 9, 12]\nDivide 12 by 9 to get 4/3 [12 / 9 = 1.333...] → [9, 4/3]\nCode: numbers = [9, 9, 12]\nres = numbers[2] / numbers[1]  # 12 / 9 = 1.333...\nremaining = [numbers[0]]\nnew_numbers = [res] + remaining\nprint(new_numbers)\nResult: [1.3333333333333333, 9]",
+      "evaluation": {
+        "state": "[1.3333333333333333, 9]",
+        "is_final": false,
+        "heuristic_checks": {
+          "has_premature_24": false,
+          "max_abs_value": 9,
+          "has_huge_numbers": false,
+          "all_tiny_numbers": false,
+          "has_number_near_24": false,
+          "has_small_adjusters": true,
+          "promising_pattern": false,
+          "llm_boost_factor": 1.0
+        },
+        "llm_judgments": [
+          "likely",
+          "likely",
+          "likely"
+        ],
+        "reasoning": [
+          "LLM sees potential but is uncertain (judgments: ['likely', 'likely', 'likely'])"
+        ],
+        "score_breakdown": {
+          "sure_count": 0,
+          "likely_count": 3,
+          "impossible_count": 0,
+          "n_evaluate_sample": 3,
+          "raw_score": 3.0,
+          "boosted_score": 3.0,
+          "confidence_level": "medium"
+        },
+        "final_value": 3.0,
+        "llm_prompt": "<start_of_turn>user\nYou are evaluating whether the given numbers can still reach 24.\n\nRespond with ONLY one word:\nsure / likely / impossible\n\nImportant reasoning rules:\n\n1. Numbers above 24 can still be useful through subtraction.\n2. States containing exactly ONE non-integer value can be PROMISING,\n   especially if at least one remaining number is a small integer (≤ 6).\n3. Do NOT penalize fractions unless it is clear they cannot combine with\n   remaining numbers.\n4. If the state requires precise ordering of operations, answer \"likely\"\n   rather than \"impossible\".\n5. Answer \"impossible\" ONLY if no sequence of +, -, *, / can reasonably reach 24.\n\nExamples:\n\nNumbers: [10, 14]\nReasoning: 10 + 14 = 24\nAnswer: sure\n\nNumbers: [11, 12]\nReasoning: 11 + 12 = 23, no way to reach 24\nAnswer: impossible\n\nNumbers: [4, 4, 10]\nReasoning: (10 - 4) * 4 = 24\nAnswer: sure\n\nNumbers: [30, 4, 10]\nReasoning: 30 can be adjusted via subtraction\nAnswer: likely\n\nNumbers: [5/2, 3, 12]\nReasoning: Fraction can combine with 3 to adjust 12\nAnswer: likely\n\nNumbers: [5/2, 7, 9]\nReasoning: Fraction does not combine well with remaining numbers\nAnswer: impossible\n\nNumbers: [1.3333333333333333, 9]\nAnswer:<end_of_turn>\n<start_of_turn>model\n",
+        "from_cache": false,
+        "llm_raw_responses": [
+          "likely",
+          "likely",
+          "likely"
+        ]
+      }
+    },
+    {
+      "id": 16,
+      "state": "[81, 12]",
+      "action": "[81, 12]",
+      "value": 3.0,
+      "depth": 2,
+      "is_solution": false,
+      "is_pruned": false,
+      "parent_id": 3,
+      "children_ids": [
+        70,
+        71,
+        72,
+        73,
+        74
+      ],
+      "current_numbers": "",
+      "codeact": {
+        "thought": "Multiply 9 and 9 to get 81 [9 * 9 = 81] → [81, 12]",
+        "code": "numbers = [9, 9, 12]\nres = numbers[0] * numbers[1]  # 9 * 9 = 81\nremaining = [numbers[2]]\nnew_numbers = [res] + remaining\nprint(new_numbers)",
+        "observation": "[81, 12]"
+      },
+      "path_history": "Add 1 and 8 to get 9. [1 + 8 = 9] → [9, 9, 12]\nCode: numbers = [1, 8, 9, 12]\nres = numbers[0] + numbers[1]  # 1 + 8 = 9\nremaining = [numbers[2], numbers[3]]\nnew_numbers = [res] + remaining\nprint(new_numbers)\nResult: [9, 9, 12]\nMultiply 9 and 9 to get 81 [9 * 9 = 81] → [81, 12]\nCode: numbers = [9, 9, 12]\nres = numbers[0] * numbers[1]  # 9 * 9 = 81\nremaining = [numbers[2]]\nnew_numbers = [res] + remaining\nprint(new_numbers)\nResult: [81, 12]",
+      "evaluation": {
+        "state": "[81, 12]",
+        "is_final": false,
+        "heuristic_checks": {
+          "has_premature_24": false,
+          "max_abs_value": 81,
+          "has_huge_numbers": false,
+          "all_tiny_numbers": false,
+          "has_number_near_24": false,
+          "has_small_adjusters": false,
+          "promising_pattern": false,
+          "llm_boost_factor": 1.0
+        },
+        "llm_judgments": [
+          "likely",
+          "likely",
+          "likely"
+        ],
+        "reasoning": [
+          "LLM sees potential but is uncertain (judgments: ['likely', 'likely', 'likely'])"
+        ],
+        "score_breakdown": {
+          "sure_count": 0,
+          "likely_count": 3,
+          "impossible_count": 0,
+          "n_evaluate_sample": 3,
+          "raw_score": 3.0,
+          "boosted_score": 3.0,
+          "confidence_level": "medium"
+        },
+        "final_value": 3.0,
+        "llm_prompt": "<start_of_turn>user\nYou are evaluating whether the given numbers can still reach 24.\n\nRespond with ONLY one word:\nsure / likely / impossible\n\nImportant reasoning rules:\n\n1. Numbers above 24 can still be useful through subtraction.\n2. States containing exactly ONE non-integer value can be PROMISING,\n   especially if at least one remaining number is a small integer (≤ 6).\n3. Do NOT penalize fractions unless it is clear they cannot combine with\n   remaining numbers.\n4. If the state requires precise ordering of operations, answer \"likely\"\n   rather than \"impossible\".\n5. Answer \"impossible\" ONLY if no sequence of +, -, *, / can reasonably reach 24.\n\nExamples:\n\nNumbers: [10, 14]\nReasoning: 10 + 14 = 24\nAnswer: sure\n\nNumbers: [11, 12]\nReasoning: 11 + 12 = 23, no way to reach 24\nAnswer: impossible\n\nNumbers: [4, 4, 10]\nReasoning: (10 - 4) * 4 = 24\nAnswer: sure\n\nNumbers: [30, 4, 10]\nReasoning: 30 can be adjusted via subtraction\nAnswer: likely\n\nNumbers: [5/2, 3, 12]\nReasoning: Fraction can combine with 3 to adjust 12\nAnswer: likely\n\nNumbers: [5/2, 7, 9]\nReasoning: Fraction does not combine well with remaining numbers\nAnswer: impossible\n\nNumbers: [81, 12]\nAnswer:<end_of_turn>\n<start_of_turn>model\n",
+        "from_cache": false,
+        "llm_raw_responses": [
+          "likely",
+          "likely",
+          "likely"
+        ]
+      }
+    },
+    {
+      "id": 17,
+      "state": "[2.5, 9]",
+      "action": "[2.5, 9]",
+      "value": 3.0,
+      "depth": 2,
+      "is_solution": false,
+      "is_pruned": false,
+      "parent_id": 4,
+      "children_ids": [
+        75,
+        76,
+        77,
+        78,
+        79
+      ],
+      "current_numbers": "",
+      "codeact": {
+        "thought": "Add 1.5 and 1 to get 2.5 [1.5 + 1 = 2.5] → [2.5, 9]",
+        "code": "numbers = [1.5, 1, 9]\nres = numbers[0] + numbers[1]  # 1.5 + 1 = 2.5\nremaining = [numbers[2]]\nnew_numbers = [res] + remaining\nprint(new_numbers)",
+        "observation": "[2.5, 9]"
+      },
+      "path_history": "Divide 12 by 8 to get 1.5. [12 / 8 = 1.5] → [1, 9, 1.5]\nCode: numbers = [1, 8, 9, 12]\nres = numbers[3] / numbers[1]  # 12 / 8 = 1.5\nremaining = [numbers[0], numbers[2]]\nnew_numbers = [res] + remaining\nprint(new_numbers)\nResult: [1.5, 1, 9]\nAdd 1.5 and 1 to get 2.5 [1.5 + 1 = 2.5] → [2.5, 9]\nCode: numbers = [1.5, 1, 9]\nres = numbers[0] + numbers[1]  # 1.5 + 1 = 2.5\nremaining = [numbers[2]]\nnew_numbers = [res] + remaining\nprint(new_numbers)\nResult: [2.5, 9]",
+      "evaluation": {
+        "state": "[2.5, 9]",
+        "is_final": false,
+        "heuristic_checks": {
+          "has_premature_24": false,
+          "max_abs_value": 9,
+          "has_huge_numbers": false,
+          "all_tiny_numbers": false,
+          "has_number_near_24": false,
+          "has_small_adjusters": true,
+          "promising_pattern": false,
+          "llm_boost_factor": 1.0
+        },
+        "llm_judgments": [
+          "likely",
+          "likely",
+          "likely"
+        ],
+        "reasoning": [
+          "LLM sees potential but is uncertain (judgments: ['likely', 'likely', 'likely'])"
+        ],
+        "score_breakdown": {
+          "sure_count": 0,
+          "likely_count": 3,
+          "impossible_count": 0,
+          "n_evaluate_sample": 3,
+          "raw_score": 3.0,
+          "boosted_score": 3.0,
+          "confidence_level": "medium"
+        },
+        "final_value": 3.0,
+        "llm_prompt": "<start_of_turn>user\nYou are evaluating whether the given numbers can still reach 24.\n\nRespond with ONLY one word:\nsure / likely / impossible\n\nImportant reasoning rules:\n\n1. Numbers above 24 can still be useful through subtraction.\n2. States containing exactly ONE non-integer value can be PROMISING,\n   especially if at least one remaining number is a small integer (≤ 6).\n3. Do NOT penalize fractions unless it is clear they cannot combine with\n   remaining numbers.\n4. If the state requires precise ordering of operations, answer \"likely\"\n   rather than \"impossible\".\n5. Answer \"impossible\" ONLY if no sequence of +, -, *, / can reasonably reach 24.\n\nExamples:\n\nNumbers: [10, 14]\nReasoning: 10 + 14 = 24\nAnswer: sure\n\nNumbers: [11, 12]\nReasoning: 11 + 12 = 23, no way to reach 24\nAnswer: impossible\n\nNumbers: [4, 4, 10]\nReasoning: (10 - 4) * 4 = 24\nAnswer: sure\n\nNumbers: [30, 4, 10]\nReasoning: 30 can be adjusted via subtraction\nAnswer: likely\n\nNumbers: [5/2, 3, 12]\nReasoning: Fraction can combine with 3 to adjust 12\nAnswer: likely\n\nNumbers: [5/2, 7, 9]\nReasoning: Fraction does not combine well with remaining numbers\nAnswer: impossible\n\nNumbers: [2.5, 9]\nAnswer:<end_of_turn>\n<start_of_turn>model\n",
+        "from_cache": false,
+        "llm_raw_responses": [
+          "likely",
+          "likely",
+          "likely"
+        ]
+      }
+    },
+    {
+      "id": 18,
+      "state": "[1.5, 9]",
+      "action": "[1.5, 9]",
+      "value": 3.0,
+      "depth": 2,
+      "is_solution": false,
+      "is_pruned": true,
+      "parent_id": 4,
+      "children_ids": [],
+      "current_numbers": "",
+      "codeact": {
+        "thought": "Multiply 1.5 and 1 to get 1.5 [1.5 * 1 = 1.5] → [1.5, 9]",
+        "code": "numbers = [1.5, 1, 9]\nres = numbers[0] * numbers[1]  # 1.5 * 1 = 1.5\nremaining = [numbers[2]]\nnew_numbers = [res] + remaining\nprint(new_numbers)",
+        "observation": "[1.5, 9]"
+      },
+      "path_history": "Divide 12 by 8 to get 1.5. [12 / 8 = 1.5] → [1, 9, 1.5]\nCode: numbers = [1, 8, 9, 12]\nres = numbers[3] / numbers[1]  # 12 / 8 = 1.5\nremaining = [numbers[0], numbers[2]]\nnew_numbers = [res] + remaining\nprint(new_numbers)\nResult: [1.5, 1, 9]\nMultiply 1.5 and 1 to get 1.5 [1.5 * 1 = 1.5] → [1.5, 9]\nCode: numbers = [1.5, 1, 9]\nres = numbers[0] * numbers[1]  # 1.5 * 1 = 1.5\nremaining = [numbers[2]]\nnew_numbers = [res] + remaining\nprint(new_numbers)\nResult: [1.5, 9]",
+      "evaluation": {
+        "state": "[1.5, 9]",
+        "is_final": false,
+        "heuristic_checks": {
+          "has_premature_24": false,
+          "max_abs_value": 9,
+          "has_huge_numbers": false,
+          "all_tiny_numbers": false,
+          "has_number_near_24": false,
+          "has_small_adjusters": true,
+          "promising_pattern": false,
+          "llm_boost_factor": 1.0
+        },
+        "llm_judgments": [],
+        "reasoning": [
+          "Retrieved from cache (previously evaluated)"
+        ],
+        "score_breakdown": {},
+        "final_value": 3.0,
+        "llm_prompt": "<start_of_turn>user\nYou are evaluating whether the given numbers can still reach 24.\n\nRespond with ONLY one word:\nsure / likely / impossible\n\nImportant reasoning rules:\n\n1. Numbers above 24 can still be useful through subtraction.\n2. States containing exactly ONE non-integer value can be PROMISING,\n   especially if at least one remaining number is a small integer (≤ 6).\n3. Do NOT penalize fractions unless it is clear they cannot combine with\n   remaining numbers.\n4. If the state requires precise ordering of operations, answer \"likely\"\n   rather than \"impossible\".\n5. Answer \"impossible\" ONLY if no sequence of +, -, *, / can reasonably reach 24.\n\nExamples:\n\nNumbers: [10, 14]\nReasoning: 10 + 14 = 24\nAnswer: sure\n\nNumbers: [11, 12]\nReasoning: 11 + 12 = 23, no way to reach 24\nAnswer: impossible\n\nNumbers: [4, 4, 10]\nReasoning: (10 - 4) * 4 = 24\nAnswer: sure\n\nNumbers: [30, 4, 10]\nReasoning: 30 can be adjusted via subtraction\nAnswer: likely\n\nNumbers: [5/2, 3, 12]\nReasoning: Fraction can combine with 3 to adjust 12\nAnswer: likely\n\nNumbers: [5/2, 7, 9]\nReasoning: Fraction does not combine well with remaining numbers\nAnswer: impossible\n\nNumbers: [1.5, 9]\nAnswer:<end_of_turn>\n<start_of_turn>model\n",
+        "from_cache": true
+      }
+    },
+    {
+      "id": 19,
+      "state": "[6.0, 1]",
+      "action": "[6.0, 1]",
+      "value": 3.0,
+      "depth": 2,
+      "is_solution": false,
+      "is_pruned": true,
+      "parent_id": 4,
+      "children_ids": [],
+      "current_numbers": "",
+      "codeact": {
+        "thought": "Divide 9 by 1.5 to get 6 [9 / 1.5 = 6] → [6, 1]",
+        "code": "numbers = [1.5, 1, 9]\nres = numbers[2] / numbers[0]  # 9 / 1.5 = 6\nremaining = [numbers[1]]\nnew_numbers = [res] + remaining\nprint(new_numbers)",
+        "observation": "[6.0, 1]"
+      },
+      "path_history": "Divide 12 by 8 to get 1.5. [12 / 8 = 1.5] → [1, 9, 1.5]\nCode: numbers = [1, 8, 9, 12]\nres = numbers[3] / numbers[1]  # 12 / 8 = 1.5\nremaining = [numbers[0], numbers[2]]\nnew_numbers = [res] + remaining\nprint(new_numbers)\nResult: [1.5, 1, 9]\nDivide 9 by 1.5 to get 6 [9 / 1.5 = 6] → [6, 1]\nCode: numbers = [1.5, 1, 9]\nres = numbers[2] / numbers[0]  # 9 / 1.5 = 6\nremaining = [numbers[1]]\nnew_numbers = [res] + remaining\nprint(new_numbers)\nResult: [6.0, 1]",
+      "evaluation": {
+        "state": "[6.0, 1]",
+        "is_final": false,
+        "heuristic_checks": {
+          "has_premature_24": false,
+          "max_abs_value": 6.0,
+          "has_huge_numbers": false,
+          "all_tiny_numbers": false,
+          "has_number_near_24": false,
+          "has_small_adjusters": true,
+          "promising_pattern": false,
+          "llm_boost_factor": 1.0
+        },
+        "llm_judgments": [
+          "likely",
+          "likely",
+          "likely"
+        ],
+        "reasoning": [
+          "LLM sees potential but is uncertain (judgments: ['likely', 'likely', 'likely'])"
+        ],
+        "score_breakdown": {
+          "sure_count": 0,
+          "likely_count": 3,
+          "impossible_count": 0,
+          "n_evaluate_sample": 3,
+          "raw_score": 3.0,
+          "boosted_score": 3.0,
+          "confidence_level": "medium"
+        },
+        "final_value": 3.0,
+        "llm_prompt": "<start_of_turn>user\nYou are evaluating whether the given numbers can still reach 24.\n\nRespond with ONLY one word:\nsure / likely / impossible\n\nImportant reasoning rules:\n\n1. Numbers above 24 can still be useful through subtraction.\n2. States containing exactly ONE non-integer value can be PROMISING,\n   especially if at least one remaining number is a small integer (≤ 6).\n3. Do NOT penalize fractions unless it is clear they cannot combine with\n   remaining numbers.\n4. If the state requires precise ordering of operations, answer \"likely\"\n   rather than \"impossible\".\n5. Answer \"impossible\" ONLY if no sequence of +, -, *, / can reasonably reach 24.\n\nExamples:\n\nNumbers: [10, 14]\nReasoning: 10 + 14 = 24\nAnswer: sure\n\nNumbers: [11, 12]\nReasoning: 11 + 12 = 23, no way to reach 24\nAnswer: impossible\n\nNumbers: [4, 4, 10]\nReasoning: (10 - 4) * 4 = 24\nAnswer: sure\n\nNumbers: [30, 4, 10]\nReasoning: 30 can be adjusted via subtraction\nAnswer: likely\n\nNumbers: [5/2, 3, 12]\nReasoning: Fraction can combine with 3 to adjust 12\nAnswer: likely\n\nNumbers: [5/2, 7, 9]\nReasoning: Fraction does not combine well with remaining numbers\nAnswer: impossible\n\nNumbers: [6.0, 1]\nAnswer:<end_of_turn>\n<start_of_turn>model\n",
+        "from_cache": false,
+        "llm_raw_responses": [
+          "likely",
+          "likely",
+          "likely"
+        ]
+      }
+    },
+    {
+      "id": 20,
+      "state": "[0.5, 9]",
+      "action": "[0.5, 9]",
+      "value": 3.0,
+      "depth": 2,
+      "is_solution": false,
+      "is_pruned": true,
+      "parent_id": 4,
+      "children_ids": [],
+      "current_numbers": "",
+      "codeact": {
+        "thought": "Subtract 1 from 1.5 to get 0.5 [1.5 - 1 = 0.5] → [0.5, 9]",
+        "code": "numbers = [1.5, 1, 9]\nres = numbers[0] - numbers[1]  # 1.5 - 1 = 0.5\nremaining = [numbers[2]]\nnew_numbers = [res] + remaining\nprint(new_numbers)",
+        "observation": "[0.5, 9]"
+      },
+      "path_history": "Divide 12 by 8 to get 1.5. [12 / 8 = 1.5] → [1, 9, 1.5]\nCode: numbers = [1, 8, 9, 12]\nres = numbers[3] / numbers[1]  # 12 / 8 = 1.5\nremaining = [numbers[0], numbers[2]]\nnew_numbers = [res] + remaining\nprint(new_numbers)\nResult: [1.5, 1, 9]\nSubtract 1 from 1.5 to get 0.5 [1.5 - 1 = 0.5] → [0.5, 9]\nCode: numbers = [1.5, 1, 9]\nres = numbers[0] - numbers[1]  # 1.5 - 1 = 0.5\nremaining = [numbers[2]]\nnew_numbers = [res] + remaining\nprint(new_numbers)\nResult: [0.5, 9]",
+      "evaluation": {
+        "state": "[0.5, 9]",
+        "is_final": false,
+        "heuristic_checks": {
+          "has_premature_24": false,
+          "max_abs_value": 9,
+          "has_huge_numbers": false,
+          "all_tiny_numbers": false,
+          "has_number_near_24": false,
+          "has_small_adjusters": true,
+          "promising_pattern": false,
+          "llm_boost_factor": 1.0
+        },
+        "llm_judgments": [
+          "likely",
+          "likely",
+          "likely"
+        ],
+        "reasoning": [
+          "LLM sees potential but is uncertain (judgments: ['likely', 'likely', 'likely'])"
+        ],
+        "score_breakdown": {
+          "sure_count": 0,
+          "likely_count": 3,
+          "impossible_count": 0,
+          "n_evaluate_sample": 3,
+          "raw_score": 3.0,
+          "boosted_score": 3.0,
+          "confidence_level": "medium"
+        },
+        "final_value": 3.0,
+        "llm_prompt": "<start_of_turn>user\nYou are evaluating whether the given numbers can still reach 24.\n\nRespond with ONLY one word:\nsure / likely / impossible\n\nImportant reasoning rules:\n\n1. Numbers above 24 can still be useful through subtraction.\n2. States containing exactly ONE non-integer value can be PROMISING,\n   especially if at least one remaining number is a small integer (≤ 6).\n3. Do NOT penalize fractions unless it is clear they cannot combine with\n   remaining numbers.\n4. If the state requires precise ordering of operations, answer \"likely\"\n   rather than \"impossible\".\n5. Answer \"impossible\" ONLY if no sequence of +, -, *, / can reasonably reach 24.\n\nExamples:\n\nNumbers: [10, 14]\nReasoning: 10 + 14 = 24\nAnswer: sure\n\nNumbers: [11, 12]\nReasoning: 11 + 12 = 23, no way to reach 24\nAnswer: impossible\n\nNumbers: [4, 4, 10]\nReasoning: (10 - 4) * 4 = 24\nAnswer: sure\n\nNumbers: [30, 4, 10]\nReasoning: 30 can be adjusted via subtraction\nAnswer: likely\n\nNumbers: [5/2, 3, 12]\nReasoning: Fraction can combine with 3 to adjust 12\nAnswer: likely\n\nNumbers: [5/2, 7, 9]\nReasoning: Fraction does not combine well with remaining numbers\nAnswer: impossible\n\nNumbers: [0.5, 9]\nAnswer:<end_of_turn>\n<start_of_turn>model\n",
+        "from_cache": false,
+        "llm_raw_responses": [
+          "likely",
+          "likely",
+          "likely"
+        ]
+      }
+    },
+    {
+      "id": 21,
+      "state": "[13.5, 1]",
+      "action": "[13.5, 1]",
+      "value": 3.0,
+      "depth": 2,
+      "is_solution": false,
+      "is_pruned": false,
+      "parent_id": 4,
+      "children_ids": [
+        80,
+        81,
+        82,
+        83
+      ],
+      "current_numbers": "",
+      "codeact": {
+        "thought": "Multiply 1.5 and 9 to get 13.5 [1.5 * 9 = 13.5] → [13.5, 1]",
+        "code": "numbers = [1.5, 1, 9]\nres = numbers[0] * numbers[2]  # 1.5 * 9 = 13.5\nremaining = [numbers[1]]\nnew_numbers = [res] + remaining\nprint(new_numbers)",
+        "observation": "[13.5, 1]"
+      },
+      "path_history": "Divide 12 by 8 to get 1.5. [12 / 8 = 1.5] → [1, 9, 1.5]\nCode: numbers = [1, 8, 9, 12]\nres = numbers[3] / numbers[1]  # 12 / 8 = 1.5\nremaining = [numbers[0], numbers[2]]\nnew_numbers = [res] + remaining\nprint(new_numbers)\nResult: [1.5, 1, 9]\nMultiply 1.5 and 9 to get 13.5 [1.5 * 9 = 13.5] → [13.5, 1]\nCode: numbers = [1.5, 1, 9]\nres = numbers[0] * numbers[2]  # 1.5 * 9 = 13.5\nremaining = [numbers[1]]\nnew_numbers = [res] + remaining\nprint(new_numbers)\nResult: [13.5, 1]",
+      "evaluation": {
+        "state": "[13.5, 1]",
+        "is_final": false,
+        "heuristic_checks": {
+          "has_premature_24": false,
+          "max_abs_value": 13.5,
+          "has_huge_numbers": false,
+          "all_tiny_numbers": false,
+          "has_number_near_24": false,
+          "has_small_adjusters": true,
+          "promising_pattern": false,
+          "llm_boost_factor": 1.0
+        },
+        "llm_judgments": [
+          "likely",
+          "likely",
+          "likely"
+        ],
+        "reasoning": [
+          "LLM sees potential but is uncertain (judgments: ['likely', 'likely', 'likely'])"
+        ],
+        "score_breakdown": {
+          "sure_count": 0,
+          "likely_count": 3,
+          "impossible_count": 0,
+          "n_evaluate_sample": 3,
+          "raw_score": 3.0,
+          "boosted_score": 3.0,
+          "confidence_level": "medium"
+        },
+        "final_value": 3.0,
+        "llm_prompt": "<start_of_turn>user\nYou are evaluating whether the given numbers can still reach 24.\n\nRespond with ONLY one word:\nsure / likely / impossible\n\nImportant reasoning rules:\n\n1. Numbers above 24 can still be useful through subtraction.\n2. States containing exactly ONE non-integer value can be PROMISING,\n   especially if at least one remaining number is a small integer (≤ 6).\n3. Do NOT penalize fractions unless it is clear they cannot combine with\n   remaining numbers.\n4. If the state requires precise ordering of operations, answer \"likely\"\n   rather than \"impossible\".\n5. Answer \"impossible\" ONLY if no sequence of +, -, *, / can reasonably reach 24.\n\nExamples:\n\nNumbers: [10, 14]\nReasoning: 10 + 14 = 24\nAnswer: sure\n\nNumbers: [11, 12]\nReasoning: 11 + 12 = 23, no way to reach 24\nAnswer: impossible\n\nNumbers: [4, 4, 10]\nReasoning: (10 - 4) * 4 = 24\nAnswer: sure\n\nNumbers: [30, 4, 10]\nReasoning: 30 can be adjusted via subtraction\nAnswer: likely\n\nNumbers: [5/2, 3, 12]\nReasoning: Fraction can combine with 3 to adjust 12\nAnswer: likely\n\nNumbers: [5/2, 7, 9]\nReasoning: Fraction does not combine well with remaining numbers\nAnswer: impossible\n\nNumbers: [13.5, 1]\nAnswer:<end_of_turn>\n<start_of_turn>model\n",
+        "from_cache": false,
+        "llm_raw_responses": [
+          "likely",
+          "likely",
+          "likely"
+        ]
+      }
+    },
+    {
+      "id": 22,
+      "state": "[16, 12]",
+      "action": "[16, 12]",
+      "value": 3.0,
+      "depth": 2,
+      "is_solution": false,
+      "is_pruned": true,
+      "parent_id": 5,
+      "children_ids": [],
+      "current_numbers": "",
+      "codeact": {
+        "thought": "Add 8 and 8 to get 16. [8 + 8 = 16] → [16, 12]",
+        "code": "numbers = [8, 8, 12]\nres = numbers[0] + numbers[1]  # 8 + 8 = 16\nremaining = [numbers[2]]\nnew_numbers = [res] + remaining\nprint(new_numbers)",
+        "observation": "[16, 12]"
+      },
+      "path_history": "Subtract 1 from 9 to get 8. [9 - 1 = 8] → [8, 8, 12]\nCode: numbers = [1, 8, 9, 12]\nres = numbers[2] - numbers[0]  # 9 - 1 = 8\nremaining = [numbers[1], numbers[3]]\nnew_numbers = [res] + remaining\nprint(new_numbers)\nResult: [8, 8, 12]\nAdd 8 and 8 to get 16. [8 + 8 = 16] → [16, 12]\nCode: numbers = [8, 8, 12]\nres = numbers[0] + numbers[1]  # 8 + 8 = 16\nremaining = [numbers[2]]\nnew_numbers = [res] + remaining\nprint(new_numbers)\nResult: [16, 12]",
+      "evaluation": {
+        "state": "[16, 12]",
+        "is_final": false,
+        "heuristic_checks": {
+          "has_premature_24": false,
+          "max_abs_value": 16,
+          "has_huge_numbers": false,
+          "all_tiny_numbers": false,
+          "has_number_near_24": false,
+          "has_small_adjusters": false,
+          "promising_pattern": false,
+          "llm_boost_factor": 1.0
+        },
+        "llm_judgments": [
+          "likely",
+          "likely",
+          "likely"
+        ],
+        "reasoning": [
+          "LLM sees potential but is uncertain (judgments: ['likely', 'likely', 'likely'])"
+        ],
+        "score_breakdown": {
+          "sure_count": 0,
+          "likely_count": 3,
+          "impossible_count": 0,
+          "n_evaluate_sample": 3,
+          "raw_score": 3.0,
+          "boosted_score": 3.0,
+          "confidence_level": "medium"
+        },
+        "final_value": 3.0,
+        "llm_prompt": "<start_of_turn>user\nYou are evaluating whether the given numbers can still reach 24.\n\nRespond with ONLY one word:\nsure / likely / impossible\n\nImportant reasoning rules:\n\n1. Numbers above 24 can still be useful through subtraction.\n2. States containing exactly ONE non-integer value can be PROMISING,\n   especially if at least one remaining number is a small integer (≤ 6).\n3. Do NOT penalize fractions unless it is clear they cannot combine with\n   remaining numbers.\n4. If the state requires precise ordering of operations, answer \"likely\"\n   rather than \"impossible\".\n5. Answer \"impossible\" ONLY if no sequence of +, -, *, / can reasonably reach 24.\n\nExamples:\n\nNumbers: [10, 14]\nReasoning: 10 + 14 = 24\nAnswer: sure\n\nNumbers: [11, 12]\nReasoning: 11 + 12 = 23, no way to reach 24\nAnswer: impossible\n\nNumbers: [4, 4, 10]\nReasoning: (10 - 4) * 4 = 24\nAnswer: sure\n\nNumbers: [30, 4, 10]\nReasoning: 30 can be adjusted via subtraction\nAnswer: likely\n\nNumbers: [5/2, 3, 12]\nReasoning: Fraction can combine with 3 to adjust 12\nAnswer: likely\n\nNumbers: [5/2, 7, 9]\nReasoning: Fraction does not combine well with remaining numbers\nAnswer: impossible\n\nNumbers: [16, 12]\nAnswer:<end_of_turn>\n<start_of_turn>model\n",
+        "from_cache": false,
+        "llm_raw_responses": [
+          "likely",
+          "likely",
+          "likely"
+        ]
+      }
+    },
+    {
+      "id": 23,
+      "state": "[96, 8]",
+      "action": "[96, 8]",
+      "value": 3.0,
+      "depth": 2,
+      "is_solution": false,
+      "is_pruned": true,
+      "parent_id": 5,
+      "children_ids": [],
+      "current_numbers": "",
+      "codeact": {
+        "thought": "Multiply 8 and 12 to get 96. [8 * 12 = 96] → [8, 96]",
+        "code": "numbers = [8, 8, 12]\nres = numbers[0] * numbers[2]  # 8 * 12 = 96\nremaining = [numbers[1]]\nnew_numbers = [res] + remaining\nprint(new_numbers)",
+        "observation": "[96, 8]"
+      },
+      "path_history": "Subtract 1 from 9 to get 8. [9 - 1 = 8] → [8, 8, 12]\nCode: numbers = [1, 8, 9, 12]\nres = numbers[2] - numbers[0]  # 9 - 1 = 8\nremaining = [numbers[1], numbers[3]]\nnew_numbers = [res] + remaining\nprint(new_numbers)\nResult: [8, 8, 12]\nMultiply 8 and 12 to get 96. [8 * 12 = 96] → [8, 96]\nCode: numbers = [8, 8, 12]\nres = numbers[0] * numbers[2]  # 8 * 12 = 96\nremaining = [numbers[1]]\nnew_numbers = [res] + remaining\nprint(new_numbers)\nResult: [96, 8]",
+      "evaluation": {
+        "state": "[96, 8]",
+        "is_final": false,
+        "heuristic_checks": {
+          "has_premature_24": false,
+          "max_abs_value": 96,
+          "has_huge_numbers": false,
+          "all_tiny_numbers": false,
+          "has_number_near_24": false,
+          "has_small_adjusters": true,
+          "promising_pattern": false,
+          "llm_boost_factor": 1.0
+        },
+        "llm_judgments": [
+          "likely",
+          "likely",
+          "likely"
+        ],
+        "reasoning": [
+          "LLM sees potential but is uncertain (judgments: ['likely', 'likely', 'likely'])"
+        ],
+        "score_breakdown": {
+          "sure_count": 0,
+          "likely_count": 3,
+          "impossible_count": 0,
+          "n_evaluate_sample": 3,
+          "raw_score": 3.0,
+          "boosted_score": 3.0,
+          "confidence_level": "medium"
+        },
+        "final_value": 3.0,
+        "llm_prompt": "<start_of_turn>user\nYou are evaluating whether the given numbers can still reach 24.\n\nRespond with ONLY one word:\nsure / likely / impossible\n\nImportant reasoning rules:\n\n1. Numbers above 24 can still be useful through subtraction.\n2. States containing exactly ONE non-integer value can be PROMISING,\n   especially if at least one remaining number is a small integer (≤ 6).\n3. Do NOT penalize fractions unless it is clear they cannot combine with\n   remaining numbers.\n4. If the state requires precise ordering of operations, answer \"likely\"\n   rather than \"impossible\".\n5. Answer \"impossible\" ONLY if no sequence of +, -, *, / can reasonably reach 24.\n\nExamples:\n\nNumbers: [10, 14]\nReasoning: 10 + 14 = 24\nAnswer: sure\n\nNumbers: [11, 12]\nReasoning: 11 + 12 = 23, no way to reach 24\nAnswer: impossible\n\nNumbers: [4, 4, 10]\nReasoning: (10 - 4) * 4 = 24\nAnswer: sure\n\nNumbers: [30, 4, 10]\nReasoning: 30 can be adjusted via subtraction\nAnswer: likely\n\nNumbers: [5/2, 3, 12]\nReasoning: Fraction can combine with 3 to adjust 12\nAnswer: likely\n\nNumbers: [5/2, 7, 9]\nReasoning: Fraction does not combine well with remaining numbers\nAnswer: impossible\n\nNumbers: [96, 8]\nAnswer:<end_of_turn>\n<start_of_turn>model\n",
+        "from_cache": false,
+        "llm_raw_responses": [
+          "likely",
+          "likely",
+          "likely"
+        ]
+      }
+    },
+    {
+      "id": 24,
+      "state": "[1.5, 8]",
+      "action": "[1.5, 8]",
+      "value": 3.0,
+      "depth": 2,
+      "is_solution": false,
+      "is_pruned": true,
+      "parent_id": 5,
+      "children_ids": [],
+      "current_numbers": "",
+      "codeact": {
+        "thought": "Divide 12 by 8 to get 1.5. [12 / 8 = 1.5] → [8, 1.5]",
+        "code": "numbers = [8, 8, 12]\nres = numbers[2] / numbers[0]  # 12 / 8 = 1.5\nremaining = [numbers[1]]\nnew_numbers = [res] + remaining\nprint(new_numbers)",
+        "observation": "[1.5, 8]"
+      },
+      "path_history": "Subtract 1 from 9 to get 8. [9 - 1 = 8] → [8, 8, 12]\nCode: numbers = [1, 8, 9, 12]\nres = numbers[2] - numbers[0]  # 9 - 1 = 8\nremaining = [numbers[1], numbers[3]]\nnew_numbers = [res] + remaining\nprint(new_numbers)\nResult: [8, 8, 12]\nDivide 12 by 8 to get 1.5. [12 / 8 = 1.5] → [8, 1.5]\nCode: numbers = [8, 8, 12]\nres = numbers[2] / numbers[0]  # 12 / 8 = 1.5\nremaining = [numbers[1]]\nnew_numbers = [res] + remaining\nprint(new_numbers)\nResult: [1.5, 8]",
+      "evaluation": {
+        "state": "[1.5, 8]",
+        "is_final": false,
+        "heuristic_checks": {
+          "has_premature_24": false,
+          "max_abs_value": 8,
+          "has_huge_numbers": false,
+          "all_tiny_numbers": false,
+          "has_number_near_24": false,
+          "has_small_adjusters": true,
+          "promising_pattern": false,
+          "llm_boost_factor": 1.0
+        },
+        "llm_judgments": [
+          "likely",
+          "likely",
+          "likely"
+        ],
+        "reasoning": [
+          "LLM sees potential but is uncertain (judgments: ['likely', 'likely', 'likely'])"
+        ],
+        "score_breakdown": {
+          "sure_count": 0,
+          "likely_count": 3,
+          "impossible_count": 0,
+          "n_evaluate_sample": 3,
+          "raw_score": 3.0,
+          "boosted_score": 3.0,
+          "confidence_level": "medium"
+        },
+        "final_value": 3.0,
+        "llm_prompt": "<start_of_turn>user\nYou are evaluating whether the given numbers can still reach 24.\n\nRespond with ONLY one word:\nsure / likely / impossible\n\nImportant reasoning rules:\n\n1. Numbers above 24 can still be useful through subtraction.\n2. States containing exactly ONE non-integer value can be PROMISING,\n   especially if at least one remaining number is a small integer (≤ 6).\n3. Do NOT penalize fractions unless it is clear they cannot combine with\n   remaining numbers.\n4. If the state requires precise ordering of operations, answer \"likely\"\n   rather than \"impossible\".\n5. Answer \"impossible\" ONLY if no sequence of +, -, *, / can reasonably reach 24.\n\nExamples:\n\nNumbers: [10, 14]\nReasoning: 10 + 14 = 24\nAnswer: sure\n\nNumbers: [11, 12]\nReasoning: 11 + 12 = 23, no way to reach 24\nAnswer: impossible\n\nNumbers: [4, 4, 10]\nReasoning: (10 - 4) * 4 = 24\nAnswer: sure\n\nNumbers: [30, 4, 10]\nReasoning: 30 can be adjusted via subtraction\nAnswer: likely\n\nNumbers: [5/2, 3, 12]\nReasoning: Fraction can combine with 3 to adjust 12\nAnswer: likely\n\nNumbers: [5/2, 7, 9]\nReasoning: Fraction does not combine well with remaining numbers\nAnswer: impossible\n\nNumbers: [1.5, 8]\nAnswer:<end_of_turn>\n<start_of_turn>model\n",
+        "from_cache": false,
+        "llm_raw_responses": [
+          "likely",
+          "likely",
+          "likely"
+        ]
+      }
+    },
+    {
+      "id": 25,
+      "state": "[4, 8]",
+      "action": "[4, 8]",
+      "value": 3.0,
+      "depth": 2,
+      "is_solution": false,
+      "is_pruned": true,
+      "parent_id": 5,
+      "children_ids": [],
+      "current_numbers": "",
+      "codeact": {
+        "thought": "Subtract 8 from 12 to get 4. [12 - 8 = 4] → [8, 4]",
+        "code": "numbers = [8, 8, 12]\nres = numbers[2] - numbers[1]  # 12 - 8 = 4\nremaining = [numbers[0]]\nnew_numbers = [res] + remaining\nprint(new_numbers)",
+        "observation": "[4, 8]"
+      },
+      "path_history": "Subtract 1 from 9 to get 8. [9 - 1 = 8] → [8, 8, 12]\nCode: numbers = [1, 8, 9, 12]\nres = numbers[2] - numbers[0]  # 9 - 1 = 8\nremaining = [numbers[1], numbers[3]]\nnew_numbers = [res] + remaining\nprint(new_numbers)\nResult: [8, 8, 12]\nSubtract 8 from 12 to get 4. [12 - 8 = 4] → [8, 4]\nCode: numbers = [8, 8, 12]\nres = numbers[2] - numbers[1]  # 12 - 8 = 4\nremaining = [numbers[0]]\nnew_numbers = [res] + remaining\nprint(new_numbers)\nResult: [4, 8]",
+      "evaluation": {
+        "state": "[4, 8]",
+        "is_final": false,
+        "heuristic_checks": {
+          "has_premature_24": false,
+          "max_abs_value": 8,
+          "has_huge_numbers": false,
+          "all_tiny_numbers": false,
+          "has_number_near_24": false,
+          "has_small_adjusters": true,
+          "promising_pattern": false,
+          "llm_boost_factor": 1.0
+        },
+        "llm_judgments": [
+          "likely",
+          "likely",
+          "likely"
+        ],
+        "reasoning": [
+          "LLM sees potential but is uncertain (judgments: ['likely', 'likely', 'likely'])"
+        ],
+        "score_breakdown": {
+          "sure_count": 0,
+          "likely_count": 3,
+          "impossible_count": 0,
+          "n_evaluate_sample": 3,
+          "raw_score": 3.0,
+          "boosted_score": 3.0,
+          "confidence_level": "medium"
+        },
+        "final_value": 3.0,
+        "llm_prompt": "<start_of_turn>user\nYou are evaluating whether the given numbers can still reach 24.\n\nRespond with ONLY one word:\nsure / likely / impossible\n\nImportant reasoning rules:\n\n1. Numbers above 24 can still be useful through subtraction.\n2. States containing exactly ONE non-integer value can be PROMISING,\n   especially if at least one remaining number is a small integer (≤ 6).\n3. Do NOT penalize fractions unless it is clear they cannot combine with\n   remaining numbers.\n4. If the state requires precise ordering of operations, answer \"likely\"\n   rather than \"impossible\".\n5. Answer \"impossible\" ONLY if no sequence of +, -, *, / can reasonably reach 24.\n\nExamples:\n\nNumbers: [10, 14]\nReasoning: 10 + 14 = 24\nAnswer: sure\n\nNumbers: [11, 12]\nReasoning: 11 + 12 = 23, no way to reach 24\nAnswer: impossible\n\nNumbers: [4, 4, 10]\nReasoning: (10 - 4) * 4 = 24\nAnswer: sure\n\nNumbers: [30, 4, 10]\nReasoning: 30 can be adjusted via subtraction\nAnswer: likely\n\nNumbers: [5/2, 3, 12]\nReasoning: Fraction can combine with 3 to adjust 12\nAnswer: likely\n\nNumbers: [5/2, 7, 9]\nReasoning: Fraction does not combine well with remaining numbers\nAnswer: impossible\n\nNumbers: [4, 8]\nAnswer:<end_of_turn>\n<start_of_turn>model\n",
+        "from_cache": false,
+        "llm_raw_responses": [
+          "likely",
+          "likely",
+          "likely"
+        ]
+      }
+    },
+    {
+      "id": 26,
+      "state": "[1.0, 12]",
+      "action": "[1.0, 12]",
+      "value": 3.0,
+      "depth": 2,
+      "is_solution": false,
+      "is_pruned": true,
+      "parent_id": 5,
+      "children_ids": [],
+      "current_numbers": "",
+      "codeact": {
+        "thought": "Divide 8 by 8 to get 1. [8 / 8 = 1] → [1, 12]",
+        "code": "numbers = [8, 8, 12]\nres = numbers[0] / numbers[1]  # 8 / 8 = 1\nremaining = [numbers[2]]\nnew_numbers = [res] + remaining\nprint(new_numbers)",
+        "observation": "[1.0, 12]"
+      },
+      "path_history": "Subtract 1 from 9 to get 8. [9 - 1 = 8] → [8, 8, 12]\nCode: numbers = [1, 8, 9, 12]\nres = numbers[2] - numbers[0]  # 9 - 1 = 8\nremaining = [numbers[1], numbers[3]]\nnew_numbers = [res] + remaining\nprint(new_numbers)\nResult: [8, 8, 12]\nDivide 8 by 8 to get 1. [8 / 8 = 1] → [1, 12]\nCode: numbers = [8, 8, 12]\nres = numbers[0] / numbers[1]  # 8 / 8 = 1\nremaining = [numbers[2]]\nnew_numbers = [res] + remaining\nprint(new_numbers)\nResult: [1.0, 12]",
+      "evaluation": {
+        "state": "[1.0, 12]",
+        "is_final": false,
+        "heuristic_checks": {
+          "has_premature_24": false,
+          "max_abs_value": 12,
+          "has_huge_numbers": false,
+          "all_tiny_numbers": false,
+          "has_number_near_24": false,
+          "has_small_adjusters": true,
+          "promising_pattern": false,
+          "llm_boost_factor": 1.0
+        },
+        "llm_judgments": [
+          "likely",
+          "likely",
+          "likely"
+        ],
+        "reasoning": [
+          "LLM sees potential but is uncertain (judgments: ['likely', 'likely', 'likely'])"
+        ],
+        "score_breakdown": {
+          "sure_count": 0,
+          "likely_count": 3,
+          "impossible_count": 0,
+          "n_evaluate_sample": 3,
+          "raw_score": 3.0,
+          "boosted_score": 3.0,
+          "confidence_level": "medium"
+        },
+        "final_value": 3.0,
+        "llm_prompt": "<start_of_turn>user\nYou are evaluating whether the given numbers can still reach 24.\n\nRespond with ONLY one word:\nsure / likely / impossible\n\nImportant reasoning rules:\n\n1. Numbers above 24 can still be useful through subtraction.\n2. States containing exactly ONE non-integer value can be PROMISING,\n   especially if at least one remaining number is a small integer (≤ 6).\n3. Do NOT penalize fractions unless it is clear they cannot combine with\n   remaining numbers.\n4. If the state requires precise ordering of operations, answer \"likely\"\n   rather than \"impossible\".\n5. Answer \"impossible\" ONLY if no sequence of +, -, *, / can reasonably reach 24.\n\nExamples:\n\nNumbers: [10, 14]\nReasoning: 10 + 14 = 24\nAnswer: sure\n\nNumbers: [11, 12]\nReasoning: 11 + 12 = 23, no way to reach 24\nAnswer: impossible\n\nNumbers: [4, 4, 10]\nReasoning: (10 - 4) * 4 = 24\nAnswer: sure\n\nNumbers: [30, 4, 10]\nReasoning: 30 can be adjusted via subtraction\nAnswer: likely\n\nNumbers: [5/2, 3, 12]\nReasoning: Fraction can combine with 3 to adjust 12\nAnswer: likely\n\nNumbers: [5/2, 7, 9]\nReasoning: Fraction does not combine well with remaining numbers\nAnswer: impossible\n\nNumbers: [1.0, 12]\nAnswer:<end_of_turn>\n<start_of_turn>model\n",
+        "from_cache": false,
+        "llm_raw_responses": [
+          "likely",
+          "likely",
+          "likely"
+        ]
+      }
+    },
+    {
+      "id": 27,
+      "state": "[107, 8]",
+      "action": "[107, 8]",
+      "value": 3.0,
+      "depth": 2,
+      "is_solution": false,
+      "is_pruned": true,
+      "parent_id": 6,
+      "children_ids": [],
+      "current_numbers": "",
+      "codeact": {
+        "thought": "Subtract 1 from 108 to get 107 [108 - 1 = 107] → [107, 8]",
+        "code": "numbers = [108, 1, 8]\nres = numbers[0] - numbers[1]  # 108 - 1 = 107\nremaining = [numbers[2]]\nnew_numbers = [res] + remaining\nprint(new_numbers)",
+        "observation": "[107, 8]"
+      },
+      "path_history": "Multiply 9 and 12 to get 108. [9 * 12 = 108] → [1, 8, 108]\nCode: numbers = [1, 8, 9, 12]\nres = numbers[2] * numbers[3]  # 9 * 12 = 108\nremaining = [numbers[0], numbers[1]]\nnew_numbers = [res] + remaining\nprint(new_numbers)\nResult: [108, 1, 8]\nSubtract 1 from 108 to get 107 [108 - 1 = 107] → [107, 8]\nCode: numbers = [108, 1, 8]\nres = numbers[0] - numbers[1]  # 108 - 1 = 107\nremaining = [numbers[2]]\nnew_numbers = [res] + remaining\nprint(new_numbers)\nResult: [107, 8]",
+      "evaluation": {
+        "state": "[107, 8]",
+        "is_final": false,
+        "heuristic_checks": {
+          "has_premature_24": false,
+          "max_abs_value": 107,
+          "has_huge_numbers": false,
+          "all_tiny_numbers": false,
+          "has_number_near_24": false,
+          "has_small_adjusters": true,
+          "promising_pattern": false,
+          "llm_boost_factor": 1.0
+        },
+        "llm_judgments": [
+          "likely",
+          "likely",
+          "likely"
+        ],
+        "reasoning": [
+          "LLM sees potential but is uncertain (judgments: ['likely', 'likely', 'likely'])"
+        ],
+        "score_breakdown": {
+          "sure_count": 0,
+          "likely_count": 3,
+          "impossible_count": 0,
+          "n_evaluate_sample": 3,
+          "raw_score": 3.0,
+          "boosted_score": 3.0,
+          "confidence_level": "medium"
+        },
+        "final_value": 3.0,
+        "llm_prompt": "<start_of_turn>user\nYou are evaluating whether the given numbers can still reach 24.\n\nRespond with ONLY one word:\nsure / likely / impossible\n\nImportant reasoning rules:\n\n1. Numbers above 24 can still be useful through subtraction.\n2. States containing exactly ONE non-integer value can be PROMISING,\n   especially if at least one remaining number is a small integer (≤ 6).\n3. Do NOT penalize fractions unless it is clear they cannot combine with\n   remaining numbers.\n4. If the state requires precise ordering of operations, answer \"likely\"\n   rather than \"impossible\".\n5. Answer \"impossible\" ONLY if no sequence of +, -, *, / can reasonably reach 24.\n\nExamples:\n\nNumbers: [10, 14]\nReasoning: 10 + 14 = 24\nAnswer: sure\n\nNumbers: [11, 12]\nReasoning: 11 + 12 = 23, no way to reach 24\nAnswer: impossible\n\nNumbers: [4, 4, 10]\nReasoning: (10 - 4) * 4 = 24\nAnswer: sure\n\nNumbers: [30, 4, 10]\nReasoning: 30 can be adjusted via subtraction\nAnswer: likely\n\nNumbers: [5/2, 3, 12]\nReasoning: Fraction can combine with 3 to adjust 12\nAnswer: likely\n\nNumbers: [5/2, 7, 9]\nReasoning: Fraction does not combine well with remaining numbers\nAnswer: impossible\n\nNumbers: [107, 8]\nAnswer:<end_of_turn>\n<start_of_turn>model\n",
+        "from_cache": false,
+        "llm_raw_responses": [
+          "likely",
+          "likely",
+          "likely"
+        ]
+      }
+    },
+    {
+      "id": 28,
+      "state": "[13.5, 1]",
+      "action": "[13.5, 1]",
+      "value": 3.0,
+      "depth": 2,
+      "is_solution": false,
+      "is_pruned": false,
+      "parent_id": 6,
+      "children_ids": [
+        84,
+        85,
+        86,
+        87,
+        88
+      ],
+      "current_numbers": "",
+      "codeact": {
+        "thought": "Divide 108 by 8 to get 13.5 [108 / 8 = 13.5] → [13.5, 1]",
+        "code": "numbers = [108, 1, 8]\nres = numbers[0] / numbers[2]  # 108 / 8 = 13.5\nremaining = [numbers[1]]\nnew_numbers = [res] + remaining\nprint(new_numbers)",
+        "observation": "[13.5, 1]"
+      },
+      "path_history": "Multiply 9 and 12 to get 108. [9 * 12 = 108] → [1, 8, 108]\nCode: numbers = [1, 8, 9, 12]\nres = numbers[2] * numbers[3]  # 9 * 12 = 108\nremaining = [numbers[0], numbers[1]]\nnew_numbers = [res] + remaining\nprint(new_numbers)\nResult: [108, 1, 8]\nDivide 108 by 8 to get 13.5 [108 / 8 = 13.5] → [13.5, 1]\nCode: numbers = [108, 1, 8]\nres = numbers[0] / numbers[2]  # 108 / 8 = 13.5\nremaining = [numbers[1]]\nnew_numbers = [res] + remaining\nprint(new_numbers)\nResult: [13.5, 1]",
+      "evaluation": {
+        "state": "[13.5, 1]",
+        "is_final": false,
+        "heuristic_checks": {
+          "has_premature_24": false,
+          "max_abs_value": 13.5,
+          "has_huge_numbers": false,
+          "all_tiny_numbers": false,
+          "has_number_near_24": false,
+          "has_small_adjusters": true,
+          "promising_pattern": false,
+          "llm_boost_factor": 1.0
+        },
+        "llm_judgments": [],
+        "reasoning": [
+          "Retrieved from cache (previously evaluated)"
+        ],
+        "score_breakdown": {},
+        "final_value": 3.0,
+        "llm_prompt": "<start_of_turn>user\nYou are evaluating whether the given numbers can still reach 24.\n\nRespond with ONLY one word:\nsure / likely / impossible\n\nImportant reasoning rules:\n\n1. Numbers above 24 can still be useful through subtraction.\n2. States containing exactly ONE non-integer value can be PROMISING,\n   especially if at least one remaining number is a small integer (≤ 6).\n3. Do NOT penalize fractions unless it is clear they cannot combine with\n   remaining numbers.\n4. If the state requires precise ordering of operations, answer \"likely\"\n   rather than \"impossible\".\n5. Answer \"impossible\" ONLY if no sequence of +, -, *, / can reasonably reach 24.\n\nExamples:\n\nNumbers: [10, 14]\nReasoning: 10 + 14 = 24\nAnswer: sure\n\nNumbers: [11, 12]\nReasoning: 11 + 12 = 23, no way to reach 24\nAnswer: impossible\n\nNumbers: [4, 4, 10]\nReasoning: (10 - 4) * 4 = 24\nAnswer: sure\n\nNumbers: [30, 4, 10]\nReasoning: 30 can be adjusted via subtraction\nAnswer: likely\n\nNumbers: [5/2, 3, 12]\nReasoning: Fraction can combine with 3 to adjust 12\nAnswer: likely\n\nNumbers: [5/2, 7, 9]\nReasoning: Fraction does not combine well with remaining numbers\nAnswer: impossible\n\nNumbers: [13.5, 1]\nAnswer:<end_of_turn>\n<start_of_turn>model\n",
+        "from_cache": true
+      }
+    },
+    {
+      "id": 29,
+      "state": "[8, 108]",
+      "action": "[8, 108]",
+      "value": 3.0,
+      "depth": 2,
+      "is_solution": false,
+      "is_pruned": true,
+      "parent_id": 6,
+      "children_ids": [],
+      "current_numbers": "",
+      "codeact": {
+        "thought": "Multiply 1 and 8 to get 8 [1 * 8 = 8] → [108, 8]",
+        "code": "numbers = [108, 1, 8]\nres = numbers[1] * numbers[2]  # 1 * 8 = 8\nremaining = [numbers[0]]\nnew_numbers = [res] + remaining\nprint(new_numbers)",
+        "observation": "[8, 108]"
+      },
+      "path_history": "Multiply 9 and 12 to get 108. [9 * 12 = 108] → [1, 8, 108]\nCode: numbers = [1, 8, 9, 12]\nres = numbers[2] * numbers[3]  # 9 * 12 = 108\nremaining = [numbers[0], numbers[1]]\nnew_numbers = [res] + remaining\nprint(new_numbers)\nResult: [108, 1, 8]\nMultiply 1 and 8 to get 8 [1 * 8 = 8] → [108, 8]\nCode: numbers = [108, 1, 8]\nres = numbers[1] * numbers[2]  # 1 * 8 = 8\nremaining = [numbers[0]]\nnew_numbers = [res] + remaining\nprint(new_numbers)\nResult: [8, 108]",
+      "evaluation": {
+        "state": "[8, 108]",
+        "is_final": false,
+        "heuristic_checks": {
+          "has_premature_24": false,
+          "max_abs_value": 108,
+          "has_huge_numbers": false,
+          "all_tiny_numbers": false,
+          "has_number_near_24": false,
+          "has_small_adjusters": true,
+          "promising_pattern": false,
+          "llm_boost_factor": 1.0
+        },
+        "llm_judgments": [
+          "likely",
+          "likely",
+          "likely"
+        ],
+        "reasoning": [
+          "LLM sees potential but is uncertain (judgments: ['likely', 'likely', 'likely'])"
+        ],
+        "score_breakdown": {
+          "sure_count": 0,
+          "likely_count": 3,
+          "impossible_count": 0,
+          "n_evaluate_sample": 3,
+          "raw_score": 3.0,
+          "boosted_score": 3.0,
+          "confidence_level": "medium"
+        },
+        "final_value": 3.0,
+        "llm_prompt": "<start_of_turn>user\nYou are evaluating whether the given numbers can still reach 24.\n\nRespond with ONLY one word:\nsure / likely / impossible\n\nImportant reasoning rules:\n\n1. Numbers above 24 can still be useful through subtraction.\n2. States containing exactly ONE non-integer value can be PROMISING,\n   especially if at least one remaining number is a small integer (≤ 6).\n3. Do NOT penalize fractions unless it is clear they cannot combine with\n   remaining numbers.\n4. If the state requires precise ordering of operations, answer \"likely\"\n   rather than \"impossible\".\n5. Answer \"impossible\" ONLY if no sequence of +, -, *, / can reasonably reach 24.\n\nExamples:\n\nNumbers: [10, 14]\nReasoning: 10 + 14 = 24\nAnswer: sure\n\nNumbers: [11, 12]\nReasoning: 11 + 12 = 23, no way to reach 24\nAnswer: impossible\n\nNumbers: [4, 4, 10]\nReasoning: (10 - 4) * 4 = 24\nAnswer: sure\n\nNumbers: [30, 4, 10]\nReasoning: 30 can be adjusted via subtraction\nAnswer: likely\n\nNumbers: [5/2, 3, 12]\nReasoning: Fraction can combine with 3 to adjust 12\nAnswer: likely\n\nNumbers: [5/2, 7, 9]\nReasoning: Fraction does not combine well with remaining numbers\nAnswer: impossible\n\nNumbers: [8, 108]\nAnswer:<end_of_turn>\n<start_of_turn>model\n",
+        "from_cache": false,
+        "llm_raw_responses": [
+          "likely",
+          "likely",
+          "likely"
+        ]
+      }
+    },
+    {
+      "id": 30,
+      "state": "[109, 8]",
+      "action": "[109, 8]",
+      "value": 3.0,
+      "depth": 2,
+      "is_solution": false,
+      "is_pruned": true,
+      "parent_id": 6,
+      "children_ids": [],
+      "current_numbers": "",
+      "codeact": {
+        "thought": "Add 108 and 1 to get 109 [108 + 1 = 109] → [109, 8]",
+        "code": "numbers = [108, 1, 8]\nres = numbers[0] + numbers[1]  # 108 + 1 = 109\nremaining = [numbers[2]]\nnew_numbers = [res] + remaining\nprint(new_numbers)",
+        "observation": "[109, 8]"
+      },
+      "path_history": "Multiply 9 and 12 to get 108. [9 * 12 = 108] → [1, 8, 108]\nCode: numbers = [1, 8, 9, 12]\nres = numbers[2] * numbers[3]  # 9 * 12 = 108\nremaining = [numbers[0], numbers[1]]\nnew_numbers = [res] + remaining\nprint(new_numbers)\nResult: [108, 1, 8]\nAdd 108 and 1 to get 109 [108 + 1 = 109] → [109, 8]\nCode: numbers = [108, 1, 8]\nres = numbers[0] + numbers[1]  # 108 + 1 = 109\nremaining = [numbers[2]]\nnew_numbers = [res] + remaining\nprint(new_numbers)\nResult: [109, 8]",
+      "evaluation": {
+        "state": "[109, 8]",
+        "is_final": false,
+        "heuristic_checks": {
+          "has_premature_24": false,
+          "max_abs_value": 109,
+          "has_huge_numbers": false,
+          "all_tiny_numbers": false,
+          "has_number_near_24": false,
+          "has_small_adjusters": true,
+          "promising_pattern": false,
+          "llm_boost_factor": 1.0
+        },
+        "llm_judgments": [
+          "likely",
+          "likely",
+          "likely"
+        ],
+        "reasoning": [
+          "LLM sees potential but is uncertain (judgments: ['likely', 'likely', 'likely'])"
+        ],
+        "score_breakdown": {
+          "sure_count": 0,
+          "likely_count": 3,
+          "impossible_count": 0,
+          "n_evaluate_sample": 3,
+          "raw_score": 3.0,
+          "boosted_score": 3.0,
+          "confidence_level": "medium"
+        },
+        "final_value": 3.0,
+        "llm_prompt": "<start_of_turn>user\nYou are evaluating whether the given numbers can still reach 24.\n\nRespond with ONLY one word:\nsure / likely / impossible\n\nImportant reasoning rules:\n\n1. Numbers above 24 can still be useful through subtraction.\n2. States containing exactly ONE non-integer value can be PROMISING,\n   especially if at least one remaining number is a small integer (≤ 6).\n3. Do NOT penalize fractions unless it is clear they cannot combine with\n   remaining numbers.\n4. If the state requires precise ordering of operations, answer \"likely\"\n   rather than \"impossible\".\n5. Answer \"impossible\" ONLY if no sequence of +, -, *, / can reasonably reach 24.\n\nExamples:\n\nNumbers: [10, 14]\nReasoning: 10 + 14 = 24\nAnswer: sure\n\nNumbers: [11, 12]\nReasoning: 11 + 12 = 23, no way to reach 24\nAnswer: impossible\n\nNumbers: [4, 4, 10]\nReasoning: (10 - 4) * 4 = 24\nAnswer: sure\n\nNumbers: [30, 4, 10]\nReasoning: 30 can be adjusted via subtraction\nAnswer: likely\n\nNumbers: [5/2, 3, 12]\nReasoning: Fraction can combine with 3 to adjust 12\nAnswer: likely\n\nNumbers: [5/2, 7, 9]\nReasoning: Fraction does not combine well with remaining numbers\nAnswer: impossible\n\nNumbers: [109, 8]\nAnswer:<end_of_turn>\n<start_of_turn>model\n",
+        "from_cache": false,
+        "llm_raw_responses": [
+          "likely",
+          "likely",
+          "likely"
+        ]
+      }
+    },
+    {
+      "id": 31,
+      "state": "[100, 1]",
+      "action": "[100, 1]",
+      "value": 3.0,
+      "depth": 2,
+      "is_solution": false,
+      "is_pruned": true,
+      "parent_id": 6,
+      "children_ids": [],
+      "current_numbers": "",
+      "codeact": {
+        "thought": "Subtract 8 from 108 to get 100 [108 - 8 = 100] → [100, 1]",
+        "code": "numbers = [108, 1, 8]\nres = numbers[0] - numbers[2]  # 108 - 8 = 100\nremaining = [numbers[1]]\nnew_numbers = [res] + remaining\nprint(new_numbers)",
+        "observation": "[100, 1]"
+      },
+      "path_history": "Multiply 9 and 12 to get 108. [9 * 12 = 108] → [1, 8, 108]\nCode: numbers = [1, 8, 9, 12]\nres = numbers[2] * numbers[3]  # 9 * 12 = 108\nremaining = [numbers[0], numbers[1]]\nnew_numbers = [res] + remaining\nprint(new_numbers)\nResult: [108, 1, 8]\nSubtract 8 from 108 to get 100 [108 - 8 = 100] → [100, 1]\nCode: numbers = [108, 1, 8]\nres = numbers[0] - numbers[2]  # 108 - 8 = 100\nremaining = [numbers[1]]\nnew_numbers = [res] + remaining\nprint(new_numbers)\nResult: [100, 1]",
+      "evaluation": {
+        "state": "[100, 1]",
+        "is_final": false,
+        "heuristic_checks": {
+          "has_premature_24": false,
+          "max_abs_value": 100,
+          "has_huge_numbers": false,
+          "all_tiny_numbers": false,
+          "has_number_near_24": false,
+          "has_small_adjusters": true,
+          "promising_pattern": false,
+          "llm_boost_factor": 1.0
+        },
+        "llm_judgments": [
+          "likely",
+          "likely",
+          "likely"
+        ],
+        "reasoning": [
+          "LLM sees potential but is uncertain (judgments: ['likely', 'likely', 'likely'])"
+        ],
+        "score_breakdown": {
+          "sure_count": 0,
+          "likely_count": 3,
+          "impossible_count": 0,
+          "n_evaluate_sample": 3,
+          "raw_score": 3.0,
+          "boosted_score": 3.0,
+          "confidence_level": "medium"
+        },
+        "final_value": 3.0,
+        "llm_prompt": "<start_of_turn>user\nYou are evaluating whether the given numbers can still reach 24.\n\nRespond with ONLY one word:\nsure / likely / impossible\n\nImportant reasoning rules:\n\n1. Numbers above 24 can still be useful through subtraction.\n2. States containing exactly ONE non-integer value can be PROMISING,\n   especially if at least one remaining number is a small integer (≤ 6).\n3. Do NOT penalize fractions unless it is clear they cannot combine with\n   remaining numbers.\n4. If the state requires precise ordering of operations, answer \"likely\"\n   rather than \"impossible\".\n5. Answer \"impossible\" ONLY if no sequence of +, -, *, / can reasonably reach 24.\n\nExamples:\n\nNumbers: [10, 14]\nReasoning: 10 + 14 = 24\nAnswer: sure\n\nNumbers: [11, 12]\nReasoning: 11 + 12 = 23, no way to reach 24\nAnswer: impossible\n\nNumbers: [4, 4, 10]\nReasoning: (10 - 4) * 4 = 24\nAnswer: sure\n\nNumbers: [30, 4, 10]\nReasoning: 30 can be adjusted via subtraction\nAnswer: likely\n\nNumbers: [5/2, 3, 12]\nReasoning: Fraction can combine with 3 to adjust 12\nAnswer: likely\n\nNumbers: [5/2, 7, 9]\nReasoning: Fraction does not combine well with remaining numbers\nAnswer: impossible\n\nNumbers: [100, 1]\nAnswer:<end_of_turn>\n<start_of_turn>model\n",
+        "from_cache": false,
+        "llm_raw_responses": [
+          "likely",
+          "likely",
+          "likely"
+        ]
+      }
+    },
+    {
+      "id": 32,
+      "state": "[29]",
+      "action": "[29]",
+      "value": 0.001,
+      "depth": 3,
+      "is_solution": false,
+      "is_pruned": false,
+      "parent_id": 7,
+      "children_ids": [],
+      "current_numbers": "",
+      "codeact": {
+        "thought": "Add 17 and 12 to get 29 [17 + 12 = 29] → [29]",
+        "code": "numbers = [17, 12]\nres = numbers[0] + numbers[1]  # 17 + 12 = 29\nremaining = []\nnew_numbers = [res]\nprint(new_numbers)",
+        "observation": "[29]"
+      },
+      "path_history": "Multiply 1 and 8 to get 8. [1 * 8 = 8] → [8, 9, 12]\nCode: numbers = [1, 8, 9, 12]\nres = numbers[0] * numbers[1]  # 1 * 8 = 8\nremaining = [numbers[2], numbers[3]]\nnew_numbers = [res] + remaining\nprint(new_numbers)\nResult: [8, 9, 12]\nAdd 8 and 9 to get 17 [8 + 9 = 17] → [17, 12]\nCode: numbers = [8, 9, 12]\nres = numbers[0] + numbers[1]  # 8 + 9 = 17\nremaining = [numbers[2]]\nnew_numbers = [res] + remaining\nprint(new_numbers)\nResult: [17, 12]\nAdd 17 and 12 to get 29 [17 + 12 = 29] → [29]\nCode: numbers = [17, 12]\nres = numbers[0] + numbers[1]  # 17 + 12 = 29\nremaining = []\nnew_numbers = [res]\nprint(new_numbers)\nResult: [29]",
+      "evaluation": {
+        "state": "[29]",
+        "is_final": true,
+        "heuristic_checks": {
+          "is_single_number": true,
+          "is_solution": false
+        },
+        "llm_judgments": [],
+        "reasoning": [
+          "Final state is 29, not 24 - WRONG ANSWER"
+        ],
+        "score_breakdown": {},
+        "final_value": 0.001
+      }
+    },
+    {
+      "id": 33,
+      "state": "[204]",
+      "action": "[204]",
+      "value": 0.001,
+      "depth": 3,
+      "is_solution": false,
+      "is_pruned": false,
+      "parent_id": 7,
+      "children_ids": [],
+      "current_numbers": "",
+      "codeact": {
+        "thought": "Multiply 17 and 12 to get 204 [17 * 12 = 204] → [204]",
+        "code": "numbers = [17, 12]\nres = numbers[0] * numbers[1]  # 17 * 12 = 204\nremaining = []\nnew_numbers = [res]\nprint(new_numbers)",
+        "observation": "[204]"
+      },
+      "path_history": "Multiply 1 and 8 to get 8. [1 * 8 = 8] → [8, 9, 12]\nCode: numbers = [1, 8, 9, 12]\nres = numbers[0] * numbers[1]  # 1 * 8 = 8\nremaining = [numbers[2], numbers[3]]\nnew_numbers = [res] + remaining\nprint(new_numbers)\nResult: [8, 9, 12]\nAdd 8 and 9 to get 17 [8 + 9 = 17] → [17, 12]\nCode: numbers = [8, 9, 12]\nres = numbers[0] + numbers[1]  # 8 + 9 = 17\nremaining = [numbers[2]]\nnew_numbers = [res] + remaining\nprint(new_numbers)\nResult: [17, 12]\nMultiply 17 and 12 to get 204 [17 * 12 = 204] → [204]\nCode: numbers = [17, 12]\nres = numbers[0] * numbers[1]  # 17 * 12 = 204\nremaining = []\nnew_numbers = [res]\nprint(new_numbers)\nResult: [204]",
+      "evaluation": {
+        "state": "[204]",
+        "is_final": true,
+        "heuristic_checks": {
+          "is_single_number": true,
+          "is_solution": false
+        },
+        "llm_judgments": [],
+        "reasoning": [
+          "Final state is 204, not 24 - WRONG ANSWER"
+        ],
+        "score_breakdown": {},
+        "final_value": 0.001
+      }
+    },
+    {
+      "id": 34,
+      "state": "[1.4166666666666667]",
+      "action": "[1.4166666666666667]",
+      "value": 0.001,
+      "depth": 3,
+      "is_solution": false,
+      "is_pruned": false,
+      "parent_id": 7,
+      "children_ids": [],
+      "current_numbers": "",
+      "codeact": {
+        "thought": "Divide 17 by 12 to get approximately 1.42 [17 / 12 = 1.4166666666666667] → [1.4166666666666667]",
+        "code": "numbers = [17, 12]\nres = numbers[0] / numbers[1]  # 17 / 12 = 1.4166666666666667\nremaining = []\nnew_numbers = [res]\nprint(new_numbers)",
+        "observation": "[1.4166666666666667]"
+      },
+      "path_history": "Multiply 1 and 8 to get 8. [1 * 8 = 8] → [8, 9, 12]\nCode: numbers = [1, 8, 9, 12]\nres = numbers[0] * numbers[1]  # 1 * 8 = 8\nremaining = [numbers[2], numbers[3]]\nnew_numbers = [res] + remaining\nprint(new_numbers)\nResult: [8, 9, 12]\nAdd 8 and 9 to get 17 [8 + 9 = 17] → [17, 12]\nCode: numbers = [8, 9, 12]\nres = numbers[0] + numbers[1]  # 8 + 9 = 17\nremaining = [numbers[2]]\nnew_numbers = [res] + remaining\nprint(new_numbers)\nResult: [17, 12]\nDivide 17 by 12 to get approximately 1.42 [17 / 12 = 1.4166666666666667] → [1.4166666666666667]\nCode: numbers = [17, 12]\nres = numbers[0] / numbers[1]  # 17 / 12 = 1.4166666666666667\nremaining = []\nnew_numbers = [res]\nprint(new_numbers)\nResult: [1.4166666666666667]",
+      "evaluation": {
+        "state": "[1.4166666666666667]",
+        "is_final": true,
+        "heuristic_checks": {
+          "is_single_number": true,
+          "is_solution": false
+        },
+        "llm_judgments": [],
+        "reasoning": [
+          "Final state is 1.4166666666666667, not 24 - WRONG ANSWER"
+        ],
+        "score_breakdown": {},
+        "final_value": 0.001
+      }
+    },
+    {
+      "id": 35,
+      "state": "[0.7058823529411765]",
+      "action": "[0.7058823529411765]",
+      "value": 0.001,
+      "depth": 3,
+      "is_solution": false,
+      "is_pruned": false,
+      "parent_id": 7,
+      "children_ids": [],
+      "current_numbers": "",
+      "codeact": {
+        "thought": "Divide 12 by 17 to get approximately 0.71 [12 / 17 = 0.7058823529411764] → [0.7058823529411764]",
+        "code": "numbers = [17, 12]\nres = numbers[1] / numbers[0]  # 12 / 17 = 0.7058823529411764\nremaining = []\nnew_numbers = [res]\nprint(new_numbers)",
+        "observation": "[0.7058823529411765]"
+      },
+      "path_history": "Multiply 1 and 8 to get 8. [1 * 8 = 8] → [8, 9, 12]\nCode: numbers = [1, 8, 9, 12]\nres = numbers[0] * numbers[1]  # 1 * 8 = 8\nremaining = [numbers[2], numbers[3]]\nnew_numbers = [res] + remaining\nprint(new_numbers)\nResult: [8, 9, 12]\nAdd 8 and 9 to get 17 [8 + 9 = 17] → [17, 12]\nCode: numbers = [8, 9, 12]\nres = numbers[0] + numbers[1]  # 8 + 9 = 17\nremaining = [numbers[2]]\nnew_numbers = [res] + remaining\nprint(new_numbers)\nResult: [17, 12]\nDivide 12 by 17 to get approximately 0.71 [12 / 17 = 0.7058823529411764] → [0.7058823529411764]\nCode: numbers = [17, 12]\nres = numbers[1] / numbers[0]  # 12 / 17 = 0.7058823529411764\nremaining = []\nnew_numbers = [res]\nprint(new_numbers)\nResult: [0.7058823529411765]",
+      "evaluation": {
+        "state": "[0.7058823529411765]",
+        "is_final": true,
+        "heuristic_checks": {
+          "is_single_number": true,
+          "is_solution": false
+        },
+        "llm_judgments": [],
+        "reasoning": [
+          "Final state is 0.7058823529411765, not 24 - WRONG ANSWER"
+        ],
+        "score_breakdown": {},
+        "final_value": 0.001
+      }
+    },
+    {
+      "id": 36,
+      "state": "[60]",
+      "action": "[60]",
+      "value": 0.001,
+      "depth": 3,
+      "is_solution": false,
+      "is_pruned": false,
+      "parent_id": 8,
+      "children_ids": [],
+      "current_numbers": "",
+      "codeact": {
+        "thought": "Subtract 12 from 72 to get 60. [72 - 12 = 60] → [60]",
+        "code": "numbers = [72, 12]\nres = numbers[0] - numbers[1]  # 72 - 12 = 60\nremaining = []\nnew_numbers = [res] + remaining\nprint(new_numbers)",
+        "observation": "[60]"
+      },
+      "path_history": "Multiply 1 and 8 to get 8. [1 * 8 = 8] → [8, 9, 12]\nCode: numbers = [1, 8, 9, 12]\nres = numbers[0] * numbers[1]  # 1 * 8 = 8\nremaining = [numbers[2], numbers[3]]\nnew_numbers = [res] + remaining\nprint(new_numbers)\nResult: [8, 9, 12]\nMultiply 8 and 9 to get 72 [8 * 9 = 72] → [72, 12]\nCode: numbers = [8, 9, 12]\nres = numbers[0] * numbers[1]  # 8 * 9 = 72\nremaining = [numbers[2]]\nnew_numbers = [res] + remaining\nprint(new_numbers)\nResult: [72, 12]\nSubtract 12 from 72 to get 60. [72 - 12 = 60] → [60]\nCode: numbers = [72, 12]\nres = numbers[0] - numbers[1]  # 72 - 12 = 60\nremaining = []\nnew_numbers = [res] + remaining\nprint(new_numbers)\nResult: [60]",
+      "evaluation": {
+        "state": "[60]",
+        "is_final": true,
+        "heuristic_checks": {
+          "is_single_number": true,
+          "is_solution": false
+        },
+        "llm_judgments": [],
+        "reasoning": [
+          "Final state is 60, not 24 - WRONG ANSWER"
+        ],
+        "score_breakdown": {},
+        "final_value": 0.001
+      }
+    },
+    {
+      "id": 37,
+      "state": "[6.0]",
+      "action": "[6.0]",
+      "value": 0.001,
+      "depth": 3,
+      "is_solution": false,
+      "is_pruned": false,
+      "parent_id": 8,
+      "children_ids": [],
+      "current_numbers": "",
+      "codeact": {
+        "thought": "Divide 72 by 12 to get 6. [72 / 12 = 6] → [6]",
+        "code": "numbers = [72, 12]\nres = numbers[0] / numbers[1]  # 72 / 12 = 6\nremaining = []\nnew_numbers = [res] + remaining\nprint(new_numbers)",
+        "observation": "[6.0]"
+      },
+      "path_history": "Multiply 1 and 8 to get 8. [1 * 8 = 8] → [8, 9, 12]\nCode: numbers = [1, 8, 9, 12]\nres = numbers[0] * numbers[1]  # 1 * 8 = 8\nremaining = [numbers[2], numbers[3]]\nnew_numbers = [res] + remaining\nprint(new_numbers)\nResult: [8, 9, 12]\nMultiply 8 and 9 to get 72 [8 * 9 = 72] → [72, 12]\nCode: numbers = [8, 9, 12]\nres = numbers[0] * numbers[1]  # 8 * 9 = 72\nremaining = [numbers[2]]\nnew_numbers = [res] + remaining\nprint(new_numbers)\nResult: [72, 12]\nDivide 72 by 12 to get 6. [72 / 12 = 6] → [6]\nCode: numbers = [72, 12]\nres = numbers[0] / numbers[1]  # 72 / 12 = 6\nremaining = []\nnew_numbers = [res] + remaining\nprint(new_numbers)\nResult: [6.0]",
+      "evaluation": {
+        "state": "[6.0]",
+        "is_final": true,
+        "heuristic_checks": {
+          "is_single_number": true,
+          "is_solution": false
+        },
+        "llm_judgments": [],
+        "reasoning": [
+          "Final state is 6.0, not 24 - WRONG ANSWER"
+        ],
+        "score_breakdown": {},
+        "final_value": 0.001
+      }
+    },
+    {
+      "id": 38,
+      "state": "[864]",
+      "action": "[864]",
+      "value": 0.001,
+      "depth": 3,
+      "is_solution": false,
+      "is_pruned": false,
+      "parent_id": 8,
+      "children_ids": [],
+      "current_numbers": "",
+      "codeact": {
+        "thought": "Multiply 72 and 12 to get 864. [72 * 12 = 864] → [864]",
+        "code": "numbers = [72, 12]\nres = numbers[0] * numbers[1]  # 72 * 12 = 864\nremaining = []\nnew_numbers = [res] + remaining\nprint(new_numbers)",
+        "observation": "[864]"
+      },
+      "path_history": "Multiply 1 and 8 to get 8. [1 * 8 = 8] → [8, 9, 12]\nCode: numbers = [1, 8, 9, 12]\nres = numbers[0] * numbers[1]  # 1 * 8 = 8\nremaining = [numbers[2], numbers[3]]\nnew_numbers = [res] + remaining\nprint(new_numbers)\nResult: [8, 9, 12]\nMultiply 8 and 9 to get 72 [8 * 9 = 72] → [72, 12]\nCode: numbers = [8, 9, 12]\nres = numbers[0] * numbers[1]  # 8 * 9 = 72\nremaining = [numbers[2]]\nnew_numbers = [res] + remaining\nprint(new_numbers)\nResult: [72, 12]\nMultiply 72 and 12 to get 864. [72 * 12 = 864] → [864]\nCode: numbers = [72, 12]\nres = numbers[0] * numbers[1]  # 72 * 12 = 864\nremaining = []\nnew_numbers = [res] + remaining\nprint(new_numbers)\nResult: [864]",
+      "evaluation": {
+        "state": "[864]",
+        "is_final": true,
+        "heuristic_checks": {
+          "is_single_number": true,
+          "is_solution": false
+        },
+        "llm_judgments": [],
+        "reasoning": [
+          "Final state is 864, not 24 - WRONG ANSWER"
+        ],
+        "score_breakdown": {},
+        "final_value": 0.001
+      }
+    },
+    {
+      "id": 39,
+      "state": "[84]",
+      "action": "[84]",
+      "value": 0.001,
+      "depth": 3,
+      "is_solution": false,
+      "is_pruned": false,
+      "parent_id": 8,
+      "children_ids": [],
+      "current_numbers": "",
+      "codeact": {
+        "thought": "Add 72 and 12 to get 84. [72 + 12 = 84] → [84]",
+        "code": "numbers = [72, 12]\nres = numbers[0] + numbers[1]  # 72 + 12 = 84\nremaining = []\nnew_numbers = [res] + remaining\nprint(new_numbers)",
+        "observation": "[84]"
+      },
+      "path_history": "Multiply 1 and 8 to get 8. [1 * 8 = 8] → [8, 9, 12]\nCode: numbers = [1, 8, 9, 12]\nres = numbers[0] * numbers[1]  # 1 * 8 = 8\nremaining = [numbers[2], numbers[3]]\nnew_numbers = [res] + remaining\nprint(new_numbers)\nResult: [8, 9, 12]\nMultiply 8 and 9 to get 72 [8 * 9 = 72] → [72, 12]\nCode: numbers = [8, 9, 12]\nres = numbers[0] * numbers[1]  # 8 * 9 = 72\nremaining = [numbers[2]]\nnew_numbers = [res] + remaining\nprint(new_numbers)\nResult: [72, 12]\nAdd 72 and 12 to get 84. [72 + 12 = 84] → [84]\nCode: numbers = [72, 12]\nres = numbers[0] + numbers[1]  # 72 + 12 = 84\nremaining = []\nnew_numbers = [res] + remaining\nprint(new_numbers)\nResult: [84]",
+      "evaluation": {
+        "state": "[84]",
+        "is_final": true,
+        "heuristic_checks": {
+          "is_single_number": true,
+          "is_solution": false
+        },
+        "llm_judgments": [],
+        "reasoning": [
+          "Final state is 84, not 24 - WRONG ANSWER"
+        ],
+        "score_breakdown": {},
+        "final_value": 0.001
+      }
+    },
+    {
+      "id": 40,
+      "state": "[0.16666666666666666]",
+      "action": "[0.16666666666666666]",
+      "value": 0.001,
+      "depth": 3,
+      "is_solution": false,
+      "is_pruned": false,
+      "parent_id": 8,
+      "children_ids": [],
+      "current_numbers": "",
+      "codeact": {
+        "thought": "Divide 12 by 72 to get 1/6 (which is not an integer and thus not useful). [12 / 72 = 0.1666...] → [0.1666...]",
+        "code": "numbers = [72, 12]\nres = numbers[1] / numbers[0]  # 12 / 72 = 0.1666...\nremaining = []\nnew_numbers = [res] + remaining\nprint(new_numbers)",
+        "observation": "[0.16666666666666666]"
+      },
+      "path_history": "Multiply 1 and 8 to get 8. [1 * 8 = 8] → [8, 9, 12]\nCode: numbers = [1, 8, 9, 12]\nres = numbers[0] * numbers[1]  # 1 * 8 = 8\nremaining = [numbers[2], numbers[3]]\nnew_numbers = [res] + remaining\nprint(new_numbers)\nResult: [8, 9, 12]\nMultiply 8 and 9 to get 72 [8 * 9 = 72] → [72, 12]\nCode: numbers = [8, 9, 12]\nres = numbers[0] * numbers[1]  # 8 * 9 = 72\nremaining = [numbers[2]]\nnew_numbers = [res] + remaining\nprint(new_numbers)\nResult: [72, 12]\nDivide 12 by 72 to get 1/6 (which is not an integer and thus not useful). [12 / 72 = 0.1666...] → [0.1666...]\nCode: numbers = [72, 12]\nres = numbers[1] / numbers[0]  # 12 / 72 = 0.1666...\nremaining = []\nnew_numbers = [res] + remaining\nprint(new_numbers)\nResult: [0.16666666666666666]",
+      "evaluation": {
+        "state": "[0.16666666666666666]",
+        "is_final": true,
+        "heuristic_checks": {
+          "is_single_number": true,
+          "is_solution": false
+        },
+        "llm_judgments": [],
+        "reasoning": [
+          "Final state is 0.16666666666666666, not 24 - WRONG ANSWER"
+        ],
+        "score_breakdown": {},
+        "final_value": 0.001
+      }
+    },
+    {
+      "id": 41,
+      "state": "[10.5]",
+      "action": "[10.5]",
+      "value": 0.001,
+      "depth": 3,
+      "is_solution": false,
+      "is_pruned": false,
+      "parent_id": 9,
+      "children_ids": [],
+      "current_numbers": "",
+      "codeact": {
+        "thought": "Add 1.5 and 9 to get 10.5 [1.5 + 9 = 10.5] → [10.5]",
+        "code": "numbers = [1.5, 9]\nres = numbers[0] + numbers[1]  # 1.5 + 9 = 10.5\nnew_numbers = [res]\nprint(new_numbers)",
+        "observation": "[10.5]"
+      },
+      "path_history": "Multiply 1 and 8 to get 8. [1 * 8 = 8] → [8, 9, 12]\nCode: numbers = [1, 8, 9, 12]\nres = numbers[0] * numbers[1]  # 1 * 8 = 8\nremaining = [numbers[2], numbers[3]]\nnew_numbers = [res] + remaining\nprint(new_numbers)\nResult: [8, 9, 12]\nDivide 12 by 8 to get 1.5 [12 / 8 = 1.5] → [1.5, 9]\nCode: numbers = [8, 9, 12]\nres = numbers[2] / numbers[0]  # 12 / 8 = 1.5\nremaining = [numbers[1]]\nnew_numbers = [res] + remaining\nprint(new_numbers)\nResult: [1.5, 9]\nAdd 1.5 and 9 to get 10.5 [1.5 + 9 = 10.5] → [10.5]\nCode: numbers = [1.5, 9]\nres = numbers[0] + numbers[1]  # 1.5 + 9 = 10.5\nnew_numbers = [res]\nprint(new_numbers)\nResult: [10.5]",
+      "evaluation": {
+        "state": "[10.5]",
+        "is_final": true,
+        "heuristic_checks": {
+          "is_single_number": true,
+          "is_solution": false
+        },
+        "llm_judgments": [],
+        "reasoning": [
+          "Final state is 10.5, not 24 - WRONG ANSWER"
+        ],
+        "score_breakdown": {},
+        "final_value": 0.001
+      }
+    },
+    {
+      "id": 42,
+      "state": "[7.5]",
+      "action": "[7.5]",
+      "value": 0.001,
+      "depth": 3,
+      "is_solution": false,
+      "is_pruned": true,
+      "parent_id": 9,
+      "children_ids": [],
+      "current_numbers": "",
+      "codeact": {
+        "thought": "Subtract 1.5 from 9 to get 7.5 [9 - 1.5 = 7.5] → [7.5]",
+        "code": "numbers = [1.5, 9]\nres = numbers[1] - numbers[0]  # 9 - 1.5 = 7.5\nnew_numbers = [res]\nprint(new_numbers)",
+        "observation": "[7.5]"
+      },
+      "path_history": "Multiply 1 and 8 to get 8. [1 * 8 = 8] → [8, 9, 12]\nCode: numbers = [1, 8, 9, 12]\nres = numbers[0] * numbers[1]  # 1 * 8 = 8\nremaining = [numbers[2], numbers[3]]\nnew_numbers = [res] + remaining\nprint(new_numbers)\nResult: [8, 9, 12]\nDivide 12 by 8 to get 1.5 [12 / 8 = 1.5] → [1.5, 9]\nCode: numbers = [8, 9, 12]\nres = numbers[2] / numbers[0]  # 12 / 8 = 1.5\nremaining = [numbers[1]]\nnew_numbers = [res] + remaining\nprint(new_numbers)\nResult: [1.5, 9]\nSubtract 1.5 from 9 to get 7.5 [9 - 1.5 = 7.5] → [7.5]\nCode: numbers = [1.5, 9]\nres = numbers[1] - numbers[0]  # 9 - 1.5 = 7.5\nnew_numbers = [res]\nprint(new_numbers)\nResult: [7.5]",
+      "evaluation": {
+        "state": "[7.5]",
+        "is_final": true,
+        "heuristic_checks": {
+          "is_single_number": true,
+          "is_solution": false
+        },
+        "llm_judgments": [],
+        "reasoning": [
+          "Final state is 7.5, not 24 - WRONG ANSWER"
+        ],
+        "score_breakdown": {},
+        "final_value": 0.001
+      }
+    },
+    {
+      "id": 43,
+      "state": "[13.5]",
+      "action": "[13.5]",
+      "value": 0.001,
+      "depth": 3,
+      "is_solution": false,
+      "is_pruned": true,
+      "parent_id": 9,
+      "children_ids": [],
+      "current_numbers": "",
+      "codeact": {
+        "thought": "Multiply 1.5 and 9 to get 13.5 [1.5 * 9 = 13.5] → [13.5]",
+        "code": "numbers = [1.5, 9]\nres = numbers[0] * numbers[1]  # 1.5 * 9 = 13.5\nnew_numbers = [res]\nprint(new_numbers)",
+        "observation": "[13.5]"
+      },
+      "path_history": "Multiply 1 and 8 to get 8. [1 * 8 = 8] → [8, 9, 12]\nCode: numbers = [1, 8, 9, 12]\nres = numbers[0] * numbers[1]  # 1 * 8 = 8\nremaining = [numbers[2], numbers[3]]\nnew_numbers = [res] + remaining\nprint(new_numbers)\nResult: [8, 9, 12]\nDivide 12 by 8 to get 1.5 [12 / 8 = 1.5] → [1.5, 9]\nCode: numbers = [8, 9, 12]\nres = numbers[2] / numbers[0]  # 12 / 8 = 1.5\nremaining = [numbers[1]]\nnew_numbers = [res] + remaining\nprint(new_numbers)\nResult: [1.5, 9]\nMultiply 1.5 and 9 to get 13.5 [1.5 * 9 = 13.5] → [13.5]\nCode: numbers = [1.5, 9]\nres = numbers[0] * numbers[1]  # 1.5 * 9 = 13.5\nnew_numbers = [res]\nprint(new_numbers)\nResult: [13.5]",
+      "evaluation": {
+        "state": "[13.5]",
+        "is_final": true,
+        "heuristic_checks": {
+          "is_single_number": true,
+          "is_solution": false
+        },
+        "llm_judgments": [],
+        "reasoning": [
+          "Final state is 13.5, not 24 - WRONG ANSWER"
+        ],
+        "score_breakdown": {},
+        "final_value": 0.001
+      }
+    },
+    {
+      "id": 44,
+      "state": "[6.0]",
+      "action": "[6.0]",
+      "value": 0.001,
+      "depth": 3,
+      "is_solution": false,
+      "is_pruned": true,
+      "parent_id": 9,
+      "children_ids": [],
+      "current_numbers": "",
+      "codeact": {
+        "thought": "Divide 9 by 1.5 to get 6 [9 / 1.5 = 6] → [6]",
+        "code": "numbers = [1.5, 9]\nres = numbers[1] / numbers[0]  # 9 / 1.5 = 6\nnew_numbers = [res]\nprint(new_numbers)",
+        "observation": "[6.0]"
+      },
+      "path_history": "Multiply 1 and 8 to get 8. [1 * 8 = 8] → [8, 9, 12]\nCode: numbers = [1, 8, 9, 12]\nres = numbers[0] * numbers[1]  # 1 * 8 = 8\nremaining = [numbers[2], numbers[3]]\nnew_numbers = [res] + remaining\nprint(new_numbers)\nResult: [8, 9, 12]\nDivide 12 by 8 to get 1.5 [12 / 8 = 1.5] → [1.5, 9]\nCode: numbers = [8, 9, 12]\nres = numbers[2] / numbers[0]  # 12 / 8 = 1.5\nremaining = [numbers[1]]\nnew_numbers = [res] + remaining\nprint(new_numbers)\nResult: [1.5, 9]\nDivide 9 by 1.5 to get 6 [9 / 1.5 = 6] → [6]\nCode: numbers = [1.5, 9]\nres = numbers[1] / numbers[0]  # 9 / 1.5 = 6\nnew_numbers = [res]\nprint(new_numbers)\nResult: [6.0]",
+      "evaluation": {
+        "state": "[6.0]",
+        "is_final": true,
+        "heuristic_checks": {
+          "is_single_number": true,
+          "is_solution": false
+        },
+        "llm_judgments": [],
+        "reasoning": [
+          "Final state is 6.0, not 24 - WRONG ANSWER"
+        ],
+        "score_breakdown": {},
+        "final_value": 0.001
+      }
+    },
+    {
+      "id": 45,
+      "state": "[0.16666666666666666]",
+      "action": "[0.16666666666666666]",
+      "value": 0.001,
+      "depth": 3,
+      "is_solution": false,
+      "is_pruned": true,
+      "parent_id": 9,
+      "children_ids": [],
+      "current_numbers": "",
+      "codeact": {
+        "thought": "Divide 1.5 by 9 to get approximately 0.1667 [1.5 / 9 = 0.1667] → [0.1667]",
+        "code": "numbers = [1.5, 9]\nres = numbers[0] / numbers[1]  # 1.5 / 9 = 0.1667\nnew_numbers = [res]\nprint(new_numbers)",
+        "observation": "[0.16666666666666666]"
+      },
+      "path_history": "Multiply 1 and 8 to get 8. [1 * 8 = 8] → [8, 9, 12]\nCode: numbers = [1, 8, 9, 12]\nres = numbers[0] * numbers[1]  # 1 * 8 = 8\nremaining = [numbers[2], numbers[3]]\nnew_numbers = [res] + remaining\nprint(new_numbers)\nResult: [8, 9, 12]\nDivide 12 by 8 to get 1.5 [12 / 8 = 1.5] → [1.5, 9]\nCode: numbers = [8, 9, 12]\nres = numbers[2] / numbers[0]  # 12 / 8 = 1.5\nremaining = [numbers[1]]\nnew_numbers = [res] + remaining\nprint(new_numbers)\nResult: [1.5, 9]\nDivide 1.5 by 9 to get approximately 0.1667 [1.5 / 9 = 0.1667] → [0.1667]\nCode: numbers = [1.5, 9]\nres = numbers[0] / numbers[1]  # 1.5 / 9 = 0.1667\nnew_numbers = [res]\nprint(new_numbers)\nResult: [0.16666666666666666]",
+      "evaluation": {
+        "state": "[0.16666666666666666]",
+        "is_final": true,
+        "heuristic_checks": {
+          "is_single_number": true,
+          "is_solution": false
+        },
+        "llm_judgments": [],
+        "reasoning": [
+          "Final state is 0.16666666666666666, not 24 - WRONG ANSWER"
+        ],
+        "score_breakdown": {},
+        "final_value": 0.001
+      }
+    },
+    {
+      "id": 46,
+      "state": "[13]",
+      "action": "[13]",
+      "value": 0.001,
+      "depth": 3,
+      "is_solution": false,
+      "is_pruned": true,
+      "parent_id": 10,
+      "children_ids": [],
+      "current_numbers": "",
+      "codeact": {
+        "thought": "Add 4 and 9 to get 13. [4 + 9 = 13] → [13]",
+        "code": "numbers = [4, 9]\nres = numbers[0] + numbers[1]  # 4 + 9 = 13\nremaining = []\nnew_numbers = [res] + remaining\nprint(new_numbers)",
+        "observation": "[13]"
+      },
+      "path_history": "Multiply 1 and 8 to get 8. [1 * 8 = 8] → [8, 9, 12]\nCode: numbers = [1, 8, 9, 12]\nres = numbers[0] * numbers[1]  # 1 * 8 = 8\nremaining = [numbers[2], numbers[3]]\nnew_numbers = [res] + remaining\nprint(new_numbers)\nResult: [8, 9, 12]\nSubtract 8 from 12 to get 4 [12 - 8 = 4] → [4, 9]\nCode: numbers = [8, 9, 12]\nres = numbers[2] - numbers[0]  # 12 - 8 = 4\nremaining = [numbers[1]]\nnew_numbers = [res] + remaining\nprint(new_numbers)\nResult: [4, 9]\nAdd 4 and 9 to get 13. [4 + 9 = 13] → [13]\nCode: numbers = [4, 9]\nres = numbers[0] + numbers[1]  # 4 + 9 = 13\nremaining = []\nnew_numbers = [res] + remaining\nprint(new_numbers)\nResult: [13]",
+      "evaluation": {
+        "state": "[13]",
+        "is_final": true,
+        "heuristic_checks": {
+          "is_single_number": true,
+          "is_solution": false
+        },
+        "llm_judgments": [],
+        "reasoning": [
+          "Final state is 13, not 24 - WRONG ANSWER"
+        ],
+        "score_breakdown": {},
+        "final_value": 0.001
+      }
+    },
+    {
+      "id": 47,
+      "state": "[5]",
+      "action": "[5]",
+      "value": 0.001,
+      "depth": 3,
+      "is_solution": false,
+      "is_pruned": true,
+      "parent_id": 10,
+      "children_ids": [],
+      "current_numbers": "",
+      "codeact": {
+        "thought": "Subtract 4 from 9 to get 5. [9 - 4 = 5] → [5]",
+        "code": "numbers = [4, 9]\nres = numbers[1] - numbers[0]  # 9 - 4 = 5\nremaining = []\nnew_numbers = [res] + remaining\nprint(new_numbers)",
+        "observation": "[5]"
+      },
+      "path_history": "Multiply 1 and 8 to get 8. [1 * 8 = 8] → [8, 9, 12]\nCode: numbers = [1, 8, 9, 12]\nres = numbers[0] * numbers[1]  # 1 * 8 = 8\nremaining = [numbers[2], numbers[3]]\nnew_numbers = [res] + remaining\nprint(new_numbers)\nResult: [8, 9, 12]\nSubtract 8 from 12 to get 4 [12 - 8 = 4] → [4, 9]\nCode: numbers = [8, 9, 12]\nres = numbers[2] - numbers[0]  # 12 - 8 = 4\nremaining = [numbers[1]]\nnew_numbers = [res] + remaining\nprint(new_numbers)\nResult: [4, 9]\nSubtract 4 from 9 to get 5. [9 - 4 = 5] → [5]\nCode: numbers = [4, 9]\nres = numbers[1] - numbers[0]  # 9 - 4 = 5\nremaining = []\nnew_numbers = [res] + remaining\nprint(new_numbers)\nResult: [5]",
+      "evaluation": {
+        "state": "[5]",
+        "is_final": true,
+        "heuristic_checks": {
+          "is_single_number": true,
+          "is_solution": false
+        },
+        "llm_judgments": [],
+        "reasoning": [
+          "Final state is 5, not 24 - WRONG ANSWER"
+        ],
+        "score_breakdown": {},
+        "final_value": 0.001
+      }
+    },
+    {
+      "id": 48,
+      "state": "[36]",
+      "action": "[36]",
+      "value": 0.001,
+      "depth": 3,
+      "is_solution": false,
+      "is_pruned": true,
+      "parent_id": 10,
+      "children_ids": [],
+      "current_numbers": "",
+      "codeact": {
+        "thought": "Multiply 4 and 9 to get 36. [4 * 9 = 36] → [36]",
+        "code": "numbers = [4, 9]\nres = numbers[0] * numbers[1]  # 4 * 9 = 36\nremaining = []\nnew_numbers = [res] + remaining\nprint(new_numbers)",
+        "observation": "[36]"
+      },
+      "path_history": "Multiply 1 and 8 to get 8. [1 * 8 = 8] → [8, 9, 12]\nCode: numbers = [1, 8, 9, 12]\nres = numbers[0] * numbers[1]  # 1 * 8 = 8\nremaining = [numbers[2], numbers[3]]\nnew_numbers = [res] + remaining\nprint(new_numbers)\nResult: [8, 9, 12]\nSubtract 8 from 12 to get 4 [12 - 8 = 4] → [4, 9]\nCode: numbers = [8, 9, 12]\nres = numbers[2] - numbers[0]  # 12 - 8 = 4\nremaining = [numbers[1]]\nnew_numbers = [res] + remaining\nprint(new_numbers)\nResult: [4, 9]\nMultiply 4 and 9 to get 36. [4 * 9 = 36] → [36]\nCode: numbers = [4, 9]\nres = numbers[0] * numbers[1]  # 4 * 9 = 36\nremaining = []\nnew_numbers = [res] + remaining\nprint(new_numbers)\nResult: [36]",
+      "evaluation": {
+        "state": "[36]",
+        "is_final": true,
+        "heuristic_checks": {
+          "is_single_number": true,
+          "is_solution": false
+        },
+        "llm_judgments": [],
+        "reasoning": [
+          "Final state is 36, not 24 - WRONG ANSWER"
+        ],
+        "score_breakdown": {},
+        "final_value": 0.001
+      }
+    },
+    {
+      "id": 49,
+      "state": "[2.25]",
+      "action": "[2.25]",
+      "value": 0.001,
+      "depth": 3,
+      "is_solution": false,
+      "is_pruned": true,
+      "parent_id": 10,
+      "children_ids": [],
+      "current_numbers": "",
+      "codeact": {
+        "thought": "Divide 9 by 4 to get 2.25. [9 / 4 = 2.25] → [2.25]",
+        "code": "numbers = [4, 9]\nres = numbers[1] / numbers[0]  # 9 / 4 = 2.25\nremaining = []\nnew_numbers = [res] + remaining\nprint(new_numbers)",
+        "observation": "[2.25]"
+      },
+      "path_history": "Multiply 1 and 8 to get 8. [1 * 8 = 8] → [8, 9, 12]\nCode: numbers = [1, 8, 9, 12]\nres = numbers[0] * numbers[1]  # 1 * 8 = 8\nremaining = [numbers[2], numbers[3]]\nnew_numbers = [res] + remaining\nprint(new_numbers)\nResult: [8, 9, 12]\nSubtract 8 from 12 to get 4 [12 - 8 = 4] → [4, 9]\nCode: numbers = [8, 9, 12]\nres = numbers[2] - numbers[0]  # 12 - 8 = 4\nremaining = [numbers[1]]\nnew_numbers = [res] + remaining\nprint(new_numbers)\nResult: [4, 9]\nDivide 9 by 4 to get 2.25. [9 / 4 = 2.25] → [2.25]\nCode: numbers = [4, 9]\nres = numbers[1] / numbers[0]  # 9 / 4 = 2.25\nremaining = []\nnew_numbers = [res] + remaining\nprint(new_numbers)\nResult: [2.25]",
+      "evaluation": {
+        "state": "[2.25]",
+        "is_final": true,
+        "heuristic_checks": {
+          "is_single_number": true,
+          "is_solution": false
+        },
+        "llm_judgments": [],
+        "reasoning": [
+          "Final state is 2.25, not 24 - WRONG ANSWER"
+        ],
+        "score_breakdown": {},
+        "final_value": 0.001
+      }
+    },
+    {
+      "id": 50,
+      "state": "[0.4444444444444444]",
+      "action": "[0.4444444444444444]",
+      "value": 0.001,
+      "depth": 3,
+      "is_solution": false,
+      "is_pruned": true,
+      "parent_id": 10,
+      "children_ids": [],
+      "current_numbers": "",
+      "codeact": {
+        "thought": "Divide 4 by 9 to get approximately 0.44. [4 / 9 = 0.444...] → [0.444...]",
+        "code": "numbers = [4, 9]\nres = numbers[0] / numbers[1]  # 4 / 9 = 0.444...\nremaining = []\nnew_numbers = [res] + remaining\nprint(new_numbers)",
+        "observation": "[0.4444444444444444]"
+      },
+      "path_history": "Multiply 1 and 8 to get 8. [1 * 8 = 8] → [8, 9, 12]\nCode: numbers = [1, 8, 9, 12]\nres = numbers[0] * numbers[1]  # 1 * 8 = 8\nremaining = [numbers[2], numbers[3]]\nnew_numbers = [res] + remaining\nprint(new_numbers)\nResult: [8, 9, 12]\nSubtract 8 from 12 to get 4 [12 - 8 = 4] → [4, 9]\nCode: numbers = [8, 9, 12]\nres = numbers[2] - numbers[0]  # 12 - 8 = 4\nremaining = [numbers[1]]\nnew_numbers = [res] + remaining\nprint(new_numbers)\nResult: [4, 9]\nDivide 4 by 9 to get approximately 0.44. [4 / 9 = 0.444...] → [0.444...]\nCode: numbers = [4, 9]\nres = numbers[0] / numbers[1]  # 4 / 9 = 0.444...\nremaining = []\nnew_numbers = [res] + remaining\nprint(new_numbers)\nResult: [0.4444444444444444]",
+      "evaluation": {
+        "state": "[0.4444444444444444]",
+        "is_final": true,
+        "heuristic_checks": {
+          "is_single_number": true,
+          "is_solution": false
+        },
+        "llm_judgments": [],
+        "reasoning": [
+          "Final state is 0.4444444444444444, not 24 - WRONG ANSWER"
+        ],
+        "score_breakdown": {},
+        "final_value": 0.001
+      }
+    },
+    {
+      "id": 51,
+      "state": "[100]",
+      "action": "[100]",
+      "value": 0.001,
+      "depth": 3,
+      "is_solution": false,
+      "is_pruned": true,
+      "parent_id": 11,
+      "children_ids": [],
+      "current_numbers": "",
+      "codeact": {
+        "thought": "Subtract 8 from 108 to get 100 [108 - 8 = 100] → [100]",
+        "code": "numbers = [108, 8]\nres = numbers[0] - numbers[1]  # 108 - 8 = 100\nremaining = []\nnew_numbers = [res] + remaining\nprint(new_numbers)",
+        "observation": "[100]"
+      },
+      "path_history": "Multiply 1 and 8 to get 8. [1 * 8 = 8] → [8, 9, 12]\nCode: numbers = [1, 8, 9, 12]\nres = numbers[0] * numbers[1]  # 1 * 8 = 8\nremaining = [numbers[2], numbers[3]]\nnew_numbers = [res] + remaining\nprint(new_numbers)\nResult: [8, 9, 12]\nMultiply 9 and 12 to get 108 [9 * 12 = 108] → [108, 8]\nCode: numbers = [8, 9, 12]\nres = numbers[1] * numbers[2]  # 9 * 12 = 108\nremaining = [numbers[0]]\nnew_numbers = [res] + remaining\nprint(new_numbers)\nResult: [108, 8]\nSubtract 8 from 108 to get 100 [108 - 8 = 100] → [100]\nCode: numbers = [108, 8]\nres = numbers[0] - numbers[1]  # 108 - 8 = 100\nremaining = []\nnew_numbers = [res] + remaining\nprint(new_numbers)\nResult: [100]",
+      "evaluation": {
+        "state": "[100]",
+        "is_final": true,
+        "heuristic_checks": {
+          "is_single_number": true,
+          "is_solution": false
+        },
+        "llm_judgments": [],
+        "reasoning": [
+          "Final state is 100, not 24 - WRONG ANSWER"
+        ],
+        "score_breakdown": {},
+        "final_value": 0.001
+      }
+    },
+    {
+      "id": 52,
+      "state": "[13.5]",
+      "action": "[13.5]",
+      "value": 0.001,
+      "depth": 3,
+      "is_solution": false,
+      "is_pruned": true,
+      "parent_id": 11,
+      "children_ids": [],
+      "current_numbers": "",
+      "codeact": {
+        "thought": "Divide 108 by 8 to get 13.5 [108 / 8 = 13.5] → [13.5]",
+        "code": "numbers = [108, 8]\nres = numbers[0] / numbers[1]  # 108 / 8 = 13.5\nremaining = []\nnew_numbers = [res] + remaining\nprint(new_numbers)",
+        "observation": "[13.5]"
+      },
+      "path_history": "Multiply 1 and 8 to get 8. [1 * 8 = 8] → [8, 9, 12]\nCode: numbers = [1, 8, 9, 12]\nres = numbers[0] * numbers[1]  # 1 * 8 = 8\nremaining = [numbers[2], numbers[3]]\nnew_numbers = [res] + remaining\nprint(new_numbers)\nResult: [8, 9, 12]\nMultiply 9 and 12 to get 108 [9 * 12 = 108] → [108, 8]\nCode: numbers = [8, 9, 12]\nres = numbers[1] * numbers[2]  # 9 * 12 = 108\nremaining = [numbers[0]]\nnew_numbers = [res] + remaining\nprint(new_numbers)\nResult: [108, 8]\nDivide 108 by 8 to get 13.5 [108 / 8 = 13.5] → [13.5]\nCode: numbers = [108, 8]\nres = numbers[0] / numbers[1]  # 108 / 8 = 13.5\nremaining = []\nnew_numbers = [res] + remaining\nprint(new_numbers)\nResult: [13.5]",
+      "evaluation": {
+        "state": "[13.5]",
+        "is_final": true,
+        "heuristic_checks": {
+          "is_single_number": true,
+          "is_solution": false
+        },
+        "llm_judgments": [],
+        "reasoning": [
+          "Final state is 13.5, not 24 - WRONG ANSWER"
+        ],
+        "score_breakdown": {},
+        "final_value": 0.001
+      }
+    },
+    {
+      "id": 53,
+      "state": "[864]",
+      "action": "[864]",
+      "value": 0.001,
+      "depth": 3,
+      "is_solution": false,
+      "is_pruned": true,
+      "parent_id": 11,
+      "children_ids": [],
+      "current_numbers": "",
+      "codeact": {
+        "thought": "Multiply 8 by 108 to get 864 [8 * 108 = 864] → [864]",
+        "code": "numbers = [108, 8]\nres = numbers[0] * numbers[1]  # 108 * 8 = 864\nremaining = []\nnew_numbers = [res] + remaining\nprint(new_numbers)",
+        "observation": "[864]"
+      },
+      "path_history": "Multiply 1 and 8 to get 8. [1 * 8 = 8] → [8, 9, 12]\nCode: numbers = [1, 8, 9, 12]\nres = numbers[0] * numbers[1]  # 1 * 8 = 8\nremaining = [numbers[2], numbers[3]]\nnew_numbers = [res] + remaining\nprint(new_numbers)\nResult: [8, 9, 12]\nMultiply 9 and 12 to get 108 [9 * 12 = 108] → [108, 8]\nCode: numbers = [8, 9, 12]\nres = numbers[1] * numbers[2]  # 9 * 12 = 108\nremaining = [numbers[0]]\nnew_numbers = [res] + remaining\nprint(new_numbers)\nResult: [108, 8]\nMultiply 8 by 108 to get 864 [8 * 108 = 864] → [864]\nCode: numbers = [108, 8]\nres = numbers[0] * numbers[1]  # 108 * 8 = 864\nremaining = []\nnew_numbers = [res] + remaining\nprint(new_numbers)\nResult: [864]",
+      "evaluation": {
+        "state": "[864]",
+        "is_final": true,
+        "heuristic_checks": {
+          "is_single_number": true,
+          "is_solution": false
+        },
+        "llm_judgments": [],
+        "reasoning": [
+          "Final state is 864, not 24 - WRONG ANSWER"
+        ],
+        "score_breakdown": {},
+        "final_value": 0.001
+      }
+    },
+    {
+      "id": 54,
+      "state": "[0.07407407407407407]",
+      "action": "[0.07407407407407407]",
+      "value": 0.001,
+      "depth": 3,
+      "is_solution": false,
+      "is_pruned": true,
+      "parent_id": 11,
+      "children_ids": [],
+      "current_numbers": "",
+      "codeact": {
+        "thought": "Divide 8 by 108 to get approximately 0.074 [8 / 108 = 0.074] → [0.074]",
+        "code": "numbers = [108, 8]\nres = numbers[1] / numbers[0]  # 8 / 108 = 0.074\nremaining = []\nnew_numbers = [res] + remaining\nprint(new_numbers)",
+        "observation": "[0.07407407407407407]"
+      },
+      "path_history": "Multiply 1 and 8 to get 8. [1 * 8 = 8] → [8, 9, 12]\nCode: numbers = [1, 8, 9, 12]\nres = numbers[0] * numbers[1]  # 1 * 8 = 8\nremaining = [numbers[2], numbers[3]]\nnew_numbers = [res] + remaining\nprint(new_numbers)\nResult: [8, 9, 12]\nMultiply 9 and 12 to get 108 [9 * 12 = 108] → [108, 8]\nCode: numbers = [8, 9, 12]\nres = numbers[1] * numbers[2]  # 9 * 12 = 108\nremaining = [numbers[0]]\nnew_numbers = [res] + remaining\nprint(new_numbers)\nResult: [108, 8]\nDivide 8 by 108 to get approximately 0.074 [8 / 108 = 0.074] → [0.074]\nCode: numbers = [108, 8]\nres = numbers[1] / numbers[0]  # 8 / 108 = 0.074\nremaining = []\nnew_numbers = [res] + remaining\nprint(new_numbers)\nResult: [0.07407407407407407]",
+      "evaluation": {
+        "state": "[0.07407407407407407]",
+        "is_final": true,
+        "heuristic_checks": {
+          "is_single_number": true,
+          "is_solution": false
+        },
+        "llm_judgments": [],
+        "reasoning": [
+          "Final state is 0.07407407407407407, not 24 - WRONG ANSWER"
+        ],
+        "score_breakdown": {},
+        "final_value": 0.001
+      }
+    },
+    {
+      "id": 55,
+      "state": "[116]",
+      "action": "[116]",
+      "value": 0.001,
+      "depth": 3,
+      "is_solution": false,
+      "is_pruned": true,
+      "parent_id": 11,
+      "children_ids": [],
+      "current_numbers": "",
+      "codeact": {
+        "thought": "Add 108 and 8 to get 116 [108 + 8 = 116] → [116]",
+        "code": "numbers = [108, 8]\nres = numbers[0] + numbers[1]  # 108 + 8 = 116\nremaining = []\nnew_numbers = [res] + remaining\nprint(new_numbers)",
+        "observation": "[116]"
+      },
+      "path_history": "Multiply 1 and 8 to get 8. [1 * 8 = 8] → [8, 9, 12]\nCode: numbers = [1, 8, 9, 12]\nres = numbers[0] * numbers[1]  # 1 * 8 = 8\nremaining = [numbers[2], numbers[3]]\nnew_numbers = [res] + remaining\nprint(new_numbers)\nResult: [8, 9, 12]\nMultiply 9 and 12 to get 108 [9 * 12 = 108] → [108, 8]\nCode: numbers = [8, 9, 12]\nres = numbers[1] * numbers[2]  # 9 * 12 = 108\nremaining = [numbers[0]]\nnew_numbers = [res] + remaining\nprint(new_numbers)\nResult: [108, 8]\nAdd 108 and 8 to get 116 [108 + 8 = 116] → [116]\nCode: numbers = [108, 8]\nres = numbers[0] + numbers[1]  # 108 + 8 = 116\nremaining = []\nnew_numbers = [res] + remaining\nprint(new_numbers)\nResult: [116]",
+      "evaluation": {
+        "state": "[116]",
+        "is_final": true,
+        "heuristic_checks": {
+          "is_single_number": true,
+          "is_solution": false
+        },
+        "llm_judgments": [],
+        "reasoning": [
+          "Final state is 116, not 24 - WRONG ANSWER"
+        ],
+        "score_breakdown": {},
+        "final_value": 0.001
+      }
+    },
+    {
+      "id": 56,
+      "state": "[6]",
+      "action": "[6]",
+      "value": 0.001,
+      "depth": 3,
+      "is_solution": false,
+      "is_pruned": true,
+      "parent_id": 12,
+      "children_ids": [],
+      "current_numbers": "",
+      "codeact": {
+        "thought": "Subtract 12 from 18 to get 6. [18 - 12 = 6] → [6]",
+        "code": "numbers = [18, 12]\nres = numbers[0] - numbers[1]  # 18 - 12 = 6\nremaining = []\nnew_numbers = [res] + remaining\nprint(new_numbers)",
+        "observation": "[6]"
+      },
+      "path_history": "Add 1 and 8 to get 9. [1 + 8 = 9] → [9, 9, 12]\nCode: numbers = [1, 8, 9, 12]\nres = numbers[0] + numbers[1]  # 1 + 8 = 9\nremaining = [numbers[2], numbers[3]]\nnew_numbers = [res] + remaining\nprint(new_numbers)\nResult: [9, 9, 12]\nAdd 9 and 9 to get 18 [9 + 9 = 18] → [18, 12]\nCode: numbers = [9, 9, 12]\nres = numbers[0] + numbers[1]  # 9 + 9 = 18\nremaining = [numbers[2]]\nnew_numbers = [res] + remaining\nprint(new_numbers)\nResult: [18, 12]\nSubtract 12 from 18 to get 6. [18 - 12 = 6] → [6]\nCode: numbers = [18, 12]\nres = numbers[0] - numbers[1]  # 18 - 12 = 6\nremaining = []\nnew_numbers = [res] + remaining\nprint(new_numbers)\nResult: [6]",
+      "evaluation": {
+        "state": "[6]",
+        "is_final": true,
+        "heuristic_checks": {
+          "is_single_number": true,
+          "is_solution": false
+        },
+        "llm_judgments": [],
+        "reasoning": [
+          "Final state is 6, not 24 - WRONG ANSWER"
+        ],
+        "score_breakdown": {},
+        "final_value": 0.001
+      }
+    },
+    {
+      "id": 57,
+      "state": "[216]",
+      "action": "[216]",
+      "value": 0.001,
+      "depth": 3,
+      "is_solution": false,
+      "is_pruned": true,
+      "parent_id": 12,
+      "children_ids": [],
+      "current_numbers": "",
+      "codeact": {
+        "thought": "Multiply 18 and 12 to get 216. [18 * 12 = 216] → []",
+        "code": "numbers = [18, 12]\nres = numbers[0] * numbers[1]  # 18 * 12 = 216\nremaining = []\nnew_numbers = [res] + remaining\nprint(new_numbers)",
+        "observation": "[216]"
+      },
+      "path_history": "Add 1 and 8 to get 9. [1 + 8 = 9] → [9, 9, 12]\nCode: numbers = [1, 8, 9, 12]\nres = numbers[0] + numbers[1]  # 1 + 8 = 9\nremaining = [numbers[2], numbers[3]]\nnew_numbers = [res] + remaining\nprint(new_numbers)\nResult: [9, 9, 12]\nAdd 9 and 9 to get 18 [9 + 9 = 18] → [18, 12]\nCode: numbers = [9, 9, 12]\nres = numbers[0] + numbers[1]  # 9 + 9 = 18\nremaining = [numbers[2]]\nnew_numbers = [res] + remaining\nprint(new_numbers)\nResult: [18, 12]\nMultiply 18 and 12 to get 216. [18 * 12 = 216] → []\nCode: numbers = [18, 12]\nres = numbers[0] * numbers[1]  # 18 * 12 = 216\nremaining = []\nnew_numbers = [res] + remaining\nprint(new_numbers)\nResult: [216]",
+      "evaluation": {
+        "state": "[216]",
+        "is_final": true,
+        "heuristic_checks": {
+          "is_single_number": true,
+          "is_solution": false
+        },
+        "llm_judgments": [],
+        "reasoning": [
+          "Final state is 216, not 24 - WRONG ANSWER"
+        ],
+        "score_breakdown": {},
+        "final_value": 0.001
+      }
+    },
+    {
+      "id": 58,
+      "state": "[1.5]",
+      "action": "[1.5]",
+      "value": 0.001,
+      "depth": 3,
+      "is_solution": false,
+      "is_pruned": true,
+      "parent_id": 12,
+      "children_ids": [],
+      "current_numbers": "",
+      "codeact": {
+        "thought": "Divide 18 by 12 to get 1.5. [18 / 12 = 1.5] → [1.5]",
+        "code": "numbers = [18, 12]\nres = numbers[0] / numbers[1]  # 18 / 12 = 1.5\nremaining = []\nnew_numbers = [res] + remaining\nprint(new_numbers)",
+        "observation": "[1.5]"
+      },
+      "path_history": "Add 1 and 8 to get 9. [1 + 8 = 9] → [9, 9, 12]\nCode: numbers = [1, 8, 9, 12]\nres = numbers[0] + numbers[1]  # 1 + 8 = 9\nremaining = [numbers[2], numbers[3]]\nnew_numbers = [res] + remaining\nprint(new_numbers)\nResult: [9, 9, 12]\nAdd 9 and 9 to get 18 [9 + 9 = 18] → [18, 12]\nCode: numbers = [9, 9, 12]\nres = numbers[0] + numbers[1]  # 9 + 9 = 18\nremaining = [numbers[2]]\nnew_numbers = [res] + remaining\nprint(new_numbers)\nResult: [18, 12]\nDivide 18 by 12 to get 1.5. [18 / 12 = 1.5] → [1.5]\nCode: numbers = [18, 12]\nres = numbers[0] / numbers[1]  # 18 / 12 = 1.5\nremaining = []\nnew_numbers = [res] + remaining\nprint(new_numbers)\nResult: [1.5]",
+      "evaluation": {
+        "state": "[1.5]",
+        "is_final": true,
+        "heuristic_checks": {
+          "is_single_number": true,
+          "is_solution": false
+        },
+        "llm_judgments": [],
+        "reasoning": [
+          "Final state is 1.5, not 24 - WRONG ANSWER"
+        ],
+        "score_breakdown": {},
+        "final_value": 0.001
+      }
+    },
+    {
+      "id": 59,
+      "state": "[0.6666666666666666]",
+      "action": "[0.6666666666666666]",
+      "value": 0.001,
+      "depth": 3,
+      "is_solution": false,
+      "is_pruned": true,
+      "parent_id": 12,
+      "children_ids": [],
+      "current_numbers": "",
+      "codeact": {
+        "thought": "Divide 12 by 18 to get approximately 0.6667. [12 / 18 = 0.6667] → [0.6667]",
+        "code": "numbers = [18, 12]\nres = numbers[1] / numbers[0]  # 12 / 18 = 0.6667\nremaining = []\nnew_numbers = [res] + remaining\nprint(new_numbers)",
+        "observation": "[0.6666666666666666]"
+      },
+      "path_history": "Add 1 and 8 to get 9. [1 + 8 = 9] → [9, 9, 12]\nCode: numbers = [1, 8, 9, 12]\nres = numbers[0] + numbers[1]  # 1 + 8 = 9\nremaining = [numbers[2], numbers[3]]\nnew_numbers = [res] + remaining\nprint(new_numbers)\nResult: [9, 9, 12]\nAdd 9 and 9 to get 18 [9 + 9 = 18] → [18, 12]\nCode: numbers = [9, 9, 12]\nres = numbers[0] + numbers[1]  # 9 + 9 = 18\nremaining = [numbers[2]]\nnew_numbers = [res] + remaining\nprint(new_numbers)\nResult: [18, 12]\nDivide 12 by 18 to get approximately 0.6667. [12 / 18 = 0.6667] → [0.6667]\nCode: numbers = [18, 12]\nres = numbers[1] / numbers[0]  # 12 / 18 = 0.6667\nremaining = []\nnew_numbers = [res] + remaining\nprint(new_numbers)\nResult: [0.6666666666666666]",
+      "evaluation": {
+        "state": "[0.6666666666666666]",
+        "is_final": true,
+        "heuristic_checks": {
+          "is_single_number": true,
+          "is_solution": false
+        },
+        "llm_judgments": [],
+        "reasoning": [
+          "Final state is 0.6666666666666666, not 24 - WRONG ANSWER"
+        ],
+        "score_breakdown": {},
+        "final_value": 0.001
+      }
+    },
+    {
+      "id": 60,
+      "state": "[30]",
+      "action": "[30]",
+      "value": 0.001,
+      "depth": 3,
+      "is_solution": false,
+      "is_pruned": true,
+      "parent_id": 12,
+      "children_ids": [],
+      "current_numbers": "",
+      "codeact": {
+        "thought": "Add 18 and 12 to get 30. [18 + 12 = 30] → []",
+        "code": "numbers = [18, 12]\nres = numbers[0] + numbers[1]  # 18 + 12 = 30\nremaining = []\nnew_numbers = [res] + remaining\nprint(new_numbers)",
+        "observation": "[30]"
+      },
+      "path_history": "Add 1 and 8 to get 9. [1 + 8 = 9] → [9, 9, 12]\nCode: numbers = [1, 8, 9, 12]\nres = numbers[0] + numbers[1]  # 1 + 8 = 9\nremaining = [numbers[2], numbers[3]]\nnew_numbers = [res] + remaining\nprint(new_numbers)\nResult: [9, 9, 12]\nAdd 9 and 9 to get 18 [9 + 9 = 18] → [18, 12]\nCode: numbers = [9, 9, 12]\nres = numbers[0] + numbers[1]  # 9 + 9 = 18\nremaining = [numbers[2]]\nnew_numbers = [res] + remaining\nprint(new_numbers)\nResult: [18, 12]\nAdd 18 and 12 to get 30. [18 + 12 = 30] → []\nCode: numbers = [18, 12]\nres = numbers[0] + numbers[1]  # 18 + 12 = 30\nremaining = []\nnew_numbers = [res] + remaining\nprint(new_numbers)\nResult: [30]",
+      "evaluation": {
+        "state": "[30]",
+        "is_final": true,
+        "heuristic_checks": {
+          "is_single_number": true,
+          "is_solution": false
+        },
+        "llm_judgments": [],
+        "reasoning": [
+          "Final state is 30, not 24 - WRONG ANSWER"
+        ],
+        "score_breakdown": {},
+        "final_value": 0.001
+      }
+    },
+    {
+      "id": 61,
+      "state": "[99]",
+      "action": "[99]",
+      "value": 0.001,
+      "depth": 3,
+      "is_solution": false,
+      "is_pruned": true,
+      "parent_id": 14,
+      "children_ids": [],
+      "current_numbers": "",
+      "codeact": {
+        "thought": "Subtract 9 from 108 to get 99 [108 - 9 = 99] → [99]",
+        "code": "numbers = [108, 9]\nres = numbers[0] - numbers[1]  # 108 - 9 = 99\nremaining = []\nnew_numbers = [res]\nprint(new_numbers)",
+        "observation": "[99]"
+      },
+      "path_history": "Add 1 and 8 to get 9. [1 + 8 = 9] → [9, 9, 12]\nCode: numbers = [1, 8, 9, 12]\nres = numbers[0] + numbers[1]  # 1 + 8 = 9\nremaining = [numbers[2], numbers[3]]\nnew_numbers = [res] + remaining\nprint(new_numbers)\nResult: [9, 9, 12]\nMultiply 9 and 12 to get 108 [9 * 12 = 108] → [108, 9]\nCode: numbers = [9, 9, 12]\nres = numbers[0] * numbers[2]  # 9 * 12 = 108\nremaining = [numbers[1]]\nnew_numbers = [res] + remaining\nprint(new_numbers)\nResult: [108, 9]\nSubtract 9 from 108 to get 99 [108 - 9 = 99] → [99]\nCode: numbers = [108, 9]\nres = numbers[0] - numbers[1]  # 108 - 9 = 99\nremaining = []\nnew_numbers = [res]\nprint(new_numbers)\nResult: [99]",
+      "evaluation": {
+        "state": "[99]",
+        "is_final": true,
+        "heuristic_checks": {
+          "is_single_number": true,
+          "is_solution": false
+        },
+        "llm_judgments": [],
+        "reasoning": [
+          "Final state is 99, not 24 - WRONG ANSWER"
+        ],
+        "score_breakdown": {},
+        "final_value": 0.001
+      }
+    },
+    {
+      "id": 62,
+      "state": "[12.0]",
+      "action": "[12.0]",
+      "value": 0.001,
+      "depth": 3,
+      "is_solution": false,
+      "is_pruned": true,
+      "parent_id": 14,
+      "children_ids": [],
+      "current_numbers": "",
+      "codeact": {
+        "thought": "Divide 108 by 9 to get 12 [108 / 9 = 12] → [12]",
+        "code": "numbers = [108, 9]\nres = numbers[0] / numbers[1]  # 108 / 9 = 12\nremaining = []\nnew_numbers = [res]\nprint(new_numbers)",
+        "observation": "[12.0]"
+      },
+      "path_history": "Add 1 and 8 to get 9. [1 + 8 = 9] → [9, 9, 12]\nCode: numbers = [1, 8, 9, 12]\nres = numbers[0] + numbers[1]  # 1 + 8 = 9\nremaining = [numbers[2], numbers[3]]\nnew_numbers = [res] + remaining\nprint(new_numbers)\nResult: [9, 9, 12]\nMultiply 9 and 12 to get 108 [9 * 12 = 108] → [108, 9]\nCode: numbers = [9, 9, 12]\nres = numbers[0] * numbers[2]  # 9 * 12 = 108\nremaining = [numbers[1]]\nnew_numbers = [res] + remaining\nprint(new_numbers)\nResult: [108, 9]\nDivide 108 by 9 to get 12 [108 / 9 = 12] → [12]\nCode: numbers = [108, 9]\nres = numbers[0] / numbers[1]  # 108 / 9 = 12\nremaining = []\nnew_numbers = [res]\nprint(new_numbers)\nResult: [12.0]",
+      "evaluation": {
+        "state": "[12.0]",
+        "is_final": true,
+        "heuristic_checks": {
+          "is_single_number": true,
+          "is_solution": false
+        },
+        "llm_judgments": [],
+        "reasoning": [
+          "Final state is 12.0, not 24 - WRONG ANSWER"
+        ],
+        "score_breakdown": {},
+        "final_value": 0.001
+      }
+    },
+    {
+      "id": 63,
+      "state": "[972]",
+      "action": "[972]",
+      "value": 0.001,
+      "depth": 3,
+      "is_solution": false,
+      "is_pruned": true,
+      "parent_id": 14,
+      "children_ids": [],
+      "current_numbers": "",
+      "codeact": {
+        "thought": "Multiply 108 and 9 to get 972 [108 * 9 = 972] → [972]",
+        "code": "numbers = [108, 9]\nres = numbers[0] * numbers[1]  # 108 * 9 = 972\nremaining = []\nnew_numbers = [res]\nprint(new_numbers)",
+        "observation": "[972]"
+      },
+      "path_history": "Add 1 and 8 to get 9. [1 + 8 = 9] → [9, 9, 12]\nCode: numbers = [1, 8, 9, 12]\nres = numbers[0] + numbers[1]  # 1 + 8 = 9\nremaining = [numbers[2], numbers[3]]\nnew_numbers = [res] + remaining\nprint(new_numbers)\nResult: [9, 9, 12]\nMultiply 9 and 12 to get 108 [9 * 12 = 108] → [108, 9]\nCode: numbers = [9, 9, 12]\nres = numbers[0] * numbers[2]  # 9 * 12 = 108\nremaining = [numbers[1]]\nnew_numbers = [res] + remaining\nprint(new_numbers)\nResult: [108, 9]\nMultiply 108 and 9 to get 972 [108 * 9 = 972] → [972]\nCode: numbers = [108, 9]\nres = numbers[0] * numbers[1]  # 108 * 9 = 972\nremaining = []\nnew_numbers = [res]\nprint(new_numbers)\nResult: [972]",
+      "evaluation": {
+        "state": "[972]",
+        "is_final": true,
+        "heuristic_checks": {
+          "is_single_number": true,
+          "is_solution": false
+        },
+        "llm_judgments": [],
+        "reasoning": [
+          "Final state is 972, not 24 - WRONG ANSWER"
+        ],
+        "score_breakdown": {},
+        "final_value": 0.001
+      }
+    },
+    {
+      "id": 64,
+      "state": "[0.08333333333333333]",
+      "action": "[0.08333333333333333]",
+      "value": 0.001,
+      "depth": 3,
+      "is_solution": false,
+      "is_pruned": true,
+      "parent_id": 14,
+      "children_ids": [],
+      "current_numbers": "",
+      "codeact": {
+        "thought": "Divide 9 by 108 to get 0.08333333333333333 [9 / 108 = 0.08333333333333333] → [0.08333333333333333]",
+        "code": "numbers = [108, 9]\nres = numbers[1] / numbers[0]  # 9 / 108 = 0.08333333333333333\nremaining = []\nnew_numbers = [res]\nprint(new_numbers)",
+        "observation": "[0.08333333333333333]"
+      },
+      "path_history": "Add 1 and 8 to get 9. [1 + 8 = 9] → [9, 9, 12]\nCode: numbers = [1, 8, 9, 12]\nres = numbers[0] + numbers[1]  # 1 + 8 = 9\nremaining = [numbers[2], numbers[3]]\nnew_numbers = [res] + remaining\nprint(new_numbers)\nResult: [9, 9, 12]\nMultiply 9 and 12 to get 108 [9 * 12 = 108] → [108, 9]\nCode: numbers = [9, 9, 12]\nres = numbers[0] * numbers[2]  # 9 * 12 = 108\nremaining = [numbers[1]]\nnew_numbers = [res] + remaining\nprint(new_numbers)\nResult: [108, 9]\nDivide 9 by 108 to get 0.08333333333333333 [9 / 108 = 0.08333333333333333] → [0.08333333333333333]\nCode: numbers = [108, 9]\nres = numbers[1] / numbers[0]  # 9 / 108 = 0.08333333333333333\nremaining = []\nnew_numbers = [res]\nprint(new_numbers)\nResult: [0.08333333333333333]",
+      "evaluation": {
+        "state": "[0.08333333333333333]",
+        "is_final": true,
+        "heuristic_checks": {
+          "is_single_number": true,
+          "is_solution": false
+        },
+        "llm_judgments": [],
+        "reasoning": [
+          "Final state is 0.08333333333333333, not 24 - WRONG ANSWER"
+        ],
+        "score_breakdown": {},
+        "final_value": 0.001
+      }
+    },
+    {
+      "id": 65,
+      "state": "[117]",
+      "action": "[117]",
+      "value": 0.001,
+      "depth": 3,
+      "is_solution": false,
+      "is_pruned": true,
+      "parent_id": 14,
+      "children_ids": [],
+      "current_numbers": "",
+      "codeact": {
+        "thought": "Add 108 and 9 to get 117 [108 + 9 = 117] → [117]",
+        "code": "numbers = [108, 9]\nres = numbers[0] + numbers[1]  # 108 + 9 = 117\nremaining = []\nnew_numbers = [res]\nprint(new_numbers)",
+        "observation": "[117]"
+      },
+      "path_history": "Add 1 and 8 to get 9. [1 + 8 = 9] → [9, 9, 12]\nCode: numbers = [1, 8, 9, 12]\nres = numbers[0] + numbers[1]  # 1 + 8 = 9\nremaining = [numbers[2], numbers[3]]\nnew_numbers = [res] + remaining\nprint(new_numbers)\nResult: [9, 9, 12]\nMultiply 9 and 12 to get 108 [9 * 12 = 108] → [108, 9]\nCode: numbers = [9, 9, 12]\nres = numbers[0] * numbers[2]  # 9 * 12 = 108\nremaining = [numbers[1]]\nnew_numbers = [res] + remaining\nprint(new_numbers)\nResult: [108, 9]\nAdd 108 and 9 to get 117 [108 + 9 = 117] → [117]\nCode: numbers = [108, 9]\nres = numbers[0] + numbers[1]  # 108 + 9 = 117\nremaining = []\nnew_numbers = [res]\nprint(new_numbers)\nResult: [117]",
+      "evaluation": {
+        "state": "[117]",
+        "is_final": true,
+        "heuristic_checks": {
+          "is_single_number": true,
+          "is_solution": false
+        },
+        "llm_judgments": [],
+        "reasoning": [
+          "Final state is 117, not 24 - WRONG ANSWER"
+        ],
+        "score_breakdown": {},
+        "final_value": 0.001
+      }
+    },
+    {
+      "id": 66,
+      "state": "[12.0]",
+      "action": "[12.0]",
+      "value": 0.001,
+      "depth": 3,
+      "is_solution": false,
+      "is_pruned": true,
+      "parent_id": 15,
+      "children_ids": [],
+      "current_numbers": "",
+      "codeact": {
+        "thought": "Multiply the two numbers together. [1.3333333333333333 * 9 = 12] → [12]",
+        "code": "numbers = [1.3333333333333333, 9]\nres = numbers[0] * numbers[1]  # 1.3333333333333333 * 9 = 12\nremaining = []\nnew_numbers = [res]\nprint(new_numbers)",
+        "observation": "[12.0]"
+      },
+      "path_history": "Add 1 and 8 to get 9. [1 + 8 = 9] → [9, 9, 12]\nCode: numbers = [1, 8, 9, 12]\nres = numbers[0] + numbers[1]  # 1 + 8 = 9\nremaining = [numbers[2], numbers[3]]\nnew_numbers = [res] + remaining\nprint(new_numbers)\nResult: [9, 9, 12]\nDivide 12 by 9 to get 4/3 [12 / 9 = 1.333...] → [9, 4/3]\nCode: numbers = [9, 9, 12]\nres = numbers[2] / numbers[1]  # 12 / 9 = 1.333...\nremaining = [numbers[0]]\nnew_numbers = [res] + remaining\nprint(new_numbers)\nResult: [1.3333333333333333, 9]\nMultiply the two numbers together. [1.3333333333333333 * 9 = 12] → [12]\nCode: numbers = [1.3333333333333333, 9]\nres = numbers[0] * numbers[1]  # 1.3333333333333333 * 9 = 12\nremaining = []\nnew_numbers = [res]\nprint(new_numbers)\nResult: [12.0]",
+      "evaluation": {
+        "state": "[12.0]",
+        "is_final": true,
+        "heuristic_checks": {
+          "is_single_number": true,
+          "is_solution": false
+        },
+        "llm_judgments": [],
+        "reasoning": [
+          "Final state is 12.0, not 24 - WRONG ANSWER"
+        ],
+        "score_breakdown": {},
+        "final_value": 0.001
+      }
+    },
+    {
+      "id": 67,
+      "state": "[6.75]",
+      "action": "[6.75]",
+      "value": 0.001,
+      "depth": 3,
+      "is_solution": false,
+      "is_pruned": true,
+      "parent_id": 15,
+      "children_ids": [],
+      "current_numbers": "",
+      "codeact": {
+        "thought": "Divide 9 by 1.3333333333333333. [9 / 1.3333333333333333 = 6.75] → [6.75]",
+        "code": "numbers = [1.3333333333333333, 9]\nres = numbers[1] / numbers[0]  # 9 / 1.3333333333333333 = 6.75\nremaining = []\nnew_numbers = [res]\nprint(new_numbers)",
+        "observation": "[6.75]"
+      },
+      "path_history": "Add 1 and 8 to get 9. [1 + 8 = 9] → [9, 9, 12]\nCode: numbers = [1, 8, 9, 12]\nres = numbers[0] + numbers[1]  # 1 + 8 = 9\nremaining = [numbers[2], numbers[3]]\nnew_numbers = [res] + remaining\nprint(new_numbers)\nResult: [9, 9, 12]\nDivide 12 by 9 to get 4/3 [12 / 9 = 1.333...] → [9, 4/3]\nCode: numbers = [9, 9, 12]\nres = numbers[2] / numbers[1]  # 12 / 9 = 1.333...\nremaining = [numbers[0]]\nnew_numbers = [res] + remaining\nprint(new_numbers)\nResult: [1.3333333333333333, 9]\nDivide 9 by 1.3333333333333333. [9 / 1.3333333333333333 = 6.75] → [6.75]\nCode: numbers = [1.3333333333333333, 9]\nres = numbers[1] / numbers[0]  # 9 / 1.3333333333333333 = 6.75\nremaining = []\nnew_numbers = [res]\nprint(new_numbers)\nResult: [6.75]",
+      "evaluation": {
+        "state": "[6.75]",
+        "is_final": true,
+        "heuristic_checks": {
+          "is_single_number": true,
+          "is_solution": false
+        },
+        "llm_judgments": [],
+        "reasoning": [
+          "Final state is 6.75, not 24 - WRONG ANSWER"
+        ],
+        "score_breakdown": {},
+        "final_value": 0.001
+      }
+    },
+    {
+      "id": 68,
+      "state": "[7.666666666666667]",
+      "action": "[7.666666666666667]",
+      "value": 0.001,
+      "depth": 3,
+      "is_solution": false,
+      "is_pruned": true,
+      "parent_id": 15,
+      "children_ids": [],
+      "current_numbers": "",
+      "codeact": {
+        "thought": "Subtract 1.3333333333333333 from 9. [9 - 1.3333333333333333 = 7.666666666666667] → [7.666666666666667]",
+        "code": "numbers = [1.3333333333333333, 9]\nres = numbers[1] - numbers[0]  # 9 - 1.3333333333333333 = 7.666666666666667\nremaining = []\nnew_numbers = [res]\nprint(new_numbers)",
+        "observation": "[7.666666666666667]"
+      },
+      "path_history": "Add 1 and 8 to get 9. [1 + 8 = 9] → [9, 9, 12]\nCode: numbers = [1, 8, 9, 12]\nres = numbers[0] + numbers[1]  # 1 + 8 = 9\nremaining = [numbers[2], numbers[3]]\nnew_numbers = [res] + remaining\nprint(new_numbers)\nResult: [9, 9, 12]\nDivide 12 by 9 to get 4/3 [12 / 9 = 1.333...] → [9, 4/3]\nCode: numbers = [9, 9, 12]\nres = numbers[2] / numbers[1]  # 12 / 9 = 1.333...\nremaining = [numbers[0]]\nnew_numbers = [res] + remaining\nprint(new_numbers)\nResult: [1.3333333333333333, 9]\nSubtract 1.3333333333333333 from 9. [9 - 1.3333333333333333 = 7.666666666666667] → [7.666666666666667]\nCode: numbers = [1.3333333333333333, 9]\nres = numbers[1] - numbers[0]  # 9 - 1.3333333333333333 = 7.666666666666667\nremaining = []\nnew_numbers = [res]\nprint(new_numbers)\nResult: [7.666666666666667]",
+      "evaluation": {
+        "state": "[7.666666666666667]",
+        "is_final": true,
+        "heuristic_checks": {
+          "is_single_number": true,
+          "is_solution": false
+        },
+        "llm_judgments": [],
+        "reasoning": [
+          "Final state is 7.666666666666667, not 24 - WRONG ANSWER"
+        ],
+        "score_breakdown": {},
+        "final_value": 0.001
+      }
+    },
+    {
+      "id": 69,
+      "state": "[10.333333333333334]",
+      "action": "[10.333333333333334]",
+      "value": 0.001,
+      "depth": 3,
+      "is_solution": false,
+      "is_pruned": true,
+      "parent_id": 15,
+      "children_ids": [],
+      "current_numbers": "",
+      "codeact": {
+        "thought": "Add 9 and 1.3333333333333333. [9 + 1.3333333333333333 = 10.333333333333334] → [10.333333333333334]",
+        "code": "numbers = [1.3333333333333333, 9]\nres = numbers[0] + numbers[1]  # 1.3333333333333333 + 9 = 10.333333333333334\nremaining = []\nnew_numbers = [res]\nprint(new_numbers)",
+        "observation": "[10.333333333333334]"
+      },
+      "path_history": "Add 1 and 8 to get 9. [1 + 8 = 9] → [9, 9, 12]\nCode: numbers = [1, 8, 9, 12]\nres = numbers[0] + numbers[1]  # 1 + 8 = 9\nremaining = [numbers[2], numbers[3]]\nnew_numbers = [res] + remaining\nprint(new_numbers)\nResult: [9, 9, 12]\nDivide 12 by 9 to get 4/3 [12 / 9 = 1.333...] → [9, 4/3]\nCode: numbers = [9, 9, 12]\nres = numbers[2] / numbers[1]  # 12 / 9 = 1.333...\nremaining = [numbers[0]]\nnew_numbers = [res] + remaining\nprint(new_numbers)\nResult: [1.3333333333333333, 9]\nAdd 9 and 1.3333333333333333. [9 + 1.3333333333333333 = 10.333333333333334] → [10.333333333333334]\nCode: numbers = [1.3333333333333333, 9]\nres = numbers[0] + numbers[1]  # 1.3333333333333333 + 9 = 10.333333333333334\nremaining = []\nnew_numbers = [res]\nprint(new_numbers)\nResult: [10.333333333333334]",
+      "evaluation": {
+        "state": "[10.333333333333334]",
+        "is_final": true,
+        "heuristic_checks": {
+          "is_single_number": true,
+          "is_solution": false
+        },
+        "llm_judgments": [],
+        "reasoning": [
+          "Final state is 10.333333333333334, not 24 - WRONG ANSWER"
+        ],
+        "score_breakdown": {},
+        "final_value": 0.001
+      }
+    },
+    {
+      "id": 70,
+      "state": "[69]",
+      "action": "[69]",
+      "value": 0.001,
+      "depth": 3,
+      "is_solution": false,
+      "is_pruned": true,
+      "parent_id": 16,
+      "children_ids": [],
+      "current_numbers": "",
+      "codeact": {
+        "thought": "Subtract 12 from 81 to get 69 [81 - 12 = 69] → [69]",
+        "code": "numbers = [81, 12]\nres = numbers[0] - numbers[1]  # 81 - 12 = 69\nremaining = []\nnew_numbers = [res] + remaining\nprint(new_numbers)",
+        "observation": "[69]"
+      },
+      "path_history": "Add 1 and 8 to get 9. [1 + 8 = 9] → [9, 9, 12]\nCode: numbers = [1, 8, 9, 12]\nres = numbers[0] + numbers[1]  # 1 + 8 = 9\nremaining = [numbers[2], numbers[3]]\nnew_numbers = [res] + remaining\nprint(new_numbers)\nResult: [9, 9, 12]\nMultiply 9 and 9 to get 81 [9 * 9 = 81] → [81, 12]\nCode: numbers = [9, 9, 12]\nres = numbers[0] * numbers[1]  # 9 * 9 = 81\nremaining = [numbers[2]]\nnew_numbers = [res] + remaining\nprint(new_numbers)\nResult: [81, 12]\nSubtract 12 from 81 to get 69 [81 - 12 = 69] → [69]\nCode: numbers = [81, 12]\nres = numbers[0] - numbers[1]  # 81 - 12 = 69\nremaining = []\nnew_numbers = [res] + remaining\nprint(new_numbers)\nResult: [69]",
+      "evaluation": {
+        "state": "[69]",
+        "is_final": true,
+        "heuristic_checks": {
+          "is_single_number": true,
+          "is_solution": false
+        },
+        "llm_judgments": [],
+        "reasoning": [
+          "Final state is 69, not 24 - WRONG ANSWER"
+        ],
+        "score_breakdown": {},
+        "final_value": 0.001
+      }
+    },
+    {
+      "id": 71,
+      "state": "[6.75]",
+      "action": "[6.75]",
+      "value": 0.001,
+      "depth": 3,
+      "is_solution": false,
+      "is_pruned": true,
+      "parent_id": 16,
+      "children_ids": [],
+      "current_numbers": "",
+      "codeact": {
+        "thought": "Divide 81 by 12 to get 6.75 [81 / 12 = 6.75] → [6.75]",
+        "code": "numbers = [81, 12]\nres = numbers[0] / numbers[1]  # 81 / 12 = 6.75\nremaining = []\nnew_numbers = [res] + remaining\nprint(new_numbers)",
+        "observation": "[6.75]"
+      },
+      "path_history": "Add 1 and 8 to get 9. [1 + 8 = 9] → [9, 9, 12]\nCode: numbers = [1, 8, 9, 12]\nres = numbers[0] + numbers[1]  # 1 + 8 = 9\nremaining = [numbers[2], numbers[3]]\nnew_numbers = [res] + remaining\nprint(new_numbers)\nResult: [9, 9, 12]\nMultiply 9 and 9 to get 81 [9 * 9 = 81] → [81, 12]\nCode: numbers = [9, 9, 12]\nres = numbers[0] * numbers[1]  # 9 * 9 = 81\nremaining = [numbers[2]]\nnew_numbers = [res] + remaining\nprint(new_numbers)\nResult: [81, 12]\nDivide 81 by 12 to get 6.75 [81 / 12 = 6.75] → [6.75]\nCode: numbers = [81, 12]\nres = numbers[0] / numbers[1]  # 81 / 12 = 6.75\nremaining = []\nnew_numbers = [res] + remaining\nprint(new_numbers)\nResult: [6.75]",
+      "evaluation": {
+        "state": "[6.75]",
+        "is_final": true,
+        "heuristic_checks": {
+          "is_single_number": true,
+          "is_solution": false
+        },
+        "llm_judgments": [],
+        "reasoning": [
+          "Final state is 6.75, not 24 - WRONG ANSWER"
+        ],
+        "score_breakdown": {},
+        "final_value": 0.001
+      }
+    },
+    {
+      "id": 72,
+      "state": "[972]",
+      "action": "[972]",
+      "value": 0.001,
+      "depth": 3,
+      "is_solution": false,
+      "is_pruned": true,
+      "parent_id": 16,
+      "children_ids": [],
+      "current_numbers": "",
+      "codeact": {
+        "thought": "Multiply 81 and 12 to get 972 [81 * 12 = 972] → [972]",
+        "code": "numbers = [81, 12]\nres = numbers[0] * numbers[1]  # 81 * 12 = 972\nremaining = []\nnew_numbers = [res] + remaining\nprint(new_numbers)",
+        "observation": "[972]"
+      },
+      "path_history": "Add 1 and 8 to get 9. [1 + 8 = 9] → [9, 9, 12]\nCode: numbers = [1, 8, 9, 12]\nres = numbers[0] + numbers[1]  # 1 + 8 = 9\nremaining = [numbers[2], numbers[3]]\nnew_numbers = [res] + remaining\nprint(new_numbers)\nResult: [9, 9, 12]\nMultiply 9 and 9 to get 81 [9 * 9 = 81] → [81, 12]\nCode: numbers = [9, 9, 12]\nres = numbers[0] * numbers[1]  # 9 * 9 = 81\nremaining = [numbers[2]]\nnew_numbers = [res] + remaining\nprint(new_numbers)\nResult: [81, 12]\nMultiply 81 and 12 to get 972 [81 * 12 = 972] → [972]\nCode: numbers = [81, 12]\nres = numbers[0] * numbers[1]  # 81 * 12 = 972\nremaining = []\nnew_numbers = [res] + remaining\nprint(new_numbers)\nResult: [972]",
+      "evaluation": {
+        "state": "[972]",
+        "is_final": true,
+        "heuristic_checks": {
+          "is_single_number": true,
+          "is_solution": false
+        },
+        "llm_judgments": [],
+        "reasoning": [
+          "Final state is 972, not 24 - WRONG ANSWER"
+        ],
+        "score_breakdown": {},
+        "final_value": 0.001
+      }
+    },
+    {
+      "id": 73,
+      "state": "[93]",
+      "action": "[93]",
+      "value": 0.001,
+      "depth": 3,
+      "is_solution": false,
+      "is_pruned": true,
+      "parent_id": 16,
+      "children_ids": [],
+      "current_numbers": "",
+      "codeact": {
+        "thought": "Add 81 and 12 to get 93 [81 + 12 = 93] → [93]",
+        "code": "numbers = [81, 12]\nres = numbers[0] + numbers[1]  # 81 + 12 = 93\nremaining = []\nnew_numbers = [res] + remaining\nprint(new_numbers)",
+        "observation": "[93]"
+      },
+      "path_history": "Add 1 and 8 to get 9. [1 + 8 = 9] → [9, 9, 12]\nCode: numbers = [1, 8, 9, 12]\nres = numbers[0] + numbers[1]  # 1 + 8 = 9\nremaining = [numbers[2], numbers[3]]\nnew_numbers = [res] + remaining\nprint(new_numbers)\nResult: [9, 9, 12]\nMultiply 9 and 9 to get 81 [9 * 9 = 81] → [81, 12]\nCode: numbers = [9, 9, 12]\nres = numbers[0] * numbers[1]  # 9 * 9 = 81\nremaining = [numbers[2]]\nnew_numbers = [res] + remaining\nprint(new_numbers)\nResult: [81, 12]\nAdd 81 and 12 to get 93 [81 + 12 = 93] → [93]\nCode: numbers = [81, 12]\nres = numbers[0] + numbers[1]  # 81 + 12 = 93\nremaining = []\nnew_numbers = [res] + remaining\nprint(new_numbers)\nResult: [93]",
+      "evaluation": {
+        "state": "[93]",
+        "is_final": true,
+        "heuristic_checks": {
+          "is_single_number": true,
+          "is_solution": false
+        },
+        "llm_judgments": [],
+        "reasoning": [
+          "Final state is 93, not 24 - WRONG ANSWER"
+        ],
+        "score_breakdown": {},
+        "final_value": 0.001
+      }
+    },
+    {
+      "id": 74,
+      "state": "[0.14814814814814814]",
+      "action": "[0.14814814814814814]",
+      "value": 0.001,
+      "depth": 3,
+      "is_solution": false,
+      "is_pruned": true,
+      "parent_id": 16,
+      "children_ids": [],
+      "current_numbers": "",
+      "codeact": {
+        "thought": "Divide 12 by 81 to get approximately 0.148 [12 / 81 = 0.148] → [0.148]",
+        "code": "numbers = [81, 12]\nres = numbers[1] / numbers[0]  # 12 / 81 = 0.148\nremaining = []\nnew_numbers = [res] + remaining\nprint(new_numbers)",
+        "observation": "[0.14814814814814814]"
+      },
+      "path_history": "Add 1 and 8 to get 9. [1 + 8 = 9] → [9, 9, 12]\nCode: numbers = [1, 8, 9, 12]\nres = numbers[0] + numbers[1]  # 1 + 8 = 9\nremaining = [numbers[2], numbers[3]]\nnew_numbers = [res] + remaining\nprint(new_numbers)\nResult: [9, 9, 12]\nMultiply 9 and 9 to get 81 [9 * 9 = 81] → [81, 12]\nCode: numbers = [9, 9, 12]\nres = numbers[0] * numbers[1]  # 9 * 9 = 81\nremaining = [numbers[2]]\nnew_numbers = [res] + remaining\nprint(new_numbers)\nResult: [81, 12]\nDivide 12 by 81 to get approximately 0.148 [12 / 81 = 0.148] → [0.148]\nCode: numbers = [81, 12]\nres = numbers[1] / numbers[0]  # 12 / 81 = 0.148\nremaining = []\nnew_numbers = [res] + remaining\nprint(new_numbers)\nResult: [0.14814814814814814]",
+      "evaluation": {
+        "state": "[0.14814814814814814]",
+        "is_final": true,
+        "heuristic_checks": {
+          "is_single_number": true,
+          "is_solution": false
+        },
+        "llm_judgments": [],
+        "reasoning": [
+          "Final state is 0.14814814814814814, not 24 - WRONG ANSWER"
+        ],
+        "score_breakdown": {},
+        "final_value": 0.001
+      }
+    },
+    {
+      "id": 75,
+      "state": "[11.5]",
+      "action": "[11.5]",
+      "value": 0.001,
+      "depth": 3,
+      "is_solution": false,
+      "is_pruned": true,
+      "parent_id": 17,
+      "children_ids": [],
+      "current_numbers": "",
+      "codeact": {
+        "thought": "Add 2.5 and 9 to get 11.5 [2.5 + 9 = 11.5] → [11.5]",
+        "code": "numbers = [2.5, 9]\nres = numbers[0] + numbers[1]  # 2.5 + 9 = 11.5\nnew_numbers = [res]\nprint(new_numbers)",
+        "observation": "[11.5]"
+      },
+      "path_history": "Divide 12 by 8 to get 1.5. [12 / 8 = 1.5] → [1, 9, 1.5]\nCode: numbers = [1, 8, 9, 12]\nres = numbers[3] / numbers[1]  # 12 / 8 = 1.5\nremaining = [numbers[0], numbers[2]]\nnew_numbers = [res] + remaining\nprint(new_numbers)\nResult: [1.5, 1, 9]\nAdd 1.5 and 1 to get 2.5 [1.5 + 1 = 2.5] → [2.5, 9]\nCode: numbers = [1.5, 1, 9]\nres = numbers[0] + numbers[1]  # 1.5 + 1 = 2.5\nremaining = [numbers[2]]\nnew_numbers = [res] + remaining\nprint(new_numbers)\nResult: [2.5, 9]\nAdd 2.5 and 9 to get 11.5 [2.5 + 9 = 11.5] → [11.5]\nCode: numbers = [2.5, 9]\nres = numbers[0] + numbers[1]  # 2.5 + 9 = 11.5\nnew_numbers = [res]\nprint(new_numbers)\nResult: [11.5]",
+      "evaluation": {
+        "state": "[11.5]",
+        "is_final": true,
+        "heuristic_checks": {
+          "is_single_number": true,
+          "is_solution": false
+        },
+        "llm_judgments": [],
+        "reasoning": [
+          "Final state is 11.5, not 24 - WRONG ANSWER"
+        ],
+        "score_breakdown": {},
+        "final_value": 0.001
+      }
+    },
+    {
+      "id": 76,
+      "state": "[6.5]",
+      "action": "[6.5]",
+      "value": 0.001,
+      "depth": 3,
+      "is_solution": false,
+      "is_pruned": true,
+      "parent_id": 17,
+      "children_ids": [],
+      "current_numbers": "",
+      "codeact": {
+        "thought": "Subtract 2.5 from 9 to get 6.5 [9 - 2.5 = 6.5] → [6.5]",
+        "code": "numbers = [2.5, 9]\nres = numbers[1] - numbers[0]  # 9 - 2.5 = 6.5\nnew_numbers = [res]\nprint(new_numbers)",
+        "observation": "[6.5]"
+      },
+      "path_history": "Divide 12 by 8 to get 1.5. [12 / 8 = 1.5] → [1, 9, 1.5]\nCode: numbers = [1, 8, 9, 12]\nres = numbers[3] / numbers[1]  # 12 / 8 = 1.5\nremaining = [numbers[0], numbers[2]]\nnew_numbers = [res] + remaining\nprint(new_numbers)\nResult: [1.5, 1, 9]\nAdd 1.5 and 1 to get 2.5 [1.5 + 1 = 2.5] → [2.5, 9]\nCode: numbers = [1.5, 1, 9]\nres = numbers[0] + numbers[1]  # 1.5 + 1 = 2.5\nremaining = [numbers[2]]\nnew_numbers = [res] + remaining\nprint(new_numbers)\nResult: [2.5, 9]\nSubtract 2.5 from 9 to get 6.5 [9 - 2.5 = 6.5] → [6.5]\nCode: numbers = [2.5, 9]\nres = numbers[1] - numbers[0]  # 9 - 2.5 = 6.5\nnew_numbers = [res]\nprint(new_numbers)\nResult: [6.5]",
+      "evaluation": {
+        "state": "[6.5]",
+        "is_final": true,
+        "heuristic_checks": {
+          "is_single_number": true,
+          "is_solution": false
+        },
+        "llm_judgments": [],
+        "reasoning": [
+          "Final state is 6.5, not 24 - WRONG ANSWER"
+        ],
+        "score_breakdown": {},
+        "final_value": 0.001
+      }
+    },
+    {
+      "id": 77,
+      "state": "[22.5]",
+      "action": "[22.5]",
+      "value": 0.001,
+      "depth": 3,
+      "is_solution": false,
+      "is_pruned": true,
+      "parent_id": 17,
+      "children_ids": [],
+      "current_numbers": "",
+      "codeact": {
+        "thought": "Multiply 2.5 and 9 to get 22.5 [2.5 * 9 = 22.5] → [22.5]",
+        "code": "numbers = [2.5, 9]\nres = numbers[0] * numbers[1]  # 2.5 * 9 = 22.5\nnew_numbers = [res]\nprint(new_numbers)",
+        "observation": "[22.5]"
+      },
+      "path_history": "Divide 12 by 8 to get 1.5. [12 / 8 = 1.5] → [1, 9, 1.5]\nCode: numbers = [1, 8, 9, 12]\nres = numbers[3] / numbers[1]  # 12 / 8 = 1.5\nremaining = [numbers[0], numbers[2]]\nnew_numbers = [res] + remaining\nprint(new_numbers)\nResult: [1.5, 1, 9]\nAdd 1.5 and 1 to get 2.5 [1.5 + 1 = 2.5] → [2.5, 9]\nCode: numbers = [1.5, 1, 9]\nres = numbers[0] + numbers[1]  # 1.5 + 1 = 2.5\nremaining = [numbers[2]]\nnew_numbers = [res] + remaining\nprint(new_numbers)\nResult: [2.5, 9]\nMultiply 2.5 and 9 to get 22.5 [2.5 * 9 = 22.5] → [22.5]\nCode: numbers = [2.5, 9]\nres = numbers[0] * numbers[1]  # 2.5 * 9 = 22.5\nnew_numbers = [res]\nprint(new_numbers)\nResult: [22.5]",
+      "evaluation": {
+        "state": "[22.5]",
+        "is_final": true,
+        "heuristic_checks": {
+          "is_single_number": true,
+          "is_solution": false
+        },
+        "llm_judgments": [],
+        "reasoning": [
+          "Final state is 22.5, not 24 - WRONG ANSWER"
+        ],
+        "score_breakdown": {},
+        "final_value": 0.001
+      }
+    },
+    {
+      "id": 78,
+      "state": "[3.6]",
+      "action": "[3.6]",
+      "value": 0.001,
+      "depth": 3,
+      "is_solution": false,
+      "is_pruned": true,
+      "parent_id": 17,
+      "children_ids": [],
+      "current_numbers": "",
+      "codeact": {
+        "thought": "Divide 9 by 2.5 to get 3.6 [9 / 2.5 = 3.6] → [3.6]",
+        "code": "numbers = [2.5, 9]\nres = numbers[1] / numbers[0]  # 9 / 2.5 = 3.6\nnew_numbers = [res]\nprint(new_numbers)",
+        "observation": "[3.6]"
+      },
+      "path_history": "Divide 12 by 8 to get 1.5. [12 / 8 = 1.5] → [1, 9, 1.5]\nCode: numbers = [1, 8, 9, 12]\nres = numbers[3] / numbers[1]  # 12 / 8 = 1.5\nremaining = [numbers[0], numbers[2]]\nnew_numbers = [res] + remaining\nprint(new_numbers)\nResult: [1.5, 1, 9]\nAdd 1.5 and 1 to get 2.5 [1.5 + 1 = 2.5] → [2.5, 9]\nCode: numbers = [1.5, 1, 9]\nres = numbers[0] + numbers[1]  # 1.5 + 1 = 2.5\nremaining = [numbers[2]]\nnew_numbers = [res] + remaining\nprint(new_numbers)\nResult: [2.5, 9]\nDivide 9 by 2.5 to get 3.6 [9 / 2.5 = 3.6] → [3.6]\nCode: numbers = [2.5, 9]\nres = numbers[1] / numbers[0]  # 9 / 2.5 = 3.6\nnew_numbers = [res]\nprint(new_numbers)\nResult: [3.6]",
+      "evaluation": {
+        "state": "[3.6]",
+        "is_final": true,
+        "heuristic_checks": {
+          "is_single_number": true,
+          "is_solution": false
+        },
+        "llm_judgments": [],
+        "reasoning": [
+          "Final state is 3.6, not 24 - WRONG ANSWER"
+        ],
+        "score_breakdown": {},
+        "final_value": 0.001
+      }
+    },
+    {
+      "id": 79,
+      "state": "[0.2777777777777778]",
+      "action": "[0.2777777777777778]",
+      "value": 0.001,
+      "depth": 3,
+      "is_solution": false,
+      "is_pruned": true,
+      "parent_id": 17,
+      "children_ids": [],
+      "current_numbers": "",
+      "codeact": {
+        "thought": "Divide 2.5 by 9 to get approximately 0.2778 [2.5 / 9 = 0.2778] → [0.2778]",
+        "code": "numbers = [2.5, 9]\nres = numbers[0] / numbers[1]  # 2.5 / 9 = 0.2778\nnew_numbers = [res]\nprint(new_numbers)",
+        "observation": "[0.2777777777777778]"
+      },
+      "path_history": "Divide 12 by 8 to get 1.5. [12 / 8 = 1.5] → [1, 9, 1.5]\nCode: numbers = [1, 8, 9, 12]\nres = numbers[3] / numbers[1]  # 12 / 8 = 1.5\nremaining = [numbers[0], numbers[2]]\nnew_numbers = [res] + remaining\nprint(new_numbers)\nResult: [1.5, 1, 9]\nAdd 1.5 and 1 to get 2.5 [1.5 + 1 = 2.5] → [2.5, 9]\nCode: numbers = [1.5, 1, 9]\nres = numbers[0] + numbers[1]  # 1.5 + 1 = 2.5\nremaining = [numbers[2]]\nnew_numbers = [res] + remaining\nprint(new_numbers)\nResult: [2.5, 9]\nDivide 2.5 by 9 to get approximately 0.2778 [2.5 / 9 = 0.2778] → [0.2778]\nCode: numbers = [2.5, 9]\nres = numbers[0] / numbers[1]  # 2.5 / 9 = 0.2778\nnew_numbers = [res]\nprint(new_numbers)\nResult: [0.2777777777777778]",
+      "evaluation": {
+        "state": "[0.2777777777777778]",
+        "is_final": true,
+        "heuristic_checks": {
+          "is_single_number": true,
+          "is_solution": false
+        },
+        "llm_judgments": [],
+        "reasoning": [
+          "Final state is 0.2777777777777778, not 24 - WRONG ANSWER"
+        ],
+        "score_breakdown": {},
+        "final_value": 0.001
+      }
+    },
+    {
+      "id": 80,
+      "state": "[13.5]",
+      "action": "[13.5]",
+      "value": 0.001,
+      "depth": 3,
+      "is_solution": false,
+      "is_pruned": true,
+      "parent_id": 21,
+      "children_ids": [],
+      "current_numbers": "",
+      "codeact": {
+        "thought": "Multiply 13.5 and 1 to get 13.5 [13.5 * 1 = 13.5] → [13.5]",
+        "code": "numbers = [13.5, 1]\nres = numbers[0] * numbers[1]  # 13.5 * 1 = 13.5\nremaining = []\nnew_numbers = [res] + remaining\nprint(new_numbers)",
+        "observation": "[13.5]"
+      },
+      "path_history": "Divide 12 by 8 to get 1.5. [12 / 8 = 1.5] → [1, 9, 1.5]\nCode: numbers = [1, 8, 9, 12]\nres = numbers[3] / numbers[1]  # 12 / 8 = 1.5\nremaining = [numbers[0], numbers[2]]\nnew_numbers = [res] + remaining\nprint(new_numbers)\nResult: [1.5, 1, 9]\nMultiply 1.5 and 9 to get 13.5 [1.5 * 9 = 13.5] → [13.5, 1]\nCode: numbers = [1.5, 1, 9]\nres = numbers[0] * numbers[2]  # 1.5 * 9 = 13.5\nremaining = [numbers[1]]\nnew_numbers = [res] + remaining\nprint(new_numbers)\nResult: [13.5, 1]\nMultiply 13.5 and 1 to get 13.5 [13.5 * 1 = 13.5] → [13.5]\nCode: numbers = [13.5, 1]\nres = numbers[0] * numbers[1]  # 13.5 * 1 = 13.5\nremaining = []\nnew_numbers = [res] + remaining\nprint(new_numbers)\nResult: [13.5]",
+      "evaluation": {
+        "state": "[13.5]",
+        "is_final": true,
+        "heuristic_checks": {
+          "is_single_number": true,
+          "is_solution": false
+        },
+        "llm_judgments": [],
+        "reasoning": [
+          "Final state is 13.5, not 24 - WRONG ANSWER"
+        ],
+        "score_breakdown": {},
+        "final_value": 0.001
+      }
+    },
+    {
+      "id": 81,
+      "state": "[12.5]",
+      "action": "[12.5]",
+      "value": 0.001,
+      "depth": 3,
+      "is_solution": false,
+      "is_pruned": true,
+      "parent_id": 21,
+      "children_ids": [],
+      "current_numbers": "",
+      "codeact": {
+        "thought": "Subtract 1 from 13.5 to get 12.5 [13.5 - 1 = 12.5] → [12.5]",
+        "code": "numbers = [13.5, 1]\nres = numbers[0] - numbers[1]  # 13.5 - 1 = 12.5\nremaining = []\nnew_numbers = [res] + remaining\nprint(new_numbers)",
+        "observation": "[12.5]"
+      },
+      "path_history": "Divide 12 by 8 to get 1.5. [12 / 8 = 1.5] → [1, 9, 1.5]\nCode: numbers = [1, 8, 9, 12]\nres = numbers[3] / numbers[1]  # 12 / 8 = 1.5\nremaining = [numbers[0], numbers[2]]\nnew_numbers = [res] + remaining\nprint(new_numbers)\nResult: [1.5, 1, 9]\nMultiply 1.5 and 9 to get 13.5 [1.5 * 9 = 13.5] → [13.5, 1]\nCode: numbers = [1.5, 1, 9]\nres = numbers[0] * numbers[2]  # 1.5 * 9 = 13.5\nremaining = [numbers[1]]\nnew_numbers = [res] + remaining\nprint(new_numbers)\nResult: [13.5, 1]\nSubtract 1 from 13.5 to get 12.5 [13.5 - 1 = 12.5] → [12.5]\nCode: numbers = [13.5, 1]\nres = numbers[0] - numbers[1]  # 13.5 - 1 = 12.5\nremaining = []\nnew_numbers = [res] + remaining\nprint(new_numbers)\nResult: [12.5]",
+      "evaluation": {
+        "state": "[12.5]",
+        "is_final": true,
+        "heuristic_checks": {
+          "is_single_number": true,
+          "is_solution": false
+        },
+        "llm_judgments": [],
+        "reasoning": [
+          "Final state is 12.5, not 24 - WRONG ANSWER"
+        ],
+        "score_breakdown": {},
+        "final_value": 0.001
+      }
+    },
+    {
+      "id": 82,
+      "state": "[14.5]",
+      "action": "[14.5]",
+      "value": 0.001,
+      "depth": 3,
+      "is_solution": false,
+      "is_pruned": true,
+      "parent_id": 21,
+      "children_ids": [],
+      "current_numbers": "",
+      "codeact": {
+        "thought": "Add 13.5 and 1 to get 14.5 [13.5 + 1 = 14.5] → [14.5]",
+        "code": "numbers = [13.5, 1]\nres = numbers[0] + numbers[1]  # 13.5 + 1 = 14.5\nremaining = []\nnew_numbers = [res] + remaining\nprint(new_numbers)",
+        "observation": "[14.5]"
+      },
+      "path_history": "Divide 12 by 8 to get 1.5. [12 / 8 = 1.5] → [1, 9, 1.5]\nCode: numbers = [1, 8, 9, 12]\nres = numbers[3] / numbers[1]  # 12 / 8 = 1.5\nremaining = [numbers[0], numbers[2]]\nnew_numbers = [res] + remaining\nprint(new_numbers)\nResult: [1.5, 1, 9]\nMultiply 1.5 and 9 to get 13.5 [1.5 * 9 = 13.5] → [13.5, 1]\nCode: numbers = [1.5, 1, 9]\nres = numbers[0] * numbers[2]  # 1.5 * 9 = 13.5\nremaining = [numbers[1]]\nnew_numbers = [res] + remaining\nprint(new_numbers)\nResult: [13.5, 1]\nAdd 13.5 and 1 to get 14.5 [13.5 + 1 = 14.5] → [14.5]\nCode: numbers = [13.5, 1]\nres = numbers[0] + numbers[1]  # 13.5 + 1 = 14.5\nremaining = []\nnew_numbers = [res] + remaining\nprint(new_numbers)\nResult: [14.5]",
+      "evaluation": {
+        "state": "[14.5]",
+        "is_final": true,
+        "heuristic_checks": {
+          "is_single_number": true,
+          "is_solution": false
+        },
+        "llm_judgments": [],
+        "reasoning": [
+          "Final state is 14.5, not 24 - WRONG ANSWER"
+        ],
+        "score_breakdown": {},
+        "final_value": 0.001
+      }
+    },
+    {
+      "id": 83,
+      "state": "[0.07407407407407407]",
+      "action": "[0.07407407407407407]",
+      "value": 0.001,
+      "depth": 3,
+      "is_solution": false,
+      "is_pruned": true,
+      "parent_id": 21,
+      "children_ids": [],
+      "current_numbers": "",
+      "codeact": {
+        "thought": "Divide 1 by 13.5 to get approximately 0.074 [1 / 13.5 = 0.074] → [0.074]",
+        "code": "numbers = [13.5, 1]\nres = numbers[1] / numbers[0]  # 1 / 13.5 = 0.074\nremaining = []\nnew_numbers = [res] + remaining\nprint(new_numbers)",
+        "observation": "[0.07407407407407407]"
+      },
+      "path_history": "Divide 12 by 8 to get 1.5. [12 / 8 = 1.5] → [1, 9, 1.5]\nCode: numbers = [1, 8, 9, 12]\nres = numbers[3] / numbers[1]  # 12 / 8 = 1.5\nremaining = [numbers[0], numbers[2]]\nnew_numbers = [res] + remaining\nprint(new_numbers)\nResult: [1.5, 1, 9]\nMultiply 1.5 and 9 to get 13.5 [1.5 * 9 = 13.5] → [13.5, 1]\nCode: numbers = [1.5, 1, 9]\nres = numbers[0] * numbers[2]  # 1.5 * 9 = 13.5\nremaining = [numbers[1]]\nnew_numbers = [res] + remaining\nprint(new_numbers)\nResult: [13.5, 1]\nDivide 1 by 13.5 to get approximately 0.074 [1 / 13.5 = 0.074] → [0.074]\nCode: numbers = [13.5, 1]\nres = numbers[1] / numbers[0]  # 1 / 13.5 = 0.074\nremaining = []\nnew_numbers = [res] + remaining\nprint(new_numbers)\nResult: [0.07407407407407407]",
+      "evaluation": {
+        "state": "[0.07407407407407407]",
+        "is_final": true,
+        "heuristic_checks": {
+          "is_single_number": true,
+          "is_solution": false
+        },
+        "llm_judgments": [],
+        "reasoning": [
+          "Final state is 0.07407407407407407, not 24 - WRONG ANSWER"
+        ],
+        "score_breakdown": {},
+        "final_value": 0.001
+      }
+    },
+    {
+      "id": 84,
+      "state": "[14.5]",
+      "action": "[14.5]",
+      "value": 0.001,
+      "depth": 3,
+      "is_solution": false,
+      "is_pruned": true,
+      "parent_id": 28,
+      "children_ids": [],
+      "current_numbers": "",
+      "codeact": {
+        "thought": "Add 13.5 and 1 to get 14.5 [13.5 + 1 = 14.5] → [14.5]",
+        "code": "numbers = [13.5, 1]\nres = numbers[0] + numbers[1]  # 13.5 + 1 = 14.5\nnew_numbers = [res]\nprint(new_numbers)",
+        "observation": "[14.5]"
+      },
+      "path_history": "Multiply 9 and 12 to get 108. [9 * 12 = 108] → [1, 8, 108]\nCode: numbers = [1, 8, 9, 12]\nres = numbers[2] * numbers[3]  # 9 * 12 = 108\nremaining = [numbers[0], numbers[1]]\nnew_numbers = [res] + remaining\nprint(new_numbers)\nResult: [108, 1, 8]\nDivide 108 by 8 to get 13.5 [108 / 8 = 13.5] → [13.5, 1]\nCode: numbers = [108, 1, 8]\nres = numbers[0] / numbers[2]  # 108 / 8 = 13.5\nremaining = [numbers[1]]\nnew_numbers = [res] + remaining\nprint(new_numbers)\nResult: [13.5, 1]\nAdd 13.5 and 1 to get 14.5 [13.5 + 1 = 14.5] → [14.5]\nCode: numbers = [13.5, 1]\nres = numbers[0] + numbers[1]  # 13.5 + 1 = 14.5\nnew_numbers = [res]\nprint(new_numbers)\nResult: [14.5]",
+      "evaluation": {
+        "state": "[14.5]",
+        "is_final": true,
+        "heuristic_checks": {
+          "is_single_number": true,
+          "is_solution": false
+        },
+        "llm_judgments": [],
+        "reasoning": [
+          "Final state is 14.5, not 24 - WRONG ANSWER"
+        ],
+        "score_breakdown": {},
+        "final_value": 0.001
+      }
+    },
+    {
+      "id": 85,
+      "state": "[12.5]",
+      "action": "[12.5]",
+      "value": 0.001,
+      "depth": 3,
+      "is_solution": false,
+      "is_pruned": true,
+      "parent_id": 28,
+      "children_ids": [],
+      "current_numbers": "",
+      "codeact": {
+        "thought": "Subtract 1 from 13.5 to get 12.5 [13.5 - 1 = 12.5] → [12.5]",
+        "code": "numbers = [13.5, 1]\nres = numbers[0] - numbers[1]  # 13.5 - 1 = 12.5\nnew_numbers = [res]\nprint(new_numbers)",
+        "observation": "[12.5]"
+      },
+      "path_history": "Multiply 9 and 12 to get 108. [9 * 12 = 108] → [1, 8, 108]\nCode: numbers = [1, 8, 9, 12]\nres = numbers[2] * numbers[3]  # 9 * 12 = 108\nremaining = [numbers[0], numbers[1]]\nnew_numbers = [res] + remaining\nprint(new_numbers)\nResult: [108, 1, 8]\nDivide 108 by 8 to get 13.5 [108 / 8 = 13.5] → [13.5, 1]\nCode: numbers = [108, 1, 8]\nres = numbers[0] / numbers[2]  # 108 / 8 = 13.5\nremaining = [numbers[1]]\nnew_numbers = [res] + remaining\nprint(new_numbers)\nResult: [13.5, 1]\nSubtract 1 from 13.5 to get 12.5 [13.5 - 1 = 12.5] → [12.5]\nCode: numbers = [13.5, 1]\nres = numbers[0] - numbers[1]  # 13.5 - 1 = 12.5\nnew_numbers = [res]\nprint(new_numbers)\nResult: [12.5]",
+      "evaluation": {
+        "state": "[12.5]",
+        "is_final": true,
+        "heuristic_checks": {
+          "is_single_number": true,
+          "is_solution": false
+        },
+        "llm_judgments": [],
+        "reasoning": [
+          "Final state is 12.5, not 24 - WRONG ANSWER"
+        ],
+        "score_breakdown": {},
+        "final_value": 0.001
+      }
+    },
+    {
+      "id": 86,
+      "state": "[13.5]",
+      "action": "[13.5]",
+      "value": 0.001,
+      "depth": 3,
+      "is_solution": false,
+      "is_pruned": true,
+      "parent_id": 28,
+      "children_ids": [],
+      "current_numbers": "",
+      "codeact": {
+        "thought": "Multiply 13.5 and 1 to get 13.5 [13.5 * 1 = 13.5] → [13.5]",
+        "code": "numbers = [13.5, 1]\nres = numbers[0] * numbers[1]  # 13.5 * 1 = 13.5\nnew_numbers = [res]\nprint(new_numbers)",
+        "observation": "[13.5]"
+      },
+      "path_history": "Multiply 9 and 12 to get 108. [9 * 12 = 108] → [1, 8, 108]\nCode: numbers = [1, 8, 9, 12]\nres = numbers[2] * numbers[3]  # 9 * 12 = 108\nremaining = [numbers[0], numbers[1]]\nnew_numbers = [res] + remaining\nprint(new_numbers)\nResult: [108, 1, 8]\nDivide 108 by 8 to get 13.5 [108 / 8 = 13.5] → [13.5, 1]\nCode: numbers = [108, 1, 8]\nres = numbers[0] / numbers[2]  # 108 / 8 = 13.5\nremaining = [numbers[1]]\nnew_numbers = [res] + remaining\nprint(new_numbers)\nResult: [13.5, 1]\nMultiply 13.5 and 1 to get 13.5 [13.5 * 1 = 13.5] → [13.5]\nCode: numbers = [13.5, 1]\nres = numbers[0] * numbers[1]  # 13.5 * 1 = 13.5\nnew_numbers = [res]\nprint(new_numbers)\nResult: [13.5]",
+      "evaluation": {
+        "state": "[13.5]",
+        "is_final": true,
+        "heuristic_checks": {
+          "is_single_number": true,
+          "is_solution": false
+        },
+        "llm_judgments": [],
+        "reasoning": [
+          "Final state is 13.5, not 24 - WRONG ANSWER"
+        ],
+        "score_breakdown": {},
+        "final_value": 0.001
+      }
+    },
+    {
+      "id": 87,
+      "state": "[0.07407407407407407]",
+      "action": "[0.07407407407407407]",
+      "value": 0.001,
+      "depth": 3,
+      "is_solution": false,
+      "is_pruned": true,
+      "parent_id": 28,
+      "children_ids": [],
+      "current_numbers": "",
+      "codeact": {
+        "thought": "Divide 1 by 13.5 to get approximately 0.074 [1 / 13.5 = 0.074] → [0.074]",
+        "code": "numbers = [13.5, 1]\nres = numbers[1] / numbers[0]  # 1 / 13.5 = 0.074\nnew_numbers = [res]\nprint(new_numbers)",
+        "observation": "[0.07407407407407407]"
+      },
+      "path_history": "Multiply 9 and 12 to get 108. [9 * 12 = 108] → [1, 8, 108]\nCode: numbers = [1, 8, 9, 12]\nres = numbers[2] * numbers[3]  # 9 * 12 = 108\nremaining = [numbers[0], numbers[1]]\nnew_numbers = [res] + remaining\nprint(new_numbers)\nResult: [108, 1, 8]\nDivide 108 by 8 to get 13.5 [108 / 8 = 13.5] → [13.5, 1]\nCode: numbers = [108, 1, 8]\nres = numbers[0] / numbers[2]  # 108 / 8 = 13.5\nremaining = [numbers[1]]\nnew_numbers = [res] + remaining\nprint(new_numbers)\nResult: [13.5, 1]\nDivide 1 by 13.5 to get approximately 0.074 [1 / 13.5 = 0.074] → [0.074]\nCode: numbers = [13.5, 1]\nres = numbers[1] / numbers[0]  # 1 / 13.5 = 0.074\nnew_numbers = [res]\nprint(new_numbers)\nResult: [0.07407407407407407]",
+      "evaluation": {
+        "state": "[0.07407407407407407]",
+        "is_final": true,
+        "heuristic_checks": {
+          "is_single_number": true,
+          "is_solution": false
+        },
+        "llm_judgments": [],
+        "reasoning": [
+          "Final state is 0.07407407407407407, not 24 - WRONG ANSWER"
+        ],
+        "score_breakdown": {},
+        "final_value": 0.001
+      }
+    },
+    {
+      "id": 88,
+      "state": "[-12.5]",
+      "action": "[-12.5]",
+      "value": 0.001,
+      "depth": 3,
+      "is_solution": false,
+      "is_pruned": true,
+      "parent_id": 28,
+      "children_ids": [],
+      "current_numbers": "",
+      "codeact": {
+        "thought": "Subtract 13.5 from 1 to get -12.5 [1 - 13.5 = -12.5] → [-12.5]",
+        "code": "numbers = [13.5, 1]\nres = numbers[1] - numbers[0]\nnew_numbers = [res]\nprint(new_numbers)",
+        "observation": "[-12.5]"
+      },
+      "path_history": "Multiply 9 and 12 to get 108. [9 * 12 = 108] → [1, 8, 108]\nCode: numbers = [1, 8, 9, 12]\nres = numbers[2] * numbers[3]  # 9 * 12 = 108\nremaining = [numbers[0], numbers[1]]\nnew_numbers = [res] + remaining\nprint(new_numbers)\nResult: [108, 1, 8]\nDivide 108 by 8 to get 13.5 [108 / 8 = 13.5] → [13.5, 1]\nCode: numbers = [108, 1, 8]\nres = numbers[0] / numbers[2]  # 108 / 8 = 13.5\nremaining = [numbers[1]]\nnew_numbers = [res] + remaining\nprint(new_numbers)\nResult: [13.5, 1]\nSubtract 13.5 from 1 to get -12.5 [1 - 13.5 = -12.5] → [-12.5]\nCode: numbers = [13.5, 1]\nres = numbers[1] - numbers[0]\nnew_numbers = [res]\nprint(new_numbers)\nResult: [-12.5]",
+      "evaluation": {
+        "state": "[-12.5]",
+        "is_final": true,
+        "heuristic_checks": {
+          "is_single_number": true,
+          "is_solution": false
+        },
+        "llm_judgments": [],
+        "reasoning": [
+          "Final state is -12.5, not 24 - WRONG ANSWER"
+        ],
+        "score_breakdown": {},
+        "final_value": 0.001
+      }
+    }
+  ],
+  "solutions": []
+}
